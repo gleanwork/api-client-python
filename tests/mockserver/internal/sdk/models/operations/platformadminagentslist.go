@@ -14,7 +14,7 @@ type PlatformAdminAgentsListRequest struct {
 	// Opaque pagination cursor from a previous response. Send the same filters that the previous request used.
 	//
 	Cursor *string `queryParam:"style=form,explode=true,name=cursor"`
-	// JSON-encoded filters that choose which agents are returned. The supported fields are name and description, with the operator EQUALS. Multiple values OR within a filter. Multiple filters AND together, and each field can appear in only one filter. For example, to return agents whose name contains "HR", send [{"field":"name","values":["HR"]}].
+	// JSON-encoded filters that choose which agents are returned. The supported fields are name, description, and is_orphaned, with the operator EQUALS. Multiple values OR within a filter. Multiple filters AND together, and each field can appear in only one filter. For example, to return agents whose name contains "HR", send [{"field":"name","values":["HR"]}]. To return orphaned agents, send [{"field":"is_orphaned","values":["true"]}].
 	//
 	Filters []components.PlatformAdminAgentFilter `queryParam:"serialization=json,name=filters"`
 }

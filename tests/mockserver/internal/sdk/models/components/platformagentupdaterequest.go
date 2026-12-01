@@ -15,22 +15,26 @@ type PlatformAgentUpdateRequest struct {
 	Description *string `json:"description,omitempty"`
 	// System prompt the agent follows.
 	Instructions *string `json:"instructions,omitempty"`
-	// Skills defined inline.
+	// Skills defined inline. The supplied list replaces the entire saved list.
+	//
 	Skills []PlatformAgentSkill `json:"skills,omitempty"`
-	// Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`.
+	// Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`. The supplied list replaces the entire saved list.
 	//
 	Dependencies []PlatformAgentDependency `json:"dependencies,omitempty"`
-	// Tool providers and the subset of their tools available to the agent.
+	// Tool providers and the subset of their tools available to the agent. The supplied list replaces the entire saved list.
+	//
 	Tools []PlatformAgentToolset `json:"tools,omitempty"`
-	// Glean Search configuration. Send `null` to turn off Glean Search.
+	// Glean Search configuration. The supplied object replaces the entire saved configuration, including `datasource_instances` and `urls`, so omitted fields are not kept. Send `null` to turn off Glean Search.
+	//
 	GleanSearchConfig optionalnullable.OptionalNullable[PlatformAgentGleanSearchConfig] `json:"glean_search_config,omitempty"`
 	// Agentic model the agent runs on and its reasoning effort.
 	Model *PlatformAgentLlmModel `json:"model,omitempty"`
-	// Service credentials the agent uses to call tools.
+	// Service credentials the agent uses to call tools. The supplied list replaces the entire saved list.
+	//
 	ServiceCredentials []PlatformAgentServiceCredential `json:"service_credentials,omitempty"`
 	// Messaging channels the agent is deployed to. Requires `use_agent_identity`.
 	Channels *PlatformAgentChannels `json:"channels,omitempty"`
-	// Subagents the agent dispatches work to. Subagents cannot contain subagents. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
+	// Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list replaces the entire saved list, so saved subagents left out are removed. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
 	//
 	Subagents []PlatformSubagent `json:"subagents,omitempty"`
 	// How the agent is invoked. Applies to top-level agents only.

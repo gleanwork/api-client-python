@@ -4,6 +4,9 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    documentvisibilityoverride as models_documentvisibilityoverride,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -198,8 +201,10 @@ class Visibilityoverrides(BaseSDK):
         *,
         visibility_overrides: Optional[
             Union[
-                Iterable[models.DocumentVisibilityOverride],
-                Iterable[models.DocumentVisibilityOverrideTypedDict],
+                Iterable[models_documentvisibilityoverride.DocumentVisibilityOverride],
+                Iterable[
+                    models_documentvisibilityoverride.DocumentVisibilityOverrideTypedDict
+                ],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -303,8 +308,10 @@ class Visibilityoverrides(BaseSDK):
         *,
         visibility_overrides: Optional[
             Union[
-                Iterable[models.DocumentVisibilityOverride],
-                Iterable[models.DocumentVisibilityOverrideTypedDict],
+                Iterable[models_documentvisibilityoverride.DocumentVisibilityOverride],
+                Iterable[
+                    models_documentvisibilityoverride.DocumentVisibilityOverrideTypedDict
+                ],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,

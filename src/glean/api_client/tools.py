@@ -4,6 +4,7 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import toolscallparameter as models_toolscallparameter
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -194,8 +195,8 @@ class Tools(BaseSDK):
         *,
         name: str,
         parameters: Union[
-            Mapping[str, models.ToolsCallParameter],
-            Mapping[str, models.ToolsCallParameterTypedDict],
+            Mapping[str, models_toolscallparameter.ToolsCallParameter],
+            Mapping[str, models_toolscallparameter.ToolsCallParameterTypedDict],
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -294,8 +295,8 @@ class Tools(BaseSDK):
         *,
         name: str,
         parameters: Union[
-            Mapping[str, models.ToolsCallParameter],
-            Mapping[str, models.ToolsCallParameterTypedDict],
+            Mapping[str, models_toolscallparameter.ToolsCallParameter],
+            Mapping[str, models_toolscallparameter.ToolsCallParameterTypedDict],
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,

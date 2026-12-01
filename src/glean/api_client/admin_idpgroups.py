@@ -4,6 +4,9 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    platformidpgroupfilter as models_platformidpgroupfilter,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -18,8 +21,8 @@ class AdminIdpgroups(BaseSDK):
         cursor: Optional[str] = None,
         filters: Optional[
             Union[
-                Iterable[models.PlatformIdpGroupFilter],
-                Iterable[models.PlatformIdpGroupFilterTypedDict],
+                Iterable[models_platformidpgroupfilter.PlatformIdpGroupFilter],
+                Iterable[models_platformidpgroupfilter.PlatformIdpGroupFilterTypedDict],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -144,8 +147,8 @@ class AdminIdpgroups(BaseSDK):
         cursor: Optional[str] = None,
         filters: Optional[
             Union[
-                Iterable[models.PlatformIdpGroupFilter],
-                Iterable[models.PlatformIdpGroupFilterTypedDict],
+                Iterable[models_platformidpgroupfilter.PlatformIdpGroupFilter],
+                Iterable[models_platformidpgroupfilter.PlatformIdpGroupFilterTypedDict],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,

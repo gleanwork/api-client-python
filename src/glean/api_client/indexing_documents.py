@@ -4,6 +4,11 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    debugdocumentrequest as models_debugdocumentrequest,
+    documentdefinition as models_documentdefinition,
+    processalldocumentsrequest as models_processalldocumentsrequest,
+)
 from glean.api_client.types import BaseModel, OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -15,7 +20,10 @@ class IndexingDocuments(BaseSDK):
     def add_or_update(
         self,
         *,
-        document: Union[models.DocumentDefinition, models.DocumentDefinitionTypedDict],
+        document: Union[
+            models_documentdefinition.DocumentDefinition,
+            models_documentdefinition.DocumentDefinitionTypedDict,
+        ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -107,7 +115,10 @@ class IndexingDocuments(BaseSDK):
     async def add_or_update_async(
         self,
         *,
-        document: Union[models.DocumentDefinition, models.DocumentDefinitionTypedDict],
+        document: Union[
+            models_documentdefinition.DocumentDefinition,
+            models_documentdefinition.DocumentDefinitionTypedDict,
+        ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -201,8 +212,8 @@ class IndexingDocuments(BaseSDK):
         *,
         datasource: str,
         documents: Union[
-            Iterable[models.DocumentDefinition],
-            Iterable[models.DocumentDefinitionTypedDict],
+            Iterable[models_documentdefinition.DocumentDefinition],
+            Iterable[models_documentdefinition.DocumentDefinitionTypedDict],
         ],
         upload_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -301,8 +312,8 @@ class IndexingDocuments(BaseSDK):
         *,
         datasource: str,
         documents: Union[
-            Iterable[models.DocumentDefinition],
-            Iterable[models.DocumentDefinitionTypedDict],
+            Iterable[models_documentdefinition.DocumentDefinition],
+            Iterable[models_documentdefinition.DocumentDefinitionTypedDict],
         ],
         upload_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -402,8 +413,8 @@ class IndexingDocuments(BaseSDK):
         upload_id: str,
         datasource: str,
         documents: Union[
-            Iterable[models.DocumentDefinition],
-            Iterable[models.DocumentDefinitionTypedDict],
+            Iterable[models_documentdefinition.DocumentDefinition],
+            Iterable[models_documentdefinition.DocumentDefinitionTypedDict],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -514,8 +525,8 @@ class IndexingDocuments(BaseSDK):
         upload_id: str,
         datasource: str,
         documents: Union[
-            Iterable[models.DocumentDefinition],
-            Iterable[models.DocumentDefinitionTypedDict],
+            Iterable[models_documentdefinition.DocumentDefinition],
+            Iterable[models_documentdefinition.DocumentDefinitionTypedDict],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -625,8 +636,8 @@ class IndexingDocuments(BaseSDK):
         *,
         request: Optional[
             Union[
-                models.ProcessAllDocumentsRequest,
-                models.ProcessAllDocumentsRequestTypedDict,
+                models_processalldocumentsrequest.ProcessAllDocumentsRequest,
+                models_processalldocumentsrequest.ProcessAllDocumentsRequestTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -736,8 +747,8 @@ class IndexingDocuments(BaseSDK):
         *,
         request: Optional[
             Union[
-                models.ProcessAllDocumentsRequest,
-                models.ProcessAllDocumentsRequestTypedDict,
+                models_processalldocumentsrequest.ProcessAllDocumentsRequest,
+                models_processalldocumentsrequest.ProcessAllDocumentsRequestTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1251,8 +1262,8 @@ class IndexingDocuments(BaseSDK):
         *,
         datasource: str,
         debug_documents: Union[
-            Iterable[models.DebugDocumentRequest],
-            Iterable[models.DebugDocumentRequestTypedDict],
+            Iterable[models_debugdocumentrequest.DebugDocumentRequest],
+            Iterable[models_debugdocumentrequest.DebugDocumentRequestTypedDict],
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1357,8 +1368,8 @@ class IndexingDocuments(BaseSDK):
         *,
         datasource: str,
         debug_documents: Union[
-            Iterable[models.DebugDocumentRequest],
-            Iterable[models.DebugDocumentRequestTypedDict],
+            Iterable[models_debugdocumentrequest.DebugDocumentRequest],
+            Iterable[models_debugdocumentrequest.DebugDocumentRequestTypedDict],
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,

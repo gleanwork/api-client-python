@@ -4,6 +4,14 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    facetfilter as models_facetfilter,
+    getshortcutrequest as models_getshortcutrequest,
+    listshortcutspaginatedrequest as models_listshortcutspaginatedrequest,
+    shortcutmutableproperties as models_shortcutmutableproperties,
+    sortoptions as models_sortoptions,
+    userrolespecification as models_userrolespecification,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -15,7 +23,8 @@ class ClientShortcuts(BaseSDK):
         self,
         *,
         data: Union[
-            models.ShortcutMutableProperties, models.ShortcutMutablePropertiesTypedDict
+            models_shortcutmutableproperties.ShortcutMutableProperties,
+            models_shortcutmutableproperties.ShortcutMutablePropertiesTypedDict,
         ],
         locale: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -119,7 +128,8 @@ class ClientShortcuts(BaseSDK):
         self,
         *,
         data: Union[
-            models.ShortcutMutableProperties, models.ShortcutMutablePropertiesTypedDict
+            models_shortcutmutableproperties.ShortcutMutableProperties,
+            models_shortcutmutableproperties.ShortcutMutablePropertiesTypedDict,
         ],
         locale: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -427,7 +437,8 @@ class ClientShortcuts(BaseSDK):
         self,
         *,
         get_shortcut_request: Union[
-            models.GetShortcutRequest, models.GetShortcutRequestTypedDict
+            models_getshortcutrequest.GetShortcutRequest,
+            models_getshortcutrequest.GetShortcutRequestTypedDict,
         ],
         locale: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -531,7 +542,8 @@ class ClientShortcuts(BaseSDK):
         self,
         *,
         get_shortcut_request: Union[
-            models.GetShortcutRequest, models.GetShortcutRequestTypedDict
+            models_getshortcutrequest.GetShortcutRequest,
+            models_getshortcutrequest.GetShortcutRequestTypedDict,
         ],
         locale: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -637,13 +649,22 @@ class ClientShortcuts(BaseSDK):
         page_size: int,
         locale: Optional[str] = None,
         include_fields: Optional[
-            Iterable[models.ListShortcutsPaginatedRequestIncludeField]
+            Iterable[
+                models_listshortcutspaginatedrequest.ListShortcutsPaginatedRequestIncludeField
+            ]
         ] = None,
         cursor: Optional[str] = None,
         filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
-        sort: Optional[Union[models.SortOptions, models.SortOptionsTypedDict]] = None,
+        sort: Optional[
+            Union[
+                models_sortoptions.SortOptions, models_sortoptions.SortOptionsTypedDict
+            ]
+        ] = None,
         query: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -765,13 +786,22 @@ class ClientShortcuts(BaseSDK):
         page_size: int,
         locale: Optional[str] = None,
         include_fields: Optional[
-            Iterable[models.ListShortcutsPaginatedRequestIncludeField]
+            Iterable[
+                models_listshortcutspaginatedrequest.ListShortcutsPaginatedRequestIncludeField
+            ]
         ] = None,
         cursor: Optional[str] = None,
         filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
-        sort: Optional[Union[models.SortOptions, models.SortOptionsTypedDict]] = None,
+        sort: Optional[
+            Union[
+                models_sortoptions.SortOptions, models_sortoptions.SortOptionsTypedDict
+            ]
+        ] = None,
         query: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -900,14 +930,14 @@ class ClientShortcuts(BaseSDK):
         url_template: Optional[str] = None,
         added_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         removed_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1040,14 +1070,14 @@ class ClientShortcuts(BaseSDK):
         url_template: Optional[str] = None,
         added_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         removed_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,

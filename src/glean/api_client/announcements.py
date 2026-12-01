@@ -5,6 +5,13 @@ from .basesdk import BaseSDK
 from datetime import datetime
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    createannouncementrequest as models_createannouncementrequest,
+    facetfilter as models_facetfilter,
+    structuredtext as models_structuredtext,
+    thumbnail as models_thumbnail,
+    updateannouncementrequest as models_updateannouncementrequest,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -20,18 +27,32 @@ class Announcements(BaseSDK):
         title: str,
         locale: Optional[str] = None,
         body: Optional[
-            Union[models.StructuredText, models.StructuredTextTypedDict]
+            Union[
+                models_structuredtext.StructuredText,
+                models_structuredtext.StructuredTextTypedDict,
+            ]
         ] = None,
         emoji: Optional[str] = None,
-        thumbnail: Optional[Union[models.Thumbnail, models.ThumbnailTypedDict]] = None,
-        banner: Optional[Union[models.Thumbnail, models.ThumbnailTypedDict]] = None,
+        thumbnail: Optional[
+            Union[models_thumbnail.Thumbnail, models_thumbnail.ThumbnailTypedDict]
+        ] = None,
+        banner: Optional[
+            Union[models_thumbnail.Thumbnail, models_thumbnail.ThumbnailTypedDict]
+        ] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         source_document_id: Optional[str] = None,
         hide_attribution: Optional[bool] = None,
-        channel: Optional[models.CreateAnnouncementRequestChannel] = None,
-        post_type: Optional[models.CreateAnnouncementRequestPostType] = None,
+        channel: Optional[
+            models_createannouncementrequest.CreateAnnouncementRequestChannel
+        ] = None,
+        post_type: Optional[
+            models_createannouncementrequest.CreateAnnouncementRequestPostType
+        ] = None,
         is_prioritized: Optional[bool] = None,
         view_url: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -169,18 +190,32 @@ class Announcements(BaseSDK):
         title: str,
         locale: Optional[str] = None,
         body: Optional[
-            Union[models.StructuredText, models.StructuredTextTypedDict]
+            Union[
+                models_structuredtext.StructuredText,
+                models_structuredtext.StructuredTextTypedDict,
+            ]
         ] = None,
         emoji: Optional[str] = None,
-        thumbnail: Optional[Union[models.Thumbnail, models.ThumbnailTypedDict]] = None,
-        banner: Optional[Union[models.Thumbnail, models.ThumbnailTypedDict]] = None,
+        thumbnail: Optional[
+            Union[models_thumbnail.Thumbnail, models_thumbnail.ThumbnailTypedDict]
+        ] = None,
+        banner: Optional[
+            Union[models_thumbnail.Thumbnail, models_thumbnail.ThumbnailTypedDict]
+        ] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         source_document_id: Optional[str] = None,
         hide_attribution: Optional[bool] = None,
-        channel: Optional[models.CreateAnnouncementRequestChannel] = None,
-        post_type: Optional[models.CreateAnnouncementRequestPostType] = None,
+        channel: Optional[
+            models_createannouncementrequest.CreateAnnouncementRequestChannel
+        ] = None,
+        post_type: Optional[
+            models_createannouncementrequest.CreateAnnouncementRequestPostType
+        ] = None,
         is_prioritized: Optional[bool] = None,
         view_url: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -523,18 +558,32 @@ class Announcements(BaseSDK):
         id: int,
         locale: Optional[str] = None,
         body: Optional[
-            Union[models.StructuredText, models.StructuredTextTypedDict]
+            Union[
+                models_structuredtext.StructuredText,
+                models_structuredtext.StructuredTextTypedDict,
+            ]
         ] = None,
         emoji: Optional[str] = None,
-        thumbnail: Optional[Union[models.Thumbnail, models.ThumbnailTypedDict]] = None,
-        banner: Optional[Union[models.Thumbnail, models.ThumbnailTypedDict]] = None,
+        thumbnail: Optional[
+            Union[models_thumbnail.Thumbnail, models_thumbnail.ThumbnailTypedDict]
+        ] = None,
+        banner: Optional[
+            Union[models_thumbnail.Thumbnail, models_thumbnail.ThumbnailTypedDict]
+        ] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         source_document_id: Optional[str] = None,
         hide_attribution: Optional[bool] = None,
-        channel: Optional[models.UpdateAnnouncementRequestChannel] = None,
-        post_type: Optional[models.UpdateAnnouncementRequestPostType] = None,
+        channel: Optional[
+            models_updateannouncementrequest.UpdateAnnouncementRequestChannel
+        ] = None,
+        post_type: Optional[
+            models_updateannouncementrequest.UpdateAnnouncementRequestPostType
+        ] = None,
         is_prioritized: Optional[bool] = None,
         view_url: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -675,18 +724,32 @@ class Announcements(BaseSDK):
         id: int,
         locale: Optional[str] = None,
         body: Optional[
-            Union[models.StructuredText, models.StructuredTextTypedDict]
+            Union[
+                models_structuredtext.StructuredText,
+                models_structuredtext.StructuredTextTypedDict,
+            ]
         ] = None,
         emoji: Optional[str] = None,
-        thumbnail: Optional[Union[models.Thumbnail, models.ThumbnailTypedDict]] = None,
-        banner: Optional[Union[models.Thumbnail, models.ThumbnailTypedDict]] = None,
+        thumbnail: Optional[
+            Union[models_thumbnail.Thumbnail, models_thumbnail.ThumbnailTypedDict]
+        ] = None,
+        banner: Optional[
+            Union[models_thumbnail.Thumbnail, models_thumbnail.ThumbnailTypedDict]
+        ] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         source_document_id: Optional[str] = None,
         hide_attribution: Optional[bool] = None,
-        channel: Optional[models.UpdateAnnouncementRequestChannel] = None,
-        post_type: Optional[models.UpdateAnnouncementRequestPostType] = None,
+        channel: Optional[
+            models_updateannouncementrequest.UpdateAnnouncementRequestChannel
+        ] = None,
+        post_type: Optional[
+            models_updateannouncementrequest.UpdateAnnouncementRequestPostType
+        ] = None,
         is_prioritized: Optional[bool] = None,
         view_url: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,

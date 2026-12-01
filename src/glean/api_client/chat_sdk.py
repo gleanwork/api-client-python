@@ -4,6 +4,11 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    platform_chat_create_streamop as models_platform_chat_create_streamop,
+    platform_chat_createop as models_platform_chat_createop,
+    platformreasoningeffort as models_platformreasoningeffort,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import eventstreaming, get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -15,10 +20,15 @@ class ChatSDK(BaseSDK):
         self,
         *,
         input: Union[
-            models.PlatformChatCreateInput, models.PlatformChatCreateInputTypedDict
+            models_platform_chat_createop.PlatformChatCreateInput,
+            models_platform_chat_createop.PlatformChatCreateInputTypedDict,
         ],
         store: Optional[bool] = True,
         conversation_id: Optional[str] = None,
+        model: Optional[str] = None,
+        reasoning_effort: Optional[
+            models_platformreasoningeffort.PlatformReasoningEffort
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -34,6 +44,10 @@ class ChatSDK(BaseSDK):
         :param store: When true (default), persist the interaction and return a `conversation_id`. When false, run ephemerally with no persistence.
 
         :param conversation_id: Continue an existing stored conversation. Incompatible with message-array `input` and with `store: false`.
+
+        :param model: Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model.
+
+        :param reasoning_effort: Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies. When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other request checks still apply.
 
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -54,6 +68,8 @@ class ChatSDK(BaseSDK):
             input=utils.get_pydantic_model(input, models.PlatformChatCreateInput),
             store=store,
             conversation_id=conversation_id,
+            model=model,
+            reasoning_effort=reasoning_effort,
         )
 
         req = self._build_request(
@@ -138,10 +154,15 @@ class ChatSDK(BaseSDK):
         self,
         *,
         input: Union[
-            models.PlatformChatCreateInput, models.PlatformChatCreateInputTypedDict
+            models_platform_chat_createop.PlatformChatCreateInput,
+            models_platform_chat_createop.PlatformChatCreateInputTypedDict,
         ],
         store: Optional[bool] = True,
         conversation_id: Optional[str] = None,
+        model: Optional[str] = None,
+        reasoning_effort: Optional[
+            models_platformreasoningeffort.PlatformReasoningEffort
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -157,6 +178,10 @@ class ChatSDK(BaseSDK):
         :param store: When true (default), persist the interaction and return a `conversation_id`. When false, run ephemerally with no persistence.
 
         :param conversation_id: Continue an existing stored conversation. Incompatible with message-array `input` and with `store: false`.
+
+        :param model: Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model.
+
+        :param reasoning_effort: Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies. When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other request checks still apply.
 
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -177,6 +202,8 @@ class ChatSDK(BaseSDK):
             input=utils.get_pydantic_model(input, models.PlatformChatCreateInput),
             store=store,
             conversation_id=conversation_id,
+            model=model,
+            reasoning_effort=reasoning_effort,
         )
 
         req = self._build_request_async(
@@ -949,11 +976,15 @@ class ChatSDK(BaseSDK):
         self,
         *,
         input: Union[
-            models.PlatformChatCreateStreamInput,
-            models.PlatformChatCreateStreamInputTypedDict,
+            models_platform_chat_create_streamop.PlatformChatCreateStreamInput,
+            models_platform_chat_create_streamop.PlatformChatCreateStreamInputTypedDict,
         ],
         store: Optional[bool] = True,
         conversation_id: Optional[str] = None,
+        model: Optional[str] = None,
+        reasoning_effort: Optional[
+            models_platformreasoningeffort.PlatformReasoningEffort
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -969,6 +1000,10 @@ class ChatSDK(BaseSDK):
         :param store: When true (default), persist the interaction and return a `conversation_id`. When false, run ephemerally with no persistence.
 
         :param conversation_id: Continue an existing stored conversation. Incompatible with message-array `input` and with `store: false`.
+
+        :param model: Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model.
+
+        :param reasoning_effort: Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies. When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other request checks still apply.
 
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -989,6 +1024,8 @@ class ChatSDK(BaseSDK):
             input=utils.get_pydantic_model(input, models.PlatformChatCreateStreamInput),
             store=store,
             conversation_id=conversation_id,
+            model=model,
+            reasoning_effort=reasoning_effort,
         )
 
         req = self._build_request(
@@ -1085,11 +1122,15 @@ class ChatSDK(BaseSDK):
         self,
         *,
         input: Union[
-            models.PlatformChatCreateStreamInput,
-            models.PlatformChatCreateStreamInputTypedDict,
+            models_platform_chat_create_streamop.PlatformChatCreateStreamInput,
+            models_platform_chat_create_streamop.PlatformChatCreateStreamInputTypedDict,
         ],
         store: Optional[bool] = True,
         conversation_id: Optional[str] = None,
+        model: Optional[str] = None,
+        reasoning_effort: Optional[
+            models_platformreasoningeffort.PlatformReasoningEffort
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1105,6 +1146,10 @@ class ChatSDK(BaseSDK):
         :param store: When true (default), persist the interaction and return a `conversation_id`. When false, run ephemerally with no persistence.
 
         :param conversation_id: Continue an existing stored conversation. Incompatible with message-array `input` and with `store: false`.
+
+        :param model: Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model.
+
+        :param reasoning_effort: Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies. When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other request checks still apply.
 
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1125,6 +1170,8 @@ class ChatSDK(BaseSDK):
             input=utils.get_pydantic_model(input, models.PlatformChatCreateStreamInput),
             store=store,
             conversation_id=conversation_id,
+            model=model,
+            reasoning_effort=reasoning_effort,
         )
 
         req = self._build_request_async(

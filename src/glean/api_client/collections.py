@@ -4,6 +4,12 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    collectionitemdescriptor as models_collectionitemdescriptor,
+    facetfilter as models_facetfilter,
+    thumbnail as models_thumbnail,
+    userrolespecification as models_userrolespecification,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -18,8 +24,10 @@ class Collections(BaseSDK):
         locale: Optional[str] = None,
         added_collection_item_descriptors: Optional[
             Union[
-                Iterable[models.CollectionItemDescriptor],
-                Iterable[models.CollectionItemDescriptorTypedDict],
+                Iterable[models_collectionitemdescriptor.CollectionItemDescriptor],
+                Iterable[
+                    models_collectionitemdescriptor.CollectionItemDescriptorTypedDict
+                ],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -131,8 +139,10 @@ class Collections(BaseSDK):
         locale: Optional[str] = None,
         added_collection_item_descriptors: Optional[
             Union[
-                Iterable[models.CollectionItemDescriptor],
-                Iterable[models.CollectionItemDescriptorTypedDict],
+                Iterable[models_collectionitemdescriptor.CollectionItemDescriptor],
+                Iterable[
+                    models_collectionitemdescriptor.CollectionItemDescriptorTypedDict
+                ],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -245,23 +255,28 @@ class Collections(BaseSDK):
         description: Optional[str] = None,
         added_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         removed_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         icon: Optional[str] = None,
         admin_locked: Optional[bool] = None,
         parent_id: Optional[int] = None,
-        thumbnail: Optional[Union[models.Thumbnail, models.ThumbnailTypedDict]] = None,
+        thumbnail: Optional[
+            Union[models_thumbnail.Thumbnail, models_thumbnail.ThumbnailTypedDict]
+        ] = None,
         allowed_datasource: Optional[str] = None,
         new_next_item_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -403,23 +418,28 @@ class Collections(BaseSDK):
         description: Optional[str] = None,
         added_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         removed_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         icon: Optional[str] = None,
         admin_locked: Optional[bool] = None,
         parent_id: Optional[int] = None,
-        thumbnail: Optional[Union[models.Thumbnail, models.ThumbnailTypedDict]] = None,
+        thumbnail: Optional[
+            Union[models_thumbnail.Thumbnail, models_thumbnail.ThumbnailTypedDict]
+        ] = None,
         allowed_datasource: Optional[str] = None,
         new_next_item_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1004,23 +1024,28 @@ class Collections(BaseSDK):
         description: Optional[str] = None,
         added_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         removed_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         icon: Optional[str] = None,
         admin_locked: Optional[bool] = None,
         parent_id: Optional[int] = None,
-        thumbnail: Optional[Union[models.Thumbnail, models.ThumbnailTypedDict]] = None,
+        thumbnail: Optional[
+            Union[models_thumbnail.Thumbnail, models_thumbnail.ThumbnailTypedDict]
+        ] = None,
         allowed_datasource: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1162,23 +1187,28 @@ class Collections(BaseSDK):
         description: Optional[str] = None,
         added_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         removed_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         icon: Optional[str] = None,
         admin_locked: Optional[bool] = None,
         parent_id: Optional[int] = None,
-        thumbnail: Optional[Union[models.Thumbnail, models.ThumbnailTypedDict]] = None,
+        thumbnail: Optional[
+            Union[models_thumbnail.Thumbnail, models_thumbnail.ThumbnailTypedDict]
+        ] = None,
         allowed_datasource: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,

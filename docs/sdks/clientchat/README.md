@@ -14,6 +14,7 @@
 * [retrieve_files](#retrieve_files) - Get files uploaded by a user for Chat
 * [delete_files](#delete_files) - Delete files uploaded by a user for chat
 * [retrieve_file](#retrieve_file) - Download a chat file
+* [retrieve_image](#retrieve_image) - Download a document image
 * [create_stream](#create_stream) - Chat
 
 ## create
@@ -519,6 +520,47 @@ with Glean(
 | `file_id`                                                                                                                  | *str*                                                                                                                      | :heavy_check_mark:                                                                                                         | Identifier of the chat file to download.                                                                                   |
 | `preview`                                                                                                                  | *Optional[bool]*                                                                                                           | :heavy_minus_sign:                                                                                                         | When true and the file is a PDF, the response is served inline (Content-Disposition: inline) instead of as an attachment.<br/> |
 | `retries`                                                                                                                  | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                           | :heavy_minus_sign:                                                                                                         | Configuration to override the default retry behavior of the client.                                                        |
+
+### Response
+
+**[httpx.Response](../../models/.md)**
+
+### Errors
+
+| Error Type        | Status Code       | Content Type      |
+| ----------------- | ----------------- | ----------------- |
+| errors.GleanError | 4XX, 5XX          | \*/\*             |
+
+## retrieve_image
+
+Download an image from an indexed document, such as an image linked in a chat response. Chat responses link these images as `/api/v1/images?key=<key>`; pass the same key here. Returns the image bytes with a Content-Type header matching the image format. Only document images are supported, and the caller must have access to the source document.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="getImage" method="get" path="/rest/api/v1/images" -->
+```python
+from glean.api_client import Glean
+import os
+
+
+with Glean(
+    api_token=os.getenv("GLEAN_API_TOKEN"),
+) as glean:
+
+    res = glean.client.chat.retrieve_image(key="<key>")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `key`                                                               | *str*                                                               | :heavy_check_mark:                                                  | Image key from the image URL in a chat response.                    |
+| `retries`                                                           | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)    | :heavy_minus_sign:                                                  | Configuration to override the default retry behavior of the client. |
 
 ### Response
 

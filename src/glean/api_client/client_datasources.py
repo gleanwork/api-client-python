@@ -4,6 +4,9 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    datasourceinstanceconfiguration as models_datasourceinstanceconfiguration,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -215,8 +218,8 @@ class ClientDatasources(BaseSDK):
         datasource_id: str,
         instance_id: str,
         configuration: Union[
-            models.DatasourceInstanceConfiguration,
-            models.DatasourceInstanceConfigurationTypedDict,
+            models_datasourceinstanceconfiguration.DatasourceInstanceConfiguration,
+            models_datasourceinstanceconfiguration.DatasourceInstanceConfigurationTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -331,8 +334,8 @@ class ClientDatasources(BaseSDK):
         datasource_id: str,
         instance_id: str,
         configuration: Union[
-            models.DatasourceInstanceConfiguration,
-            models.DatasourceInstanceConfigurationTypedDict,
+            models_datasourceinstanceconfiguration.DatasourceInstanceConfiguration,
+            models_datasourceinstanceconfiguration.DatasourceInstanceConfigurationTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -638,8 +641,8 @@ class ClientDatasources(BaseSDK):
         *,
         datasource_instance_id: str,
         credentials: Union[
-            models.DatasourceInstanceConfiguration,
-            models.DatasourceInstanceConfigurationTypedDict,
+            models_datasourceinstanceconfiguration.DatasourceInstanceConfiguration,
+            models_datasourceinstanceconfiguration.DatasourceInstanceConfigurationTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -752,8 +755,8 @@ class ClientDatasources(BaseSDK):
         *,
         datasource_instance_id: str,
         credentials: Union[
-            models.DatasourceInstanceConfiguration,
-            models.DatasourceInstanceConfigurationTypedDict,
+            models_datasourceinstanceconfiguration.DatasourceInstanceConfiguration,
+            models_datasourceinstanceconfiguration.DatasourceInstanceConfigurationTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,

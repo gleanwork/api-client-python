@@ -4,6 +4,12 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    platformskillcreaterequest as models_platformskillcreaterequest,
+    platformskillupdatestatus as models_platformskillupdatestatus,
+    platformskillvalidationrequest as models_platformskillvalidationrequest,
+    platformskillversioncreaterequest as models_platformskillversioncreaterequest,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import eventstreaming, get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -15,8 +21,8 @@ class Skills(BaseSDK):
         self,
         *,
         file: Union[
-            models.PlatformSkillCreateRequestFile,
-            models.PlatformSkillCreateRequestFileTypedDict,
+            models_platformskillcreaterequest.PlatformSkillCreateRequestFile,
+            models_platformskillcreaterequest.PlatformSkillCreateRequestFileTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -130,8 +136,8 @@ class Skills(BaseSDK):
         self,
         *,
         file: Union[
-            models.PlatformSkillCreateRequestFile,
-            models.PlatformSkillCreateRequestFileTypedDict,
+            models_platformskillcreaterequest.PlatformSkillCreateRequestFile,
+            models_platformskillcreaterequest.PlatformSkillCreateRequestFileTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -709,8 +715,8 @@ class Skills(BaseSDK):
         self,
         *,
         file: Union[
-            models.PlatformSkillValidationRequestFile,
-            models.PlatformSkillValidationRequestFileTypedDict,
+            models_platformskillvalidationrequest.PlatformSkillValidationRequestFile,
+            models_platformskillvalidationrequest.PlatformSkillValidationRequestFileTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -832,8 +838,8 @@ class Skills(BaseSDK):
         self,
         *,
         file: Union[
-            models.PlatformSkillValidationRequestFile,
-            models.PlatformSkillValidationRequestFileTypedDict,
+            models_platformskillvalidationrequest.PlatformSkillValidationRequestFile,
+            models_platformskillvalidationrequest.PlatformSkillValidationRequestFileTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1199,7 +1205,7 @@ class Skills(BaseSDK):
         self,
         *,
         skill_id: str,
-        status: models.PlatformSkillUpdateStatus,
+        status: models_platformskillupdatestatus.PlatformSkillUpdateStatus,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1321,7 +1327,7 @@ class Skills(BaseSDK):
         self,
         *,
         skill_id: str,
-        status: models.PlatformSkillUpdateStatus,
+        status: models_platformskillupdatestatus.PlatformSkillUpdateStatus,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2350,8 +2356,8 @@ class Skills(BaseSDK):
         *,
         skill_id: str,
         file: Union[
-            models.PlatformSkillVersionCreateRequestFile,
-            models.PlatformSkillVersionCreateRequestFileTypedDict,
+            models_platformskillversioncreaterequest.PlatformSkillVersionCreateRequestFile,
+            models_platformskillversioncreaterequest.PlatformSkillVersionCreateRequestFileTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2478,8 +2484,8 @@ class Skills(BaseSDK):
         *,
         skill_id: str,
         file: Union[
-            models.PlatformSkillVersionCreateRequestFile,
-            models.PlatformSkillVersionCreateRequestFileTypedDict,
+            models_platformskillversioncreaterequest.PlatformSkillVersionCreateRequestFile,
+            models_platformskillversioncreaterequest.PlatformSkillVersionCreateRequestFileTypedDict,
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,

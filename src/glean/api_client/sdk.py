@@ -18,11 +18,13 @@ import weakref
 if TYPE_CHECKING:
     from glean.api_client.admin import Admin
     from glean.api_client.agents import Agents
+    from glean.api_client.anonymousauthtokens import Anonymousauthtokens
     from glean.api_client.chat_sdk import ChatSDK
     from glean.api_client.client import Client
     from glean.api_client.departments import Departments
     from glean.api_client.documents_sdk import DocumentsSDK
     from glean.api_client.indexing import Indexing
+    from glean.api_client.models_ import Models
     from glean.api_client.search import Search
     from glean.api_client.skills import Skills
     from glean.api_client.triggers import Triggers
@@ -51,10 +53,12 @@ class Glean(BaseSDK):
 
     agents: "Agents"
     chat: "ChatSDK"
+    models: "Models"
     skills: "Skills"
     search: "Search"
     admin: "Admin"
     departments: "Departments"
+    anonymousauthtokens: "Anonymousauthtokens"
     users: "Users"
     documents: "DocumentsSDK"
     triggers: "Triggers"
@@ -63,10 +67,15 @@ class Glean(BaseSDK):
     _sub_sdk_map = {
         "agents": ("glean.api_client.agents", "Agents"),
         "chat": ("glean.api_client.chat_sdk", "ChatSDK"),
+        "models": ("glean.api_client.models_", "Models"),
         "skills": ("glean.api_client.skills", "Skills"),
         "search": ("glean.api_client.search", "Search"),
         "admin": ("glean.api_client.admin", "Admin"),
         "departments": ("glean.api_client.departments", "Departments"),
+        "anonymousauthtokens": (
+            "glean.api_client.anonymousauthtokens",
+            "Anonymousauthtokens",
+        ),
         "users": ("glean.api_client.users", "Users"),
         "documents": ("glean.api_client.documents_sdk", "DocumentsSDK"),
         "triggers": ("glean.api_client.triggers", "Triggers"),

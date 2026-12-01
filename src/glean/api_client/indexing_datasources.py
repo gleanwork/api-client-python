@@ -4,6 +4,12 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    canonicalizingregextype as models_canonicalizingregextype,
+    customdatasourceconfig as models_customdatasourceconfig,
+    objectdefinition as models_objectdefinition,
+    quicklink as models_quicklink,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -17,37 +23,48 @@ class IndexingDatasources(BaseSDK):
         name: str,
         display_name: Optional[str] = None,
         datasource_category: Optional[
-            models.DatasourceCategory
+            models_customdatasourceconfig.DatasourceCategory
         ] = models.DatasourceCategory.UNCATEGORIZED,
         url_regex: Optional[str] = None,
         icon_url: Optional[str] = None,
         object_definitions: Optional[
             Union[
-                Iterable[models.ObjectDefinition],
-                Iterable[models.ObjectDefinitionTypedDict],
+                Iterable[models_objectdefinition.ObjectDefinition],
+                Iterable[models_objectdefinition.ObjectDefinitionTypedDict],
             ]
         ] = None,
         suggestion_text: Optional[str] = None,
         home_url: Optional[str] = None,
         crawler_seed_urls: Optional[Iterable[str]] = None,
         icon_dark_url: Optional[str] = None,
-        hide_built_in_facets: Optional[Iterable[models.HideBuiltInFacet]] = None,
+        hide_built_in_facets: Optional[
+            Iterable[models_customdatasourceconfig.HideBuiltInFacet]
+        ] = None,
         canonicalizing_url_regex: Optional[
             Union[
-                Iterable[models.CanonicalizingRegexType],
-                Iterable[models.CanonicalizingRegexTypeTypedDict],
+                Iterable[models_canonicalizingregextype.CanonicalizingRegexType],
+                Iterable[
+                    models_canonicalizingregextype.CanonicalizingRegexTypeTypedDict
+                ],
             ]
         ] = None,
         canonicalizing_title_regex: Optional[
             Union[
-                Iterable[models.CanonicalizingRegexType],
-                Iterable[models.CanonicalizingRegexTypeTypedDict],
+                Iterable[models_canonicalizingregextype.CanonicalizingRegexType],
+                Iterable[
+                    models_canonicalizingregextype.CanonicalizingRegexTypeTypedDict
+                ],
             ]
         ] = None,
         redlist_title_regex: Optional[str] = None,
-        connector_type: Optional[models.CustomDatasourceConfigConnectorType] = None,
+        connector_type: Optional[
+            models_customdatasourceconfig.CustomDatasourceConfigConnectorType
+        ] = None,
         quicklinks: Optional[
-            Union[Iterable[models.Quicklink], Iterable[models.QuicklinkTypedDict]]
+            Union[
+                Iterable[models_quicklink.Quicklink],
+                Iterable[models_quicklink.QuicklinkTypedDict],
+            ]
         ] = None,
         render_config_preset: Optional[str] = None,
         aliases: Optional[Iterable[str]] = None,
@@ -214,37 +231,48 @@ class IndexingDatasources(BaseSDK):
         name: str,
         display_name: Optional[str] = None,
         datasource_category: Optional[
-            models.DatasourceCategory
+            models_customdatasourceconfig.DatasourceCategory
         ] = models.DatasourceCategory.UNCATEGORIZED,
         url_regex: Optional[str] = None,
         icon_url: Optional[str] = None,
         object_definitions: Optional[
             Union[
-                Iterable[models.ObjectDefinition],
-                Iterable[models.ObjectDefinitionTypedDict],
+                Iterable[models_objectdefinition.ObjectDefinition],
+                Iterable[models_objectdefinition.ObjectDefinitionTypedDict],
             ]
         ] = None,
         suggestion_text: Optional[str] = None,
         home_url: Optional[str] = None,
         crawler_seed_urls: Optional[Iterable[str]] = None,
         icon_dark_url: Optional[str] = None,
-        hide_built_in_facets: Optional[Iterable[models.HideBuiltInFacet]] = None,
+        hide_built_in_facets: Optional[
+            Iterable[models_customdatasourceconfig.HideBuiltInFacet]
+        ] = None,
         canonicalizing_url_regex: Optional[
             Union[
-                Iterable[models.CanonicalizingRegexType],
-                Iterable[models.CanonicalizingRegexTypeTypedDict],
+                Iterable[models_canonicalizingregextype.CanonicalizingRegexType],
+                Iterable[
+                    models_canonicalizingregextype.CanonicalizingRegexTypeTypedDict
+                ],
             ]
         ] = None,
         canonicalizing_title_regex: Optional[
             Union[
-                Iterable[models.CanonicalizingRegexType],
-                Iterable[models.CanonicalizingRegexTypeTypedDict],
+                Iterable[models_canonicalizingregextype.CanonicalizingRegexType],
+                Iterable[
+                    models_canonicalizingregextype.CanonicalizingRegexTypeTypedDict
+                ],
             ]
         ] = None,
         redlist_title_regex: Optional[str] = None,
-        connector_type: Optional[models.CustomDatasourceConfigConnectorType] = None,
+        connector_type: Optional[
+            models_customdatasourceconfig.CustomDatasourceConfigConnectorType
+        ] = None,
         quicklinks: Optional[
-            Union[Iterable[models.Quicklink], Iterable[models.QuicklinkTypedDict]]
+            Union[
+                Iterable[models_quicklink.Quicklink],
+                Iterable[models_quicklink.QuicklinkTypedDict],
+            ]
         ] = None,
         render_config_preset: Optional[str] = None,
         aliases: Optional[Iterable[str]] = None,

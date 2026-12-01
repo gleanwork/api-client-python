@@ -4,6 +4,7 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import messagesrequest as models_messagesrequest
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -14,12 +15,12 @@ class Messages(BaseSDK):
     def retrieve(
         self,
         *,
-        id_type: models.IDType,
+        id_type: models_messagesrequest.IDType,
         id: str,
-        datasource: models.Datasource,
+        datasource: models_messagesrequest.Datasource,
         locale: Optional[str] = None,
         workspace_id: Optional[str] = None,
-        direction: Optional[models.MessagesRequestDirection] = None,
+        direction: Optional[models_messagesrequest.MessagesRequestDirection] = None,
         timestamp_millis: Optional[int] = None,
         include_root_message: Optional[bool] = None,
         datasource_instance_display_name: Optional[str] = None,
@@ -133,12 +134,12 @@ class Messages(BaseSDK):
     async def retrieve_async(
         self,
         *,
-        id_type: models.IDType,
+        id_type: models_messagesrequest.IDType,
         id: str,
-        datasource: models.Datasource,
+        datasource: models_messagesrequest.Datasource,
         locale: Optional[str] = None,
         workspace_id: Optional[str] = None,
-        direction: Optional[models.MessagesRequestDirection] = None,
+        direction: Optional[models_messagesrequest.MessagesRequestDirection] = None,
         timestamp_millis: Optional[int] = None,
         include_root_message: Optional[bool] = None,
         datasource_instance_display_name: Optional[str] = None,

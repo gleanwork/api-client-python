@@ -4,6 +4,10 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    externalshortcut as models_externalshortcut,
+    indexingshortcut as models_indexingshortcut,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from typing import Iterable, List, Mapping, Optional, Union
@@ -15,8 +19,8 @@ class IndexingShortcuts(BaseSDK):
         *,
         upload_id: str,
         shortcuts: Union[
-            Iterable[models.ExternalShortcut],
-            Iterable[models.ExternalShortcutTypedDict],
+            Iterable[models_externalshortcut.ExternalShortcut],
+            Iterable[models_externalshortcut.ExternalShortcutTypedDict],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -121,8 +125,8 @@ class IndexingShortcuts(BaseSDK):
         *,
         upload_id: str,
         shortcuts: Union[
-            Iterable[models.ExternalShortcut],
-            Iterable[models.ExternalShortcutTypedDict],
+            Iterable[models_externalshortcut.ExternalShortcut],
+            Iterable[models_externalshortcut.ExternalShortcutTypedDict],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -227,8 +231,8 @@ class IndexingShortcuts(BaseSDK):
         *,
         upload_id: str,
         shortcuts: Union[
-            Iterable[models.IndexingShortcut],
-            Iterable[models.IndexingShortcutTypedDict],
+            Iterable[models_indexingshortcut.IndexingShortcut],
+            Iterable[models_indexingshortcut.IndexingShortcutTypedDict],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -333,8 +337,8 @@ class IndexingShortcuts(BaseSDK):
         *,
         upload_id: str,
         shortcuts: Union[
-            Iterable[models.IndexingShortcut],
-            Iterable[models.IndexingShortcutTypedDict],
+            Iterable[models_indexingshortcut.IndexingShortcut],
+            Iterable[models_indexingshortcut.IndexingShortcutTypedDict],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,

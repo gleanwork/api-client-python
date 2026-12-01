@@ -4,6 +4,14 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    answercreationdata as models_answercreationdata,
+    documentspec_union as models_documentspec_union,
+    editanswerrequest as models_editanswerrequest,
+    facetfilter as models_facetfilter,
+    structuredtextmutableproperties as models_structuredtextmutableproperties,
+    userrolespecification as models_userrolespecification,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -15,7 +23,10 @@ class Answers(BaseSDK):
     def create(
         self,
         *,
-        data: Union[models.AnswerCreationData, models.AnswerCreationDataTypedDict],
+        data: Union[
+            models_answercreationdata.AnswerCreationData,
+            models_answercreationdata.AnswerCreationDataTypedDict,
+        ],
         locale: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -117,7 +128,10 @@ class Answers(BaseSDK):
     async def create_async(
         self,
         *,
-        data: Union[models.AnswerCreationData, models.AnswerCreationDataTypedDict],
+        data: Union[
+            models_answercreationdata.AnswerCreationData,
+            models_answercreationdata.AnswerCreationDataTypedDict,
+        ],
         locale: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -437,36 +451,44 @@ class Answers(BaseSDK):
         body_text: Optional[str] = None,
         board_id: Optional[int] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         added_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         removed_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         source_document_spec: Optional[
-            Union[models.DocumentSpecUnion, models.DocumentSpecUnionTypedDict]
+            Union[
+                models_documentspec_union.DocumentSpecUnion,
+                models_documentspec_union.DocumentSpecUnionTypedDict,
+            ]
         ] = None,
-        source_type: Optional[models.EditAnswerRequestSourceType] = None,
+        source_type: Optional[
+            models_editanswerrequest.EditAnswerRequestSourceType
+        ] = None,
         added_collections: Optional[Iterable[int]] = None,
         removed_collections: Optional[Iterable[int]] = None,
         combined_answer_text: Optional[
             Union[
-                models.StructuredTextMutableProperties,
-                models.StructuredTextMutablePropertiesTypedDict,
+                models_structuredtextmutableproperties.StructuredTextMutableProperties,
+                models_structuredtextmutableproperties.StructuredTextMutablePropertiesTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -624,36 +646,44 @@ class Answers(BaseSDK):
         body_text: Optional[str] = None,
         board_id: Optional[int] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         added_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         removed_roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         roles: Optional[
             Union[
-                Iterable[models.UserRoleSpecification],
-                Iterable[models.UserRoleSpecificationTypedDict],
+                Iterable[models_userrolespecification.UserRoleSpecification],
+                Iterable[models_userrolespecification.UserRoleSpecificationTypedDict],
             ]
         ] = None,
         source_document_spec: Optional[
-            Union[models.DocumentSpecUnion, models.DocumentSpecUnionTypedDict]
+            Union[
+                models_documentspec_union.DocumentSpecUnion,
+                models_documentspec_union.DocumentSpecUnionTypedDict,
+            ]
         ] = None,
-        source_type: Optional[models.EditAnswerRequestSourceType] = None,
+        source_type: Optional[
+            models_editanswerrequest.EditAnswerRequestSourceType
+        ] = None,
         added_collections: Optional[Iterable[int]] = None,
         removed_collections: Optional[Iterable[int]] = None,
         combined_answer_text: Optional[
             Union[
-                models.StructuredTextMutableProperties,
-                models.StructuredTextMutablePropertiesTypedDict,
+                models_structuredtextmutableproperties.StructuredTextMutableProperties,
+                models_structuredtextmutableproperties.StructuredTextMutablePropertiesTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
