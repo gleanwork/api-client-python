@@ -93,6 +93,7 @@ class Agents(BaseSDK):
                 models_platformagenttrigger.PlatformAgentTriggerTypedDict,
             ]
         ] = None,
+        draft: Optional[bool] = False,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -100,7 +101,7 @@ class Agents(BaseSDK):
     ) -> models.PlatformAgentGetResponse:
         r"""Create agent
 
-        Create and publish an agent from its complete definition.
+        Create an agent from its complete definition. The agent is published unless `draft` is true.
 
 
         :param name: Human-readable name.
@@ -120,6 +121,8 @@ class Agents(BaseSDK):
         :param subagents: Subagents the agent dispatches work to. Subagents cannot contain subagents, and their dependencies may only reference published skills.
 
         :param trigger: How the agent is invoked. Applies to top-level agents only.
+        :param draft: Whether to save the agent as an unpublished draft instead of publishing it.
+
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -168,6 +171,7 @@ class Agents(BaseSDK):
             trigger=utils.get_pydantic_model(
                 trigger, Optional[models.PlatformAgentTrigger]
             ),
+            draft=draft,
         )
 
         req = self._build_request(
@@ -316,6 +320,7 @@ class Agents(BaseSDK):
                 models_platformagenttrigger.PlatformAgentTriggerTypedDict,
             ]
         ] = None,
+        draft: Optional[bool] = False,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -323,7 +328,7 @@ class Agents(BaseSDK):
     ) -> models.PlatformAgentGetResponse:
         r"""Create agent
 
-        Create and publish an agent from its complete definition.
+        Create an agent from its complete definition. The agent is published unless `draft` is true.
 
 
         :param name: Human-readable name.
@@ -343,6 +348,8 @@ class Agents(BaseSDK):
         :param subagents: Subagents the agent dispatches work to. Subagents cannot contain subagents, and their dependencies may only reference published skills.
 
         :param trigger: How the agent is invoked. Applies to top-level agents only.
+        :param draft: Whether to save the agent as an unpublished draft instead of publishing it.
+
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -391,6 +398,7 @@ class Agents(BaseSDK):
             trigger=utils.get_pydantic_model(
                 trigger, Optional[models.PlatformAgentTrigger]
             ),
+            draft=draft,
         )
 
         req = self._build_request_async(
@@ -987,6 +995,7 @@ class Agents(BaseSDK):
                 models_platformagenttrigger.PlatformAgentTriggerTypedDict,
             ]
         ] = None,
+        draft: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -994,7 +1003,7 @@ class Agents(BaseSDK):
     ) -> models.PlatformAgentGetResponse:
         r"""Update agent
 
-        Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+        Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to a published agent are published. Updates to a draft agent stay in its draft until `draft` is false.
 
 
         :param agent_id: The ID of the agent to update.
@@ -1016,6 +1025,8 @@ class Agents(BaseSDK):
         :param subagents: Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list replaces the entire saved list, so saved subagents left out are removed. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
 
         :param trigger: How the agent is invoked. Applies to top-level agents only.
+        :param draft: Whether the update is saved as an unpublished draft. Defaults to the agent's current state. `false` publishes a draft agent. `true` isn't allowed for a published agent.
+
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1066,6 +1077,7 @@ class Agents(BaseSDK):
                 trigger=utils.get_pydantic_model(
                     trigger, Optional[models.PlatformAgentTrigger]
                 ),
+                draft=draft,
             ),
         )
 
@@ -1219,6 +1231,7 @@ class Agents(BaseSDK):
                 models_platformagenttrigger.PlatformAgentTriggerTypedDict,
             ]
         ] = None,
+        draft: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1226,7 +1239,7 @@ class Agents(BaseSDK):
     ) -> models.PlatformAgentGetResponse:
         r"""Update agent
 
-        Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+        Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to a published agent are published. Updates to a draft agent stay in its draft until `draft` is false.
 
 
         :param agent_id: The ID of the agent to update.
@@ -1248,6 +1261,8 @@ class Agents(BaseSDK):
         :param subagents: Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list replaces the entire saved list, so saved subagents left out are removed. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
 
         :param trigger: How the agent is invoked. Applies to top-level agents only.
+        :param draft: Whether the update is saved as an unpublished draft. Defaults to the agent's current state. `false` publishes a draft agent. `true` isn't allowed for a published agent.
+
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1298,6 +1313,7 @@ class Agents(BaseSDK):
                 trigger=utils.get_pydantic_model(
                     trigger, Optional[models.PlatformAgentTrigger]
                 ),
+                draft=draft,
             ),
         )
 

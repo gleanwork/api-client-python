@@ -69,6 +69,10 @@ class PlatformAgentCreateRequestTypedDict(TypedDict):
     """
     trigger: NotRequired[PlatformAgentTriggerTypedDict]
     r"""How the agent is invoked. Applies to top-level agents only."""
+    draft: NotRequired[bool]
+    r"""Whether to save the agent as an unpublished draft instead of publishing it.
+
+    """
 
 
 class PlatformAgentCreateRequest(BaseModel):
@@ -121,6 +125,11 @@ class PlatformAgentCreateRequest(BaseModel):
     trigger: Optional[PlatformAgentTrigger] = None
     r"""How the agent is invoked. Applies to top-level agents only."""
 
+    draft: Optional[bool] = False
+    r"""Whether to save the agent as an unpublished draft instead of publishing it.
+
+    """
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -140,6 +149,7 @@ class PlatformAgentCreateRequest(BaseModel):
                 "channels",
                 "subagents",
                 "trigger",
+                "draft",
             ]
         )
         exclude_none = current_exclude_none()
