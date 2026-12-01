@@ -216,6 +216,7 @@ def test_agents_platform_agents_create():
                     "name": "HR Policy Agent",
                 },
             ],
+            draft=False,
         )
         assert res is not None
 
