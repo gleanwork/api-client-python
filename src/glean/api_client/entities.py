@@ -5,6 +5,12 @@ from .basesdk import BaseSDK
 from enum import Enum
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    facetfilter as models_facetfilter,
+    listentitiesrequest as models_listentitiesrequest,
+    peoplerequest as models_peoplerequest,
+    sortoptions as models_sortoptions,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -22,24 +28,30 @@ class Entities(BaseSDK):
         *,
         locale: Optional[str] = None,
         filter_: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         sort: Optional[
-            Union[Iterable[models.SortOptions], Iterable[models.SortOptionsTypedDict]]
+            Union[
+                Iterable[models_sortoptions.SortOptions],
+                Iterable[models_sortoptions.SortOptionsTypedDict],
+            ]
         ] = None,
         entity_type: Optional[
-            models.ListEntitiesRequestEntityType
+            models_listentitiesrequest.ListEntitiesRequestEntityType
         ] = models.ListEntitiesRequestEntityType.PEOPLE,
         datasource: Optional[str] = None,
         query: Optional[str] = None,
         include_fields: Optional[
-            Iterable[models.ListEntitiesRequestIncludeField]
+            Iterable[models_listentitiesrequest.ListEntitiesRequestIncludeField]
         ] = None,
         page_size: Optional[int] = None,
         cursor: Optional[str] = None,
         source: Optional[str] = None,
         request_type: Optional[
-            models.ListEntitiesRequestRequestType
+            models_listentitiesrequest.ListEntitiesRequestRequestType
         ] = models.ListEntitiesRequestRequestType.STANDARD,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -166,24 +178,30 @@ class Entities(BaseSDK):
         *,
         locale: Optional[str] = None,
         filter_: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         sort: Optional[
-            Union[Iterable[models.SortOptions], Iterable[models.SortOptionsTypedDict]]
+            Union[
+                Iterable[models_sortoptions.SortOptions],
+                Iterable[models_sortoptions.SortOptionsTypedDict],
+            ]
         ] = None,
         entity_type: Optional[
-            models.ListEntitiesRequestEntityType
+            models_listentitiesrequest.ListEntitiesRequestEntityType
         ] = models.ListEntitiesRequestEntityType.PEOPLE,
         datasource: Optional[str] = None,
         query: Optional[str] = None,
         include_fields: Optional[
-            Iterable[models.ListEntitiesRequestIncludeField]
+            Iterable[models_listentitiesrequest.ListEntitiesRequestIncludeField]
         ] = None,
         page_size: Optional[int] = None,
         cursor: Optional[str] = None,
         source: Optional[str] = None,
         request_type: Optional[
-            models.ListEntitiesRequestRequestType
+            models_listentitiesrequest.ListEntitiesRequestRequestType
         ] = models.ListEntitiesRequestRequestType.STANDARD,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -313,8 +331,10 @@ class Entities(BaseSDK):
         timezone_offset: Optional[int] = None,
         obfuscated_ids: Optional[Iterable[str]] = None,
         email_ids: Optional[Iterable[str]] = None,
-        include_fields: Optional[Iterable[models.PeopleRequestIncludeField]] = None,
-        include_types: Optional[Iterable[models.IncludeType]] = None,
+        include_fields: Optional[
+            Iterable[models_peoplerequest.PeopleRequestIncludeField]
+        ] = None,
+        include_types: Optional[Iterable[models_peoplerequest.IncludeType]] = None,
         source: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -433,8 +453,10 @@ class Entities(BaseSDK):
         timezone_offset: Optional[int] = None,
         obfuscated_ids: Optional[Iterable[str]] = None,
         email_ids: Optional[Iterable[str]] = None,
-        include_fields: Optional[Iterable[models.PeopleRequestIncludeField]] = None,
-        include_types: Optional[Iterable[models.IncludeType]] = None,
+        include_fields: Optional[
+            Iterable[models_peoplerequest.PeopleRequestIncludeField]
+        ] = None,
+        include_types: Optional[Iterable[models_peoplerequest.IncludeType]] = None,
         source: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,

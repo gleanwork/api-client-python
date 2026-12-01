@@ -4,6 +4,10 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    activityevent as models_activityevent,
+    feedback as models_feedback,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from typing import Iterable, List, Mapping, Optional, Union
@@ -14,7 +18,8 @@ class ClientActivity(BaseSDK):
         self,
         *,
         events: Union[
-            Iterable[models.ActivityEvent], Iterable[models.ActivityEventTypedDict]
+            Iterable[models_activityevent.ActivityEvent],
+            Iterable[models_activityevent.ActivityEventTypedDict],
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -109,7 +114,8 @@ class ClientActivity(BaseSDK):
         self,
         *,
         events: Union[
-            Iterable[models.ActivityEvent], Iterable[models.ActivityEventTypedDict]
+            Iterable[models_activityevent.ActivityEvent],
+            Iterable[models_activityevent.ActivityEventTypedDict],
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -204,7 +210,9 @@ class ClientActivity(BaseSDK):
         self,
         *,
         feedback_query_parameter: Optional[str] = None,
-        feedback1: Optional[Union[models.Feedback, models.FeedbackTypedDict]] = None,
+        feedback1: Optional[
+            Union[models_feedback.Feedback, models_feedback.FeedbackTypedDict]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -304,7 +312,9 @@ class ClientActivity(BaseSDK):
         self,
         *,
         feedback_query_parameter: Optional[str] = None,
-        feedback1: Optional[Union[models.Feedback, models.FeedbackTypedDict]] = None,
+        feedback1: Optional[
+            Union[models_feedback.Feedback, models_feedback.FeedbackTypedDict]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,

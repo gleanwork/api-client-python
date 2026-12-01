@@ -1008,6 +1008,7 @@ if TYPE_CHECKING:
         GetdocvisibilityRequest,
         GetdocvisibilityRequestTypedDict,
     )
+    from .getimageop import GetImageRequest, GetImageRequestTypedDict
     from .getpersonphotoop import (
         GetPersonPhotoRequest,
         GetPersonPhotoRequestTypedDict,
@@ -1396,6 +1397,10 @@ if TYPE_CHECKING:
         PlatformDocumentsGetRequest,
         PlatformDocumentsGetRequestTypedDict,
     )
+    from .platform_models_listop import (
+        PlatformModelsListRequest,
+        PlatformModelsListRequestTypedDict,
+    )
     from .platform_search_filtersop import (
         PlatformSearchFiltersRequest,
         PlatformSearchFiltersRequestTypedDict,
@@ -1670,6 +1675,10 @@ if TYPE_CHECKING:
         PlatformAgentUpdateRequest,
         PlatformAgentUpdateRequestTypedDict,
     )
+    from .platformanonymousauthtoken import (
+        PlatformAnonymousAuthToken,
+        PlatformAnonymousAuthTokenTypedDict,
+    )
     from .platformauthenticationsuggestion import (
         PlatformAuthenticationSuggestion,
         PlatformAuthenticationSuggestionTypedDict,
@@ -1820,6 +1829,10 @@ if TYPE_CHECKING:
         PlatformContentScheduleWebhookEventTypedDict,
     )
     from .platformcontenttype import PlatformContentType
+    from .platformcreateanonymousauthtokenresponse import (
+        PlatformCreateAnonymousAuthTokenResponse,
+        PlatformCreateAnonymousAuthTokenResponseTypedDict,
+    )
     from .platformdatasourcefilterinfo import (
         PlatformDatasourceFilterInfo,
         PlatformDatasourceFilterInfoTypedDict,
@@ -1943,6 +1956,19 @@ if TYPE_CHECKING:
         PlatformMessageTextBlockInput,
         PlatformMessageTextBlockInputTypedDict,
     )
+    from .platformmodel import PlatformModel, PlatformModelTypedDict
+    from .platformmodelchatendpoint import (
+        PlatformModelChatEndpoint,
+        PlatformModelChatEndpointTypedDict,
+    )
+    from .platformmodelendpoints import (
+        PlatformModelEndpoints,
+        PlatformModelEndpointsTypedDict,
+    )
+    from .platformmodelslistresponse import (
+        PlatformModelsListResponse,
+        PlatformModelsListResponseTypedDict,
+    )
     from .platformoauthclient import PlatformOAuthClient, PlatformOAuthClientTypedDict
     from .platformoauthclientaigateway import (
         PlatformOAuthClientAiGateway,
@@ -1974,6 +2000,7 @@ if TYPE_CHECKING:
         PlatformProblemDetailError,
         PlatformProblemDetailErrorTypedDict,
     )
+    from .platformreasoningeffort import PlatformReasoningEffort
     from .platformresult import PlatformResult, PlatformResultTypedDict
     from .platformsearchfiltersresponse import (
         PlatformSearchFiltersResponse,
@@ -3365,6 +3392,8 @@ __all__ = [
     "GetDocumentsRequestTypedDict",
     "GetDocumentsResponse",
     "GetDocumentsResponseTypedDict",
+    "GetImageRequest",
+    "GetImageRequestTypedDict",
     "GetPersonPhotoRequest",
     "GetPersonPhotoRequestTypedDict",
     "GetPersonPhotoResponse",
@@ -3777,6 +3806,8 @@ __all__ = [
     "PlatformAgentsSearchResponseTypedDict",
     "PlatformAgentsUpdateRequest",
     "PlatformAgentsUpdateRequestTypedDict",
+    "PlatformAnonymousAuthToken",
+    "PlatformAnonymousAuthTokenTypedDict",
     "PlatformAuthenticationSuggestion",
     "PlatformAuthenticationSuggestionTypedDict",
     "PlatformChat",
@@ -3880,6 +3911,8 @@ __all__ = [
     "PlatformContentScheduleWebhookEvent",
     "PlatformContentScheduleWebhookEventTypedDict",
     "PlatformContentType",
+    "PlatformCreateAnonymousAuthTokenResponse",
+    "PlatformCreateAnonymousAuthTokenResponseTypedDict",
     "PlatformDatasourceFilterInfo",
     "PlatformDatasourceFilterInfoTypedDict",
     "PlatformDepartmentFilter",
@@ -3959,6 +3992,16 @@ __all__ = [
     "PlatformMessageTextBlockInputTypedDict",
     "PlatformMessageTextBlockTypedDict",
     "PlatformMessageTypedDict",
+    "PlatformModel",
+    "PlatformModelChatEndpoint",
+    "PlatformModelChatEndpointTypedDict",
+    "PlatformModelEndpoints",
+    "PlatformModelEndpointsTypedDict",
+    "PlatformModelTypedDict",
+    "PlatformModelsListRequest",
+    "PlatformModelsListRequestTypedDict",
+    "PlatformModelsListResponse",
+    "PlatformModelsListResponseTypedDict",
     "PlatformOAuthClient",
     "PlatformOAuthClientAiGateway",
     "PlatformOAuthClientAiGatewayTypedDict",
@@ -3979,6 +4022,7 @@ __all__ = [
     "PlatformProblemDetailError",
     "PlatformProblemDetailErrorTypedDict",
     "PlatformProblemDetailTypedDict",
+    "PlatformReasoningEffort",
     "PlatformResult",
     "PlatformResultTypedDict",
     "PlatformSearchFiltersRequest",
@@ -5235,6 +5279,8 @@ _dynamic_imports: dict[str, str] = {
     "GetDocumentVisibilityOverridesResponseTypedDict": ".getdocumentvisibilityoverridesresponse",
     "GetdocvisibilityRequest": ".getdocvisibilityop",
     "GetdocvisibilityRequestTypedDict": ".getdocvisibilityop",
+    "GetImageRequest": ".getimageop",
+    "GetImageRequestTypedDict": ".getimageop",
     "GetPersonPhotoRequest": ".getpersonphotoop",
     "GetPersonPhotoRequestTypedDict": ".getpersonphotoop",
     "GetPersonPhotoResponse": ".getpersonphotoop",
@@ -5531,6 +5577,8 @@ _dynamic_imports: dict[str, str] = {
     "PlatformDocumentsGetByURLRequestTypedDict": ".platform_documents_get_by_urlop",
     "PlatformDocumentsGetRequest": ".platform_documents_getop",
     "PlatformDocumentsGetRequestTypedDict": ".platform_documents_getop",
+    "PlatformModelsListRequest": ".platform_models_listop",
+    "PlatformModelsListRequestTypedDict": ".platform_models_listop",
     "PlatformSearchFiltersRequest": ".platform_search_filtersop",
     "PlatformSearchFiltersRequestTypedDict": ".platform_search_filtersop",
     "PlatformSearchFiltersResponseResponse": ".platform_search_filtersop",
@@ -5683,6 +5731,8 @@ _dynamic_imports: dict[str, str] = {
     "PlatformAgentTriggerTypedDict": ".platformagenttrigger",
     "PlatformAgentUpdateRequest": ".platformagentupdaterequest",
     "PlatformAgentUpdateRequestTypedDict": ".platformagentupdaterequest",
+    "PlatformAnonymousAuthToken": ".platformanonymousauthtoken",
+    "PlatformAnonymousAuthTokenTypedDict": ".platformanonymousauthtoken",
     "PlatformAuthenticationSuggestion": ".platformauthenticationsuggestion",
     "PlatformAuthenticationSuggestionTypedDict": ".platformauthenticationsuggestion",
     "PlatformChat": ".platformchat",
@@ -5772,6 +5822,8 @@ _dynamic_imports: dict[str, str] = {
     "PlatformContentScheduleWebhookEvent": ".platformcontentschedulewebhookevent",
     "PlatformContentScheduleWebhookEventTypedDict": ".platformcontentschedulewebhookevent",
     "PlatformContentType": ".platformcontenttype",
+    "PlatformCreateAnonymousAuthTokenResponse": ".platformcreateanonymousauthtokenresponse",
+    "PlatformCreateAnonymousAuthTokenResponseTypedDict": ".platformcreateanonymousauthtokenresponse",
     "PlatformDatasourceFilterInfo": ".platformdatasourcefilterinfo",
     "PlatformDatasourceFilterInfoTypedDict": ".platformdatasourcefilterinfo",
     "PlatformDepartmentFilter": ".platformdepartmentfilter",
@@ -5843,6 +5895,14 @@ _dynamic_imports: dict[str, str] = {
     "PlatformMessageTextBlockTypedDict": ".platformmessagetextblock",
     "PlatformMessageTextBlockInput": ".platformmessagetextblock_input",
     "PlatformMessageTextBlockInputTypedDict": ".platformmessagetextblock_input",
+    "PlatformModel": ".platformmodel",
+    "PlatformModelTypedDict": ".platformmodel",
+    "PlatformModelChatEndpoint": ".platformmodelchatendpoint",
+    "PlatformModelChatEndpointTypedDict": ".platformmodelchatendpoint",
+    "PlatformModelEndpoints": ".platformmodelendpoints",
+    "PlatformModelEndpointsTypedDict": ".platformmodelendpoints",
+    "PlatformModelsListResponse": ".platformmodelslistresponse",
+    "PlatformModelsListResponseTypedDict": ".platformmodelslistresponse",
     "PlatformOAuthClient": ".platformoauthclient",
     "PlatformOAuthClientTypedDict": ".platformoauthclient",
     "PlatformOAuthClientAiGateway": ".platformoauthclientaigateway",
@@ -5863,6 +5923,7 @@ _dynamic_imports: dict[str, str] = {
     "PlatformProblemDetailCode": ".platformproblemdetailcode",
     "PlatformProblemDetailError": ".platformproblemdetailerror",
     "PlatformProblemDetailErrorTypedDict": ".platformproblemdetailerror",
+    "PlatformReasoningEffort": ".platformreasoningeffort",
     "PlatformResult": ".platformresult",
     "PlatformResultTypedDict": ".platformresult",
     "PlatformSearchFiltersResponse": ".platformsearchfiltersresponse",

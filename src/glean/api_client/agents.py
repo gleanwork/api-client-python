@@ -4,6 +4,21 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    platform_agents_create_run_streamop as models_platform_agents_create_run_streamop,
+    platform_agents_create_runop as models_platform_agents_create_runop,
+    platformagentchannels as models_platformagentchannels,
+    platformagentdependency as models_platformagentdependency,
+    platformagentgleansearchconfig as models_platformagentgleansearchconfig,
+    platformagentllmmodel as models_platformagentllmmodel,
+    platformagentrunapprovaldecision as models_platformagentrunapprovaldecision,
+    platformagentservicecredential as models_platformagentservicecredential,
+    platformagentskill as models_platformagentskill,
+    platformagenttoolset as models_platformagenttoolset,
+    platformagenttrigger as models_platformagenttrigger,
+    platformmessage_input as models_platformmessage_input,
+    platformsubagent as models_platformsubagent,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import eventstreaming, get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -19,49 +34,64 @@ class Agents(BaseSDK):
         instructions: Optional[str] = None,
         skills: Optional[
             Union[
-                Iterable[models.PlatformAgentSkill],
-                Iterable[models.PlatformAgentSkillTypedDict],
+                Iterable[models_platformagentskill.PlatformAgentSkill],
+                Iterable[models_platformagentskill.PlatformAgentSkillTypedDict],
             ]
         ] = None,
         dependencies: Optional[
             Union[
-                Iterable[models.PlatformAgentDependency],
-                Iterable[models.PlatformAgentDependencyTypedDict],
+                Iterable[models_platformagentdependency.PlatformAgentDependency],
+                Iterable[
+                    models_platformagentdependency.PlatformAgentDependencyTypedDict
+                ],
             ]
         ] = None,
         tools: Optional[
             Union[
-                Iterable[models.PlatformAgentToolset],
-                Iterable[models.PlatformAgentToolsetTypedDict],
+                Iterable[models_platformagenttoolset.PlatformAgentToolset],
+                Iterable[models_platformagenttoolset.PlatformAgentToolsetTypedDict],
             ]
         ] = None,
         glean_search_config: Optional[
             Union[
-                models.PlatformAgentGleanSearchConfig,
-                models.PlatformAgentGleanSearchConfigTypedDict,
+                models_platformagentgleansearchconfig.PlatformAgentGleanSearchConfig,
+                models_platformagentgleansearchconfig.PlatformAgentGleanSearchConfigTypedDict,
             ]
         ] = None,
         model: Optional[
-            Union[models.PlatformAgentLlmModel, models.PlatformAgentLlmModelTypedDict]
+            Union[
+                models_platformagentllmmodel.PlatformAgentLlmModel,
+                models_platformagentllmmodel.PlatformAgentLlmModelTypedDict,
+            ]
         ] = None,
         service_credentials: Optional[
             Union[
-                Iterable[models.PlatformAgentServiceCredential],
-                Iterable[models.PlatformAgentServiceCredentialTypedDict],
+                Iterable[
+                    models_platformagentservicecredential.PlatformAgentServiceCredential
+                ],
+                Iterable[
+                    models_platformagentservicecredential.PlatformAgentServiceCredentialTypedDict
+                ],
             ]
         ] = None,
         use_agent_identity: Optional[bool] = None,
         channels: Optional[
-            Union[models.PlatformAgentChannels, models.PlatformAgentChannelsTypedDict]
+            Union[
+                models_platformagentchannels.PlatformAgentChannels,
+                models_platformagentchannels.PlatformAgentChannelsTypedDict,
+            ]
         ] = None,
         subagents: Optional[
             Union[
-                Iterable[models.PlatformSubagent],
-                Iterable[models.PlatformSubagentTypedDict],
+                Iterable[models_platformsubagent.PlatformSubagent],
+                Iterable[models_platformsubagent.PlatformSubagentTypedDict],
             ]
         ] = None,
         trigger: Optional[
-            Union[models.PlatformAgentTrigger, models.PlatformAgentTriggerTypedDict]
+            Union[
+                models_platformagenttrigger.PlatformAgentTrigger,
+                models_platformagenttrigger.PlatformAgentTriggerTypedDict,
+            ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -227,49 +257,64 @@ class Agents(BaseSDK):
         instructions: Optional[str] = None,
         skills: Optional[
             Union[
-                Iterable[models.PlatformAgentSkill],
-                Iterable[models.PlatformAgentSkillTypedDict],
+                Iterable[models_platformagentskill.PlatformAgentSkill],
+                Iterable[models_platformagentskill.PlatformAgentSkillTypedDict],
             ]
         ] = None,
         dependencies: Optional[
             Union[
-                Iterable[models.PlatformAgentDependency],
-                Iterable[models.PlatformAgentDependencyTypedDict],
+                Iterable[models_platformagentdependency.PlatformAgentDependency],
+                Iterable[
+                    models_platformagentdependency.PlatformAgentDependencyTypedDict
+                ],
             ]
         ] = None,
         tools: Optional[
             Union[
-                Iterable[models.PlatformAgentToolset],
-                Iterable[models.PlatformAgentToolsetTypedDict],
+                Iterable[models_platformagenttoolset.PlatformAgentToolset],
+                Iterable[models_platformagenttoolset.PlatformAgentToolsetTypedDict],
             ]
         ] = None,
         glean_search_config: Optional[
             Union[
-                models.PlatformAgentGleanSearchConfig,
-                models.PlatformAgentGleanSearchConfigTypedDict,
+                models_platformagentgleansearchconfig.PlatformAgentGleanSearchConfig,
+                models_platformagentgleansearchconfig.PlatformAgentGleanSearchConfigTypedDict,
             ]
         ] = None,
         model: Optional[
-            Union[models.PlatformAgentLlmModel, models.PlatformAgentLlmModelTypedDict]
+            Union[
+                models_platformagentllmmodel.PlatformAgentLlmModel,
+                models_platformagentllmmodel.PlatformAgentLlmModelTypedDict,
+            ]
         ] = None,
         service_credentials: Optional[
             Union[
-                Iterable[models.PlatformAgentServiceCredential],
-                Iterable[models.PlatformAgentServiceCredentialTypedDict],
+                Iterable[
+                    models_platformagentservicecredential.PlatformAgentServiceCredential
+                ],
+                Iterable[
+                    models_platformagentservicecredential.PlatformAgentServiceCredentialTypedDict
+                ],
             ]
         ] = None,
         use_agent_identity: Optional[bool] = None,
         channels: Optional[
-            Union[models.PlatformAgentChannels, models.PlatformAgentChannelsTypedDict]
+            Union[
+                models_platformagentchannels.PlatformAgentChannels,
+                models_platformagentchannels.PlatformAgentChannelsTypedDict,
+            ]
         ] = None,
         subagents: Optional[
             Union[
-                Iterable[models.PlatformSubagent],
-                Iterable[models.PlatformSubagentTypedDict],
+                Iterable[models_platformsubagent.PlatformSubagent],
+                Iterable[models_platformsubagent.PlatformSubagentTypedDict],
             ]
         ] = None,
         trigger: Optional[
-            Union[models.PlatformAgentTrigger, models.PlatformAgentTriggerTypedDict]
+            Union[
+                models_platformagenttrigger.PlatformAgentTrigger,
+                models_platformagenttrigger.PlatformAgentTriggerTypedDict,
+            ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -884,48 +929,63 @@ class Agents(BaseSDK):
         instructions: Optional[str] = None,
         skills: Optional[
             Union[
-                Iterable[models.PlatformAgentSkill],
-                Iterable[models.PlatformAgentSkillTypedDict],
+                Iterable[models_platformagentskill.PlatformAgentSkill],
+                Iterable[models_platformagentskill.PlatformAgentSkillTypedDict],
             ]
         ] = None,
         dependencies: Optional[
             Union[
-                Iterable[models.PlatformAgentDependency],
-                Iterable[models.PlatformAgentDependencyTypedDict],
+                Iterable[models_platformagentdependency.PlatformAgentDependency],
+                Iterable[
+                    models_platformagentdependency.PlatformAgentDependencyTypedDict
+                ],
             ]
         ] = None,
         tools: Optional[
             Union[
-                Iterable[models.PlatformAgentToolset],
-                Iterable[models.PlatformAgentToolsetTypedDict],
+                Iterable[models_platformagenttoolset.PlatformAgentToolset],
+                Iterable[models_platformagenttoolset.PlatformAgentToolsetTypedDict],
             ]
         ] = None,
         glean_search_config: OptionalNullable[
             Union[
-                models.PlatformAgentGleanSearchConfig,
-                models.PlatformAgentGleanSearchConfigTypedDict,
+                models_platformagentgleansearchconfig.PlatformAgentGleanSearchConfig,
+                models_platformagentgleansearchconfig.PlatformAgentGleanSearchConfigTypedDict,
             ]
         ] = UNSET,
         model: Optional[
-            Union[models.PlatformAgentLlmModel, models.PlatformAgentLlmModelTypedDict]
+            Union[
+                models_platformagentllmmodel.PlatformAgentLlmModel,
+                models_platformagentllmmodel.PlatformAgentLlmModelTypedDict,
+            ]
         ] = None,
         service_credentials: Optional[
             Union[
-                Iterable[models.PlatformAgentServiceCredential],
-                Iterable[models.PlatformAgentServiceCredentialTypedDict],
+                Iterable[
+                    models_platformagentservicecredential.PlatformAgentServiceCredential
+                ],
+                Iterable[
+                    models_platformagentservicecredential.PlatformAgentServiceCredentialTypedDict
+                ],
             ]
         ] = None,
         channels: Optional[
-            Union[models.PlatformAgentChannels, models.PlatformAgentChannelsTypedDict]
+            Union[
+                models_platformagentchannels.PlatformAgentChannels,
+                models_platformagentchannels.PlatformAgentChannelsTypedDict,
+            ]
         ] = None,
         subagents: Optional[
             Union[
-                Iterable[models.PlatformSubagent],
-                Iterable[models.PlatformSubagentTypedDict],
+                Iterable[models_platformsubagent.PlatformSubagent],
+                Iterable[models_platformsubagent.PlatformSubagentTypedDict],
             ]
         ] = None,
         trigger: Optional[
-            Union[models.PlatformAgentTrigger, models.PlatformAgentTriggerTypedDict]
+            Union[
+                models_platformagenttrigger.PlatformAgentTrigger,
+                models_platformagenttrigger.PlatformAgentTriggerTypedDict,
+            ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -941,15 +1001,19 @@ class Agents(BaseSDK):
         :param name: Human-readable name.
         :param description: Description of the agent's purpose and behavior.
         :param instructions: System prompt the agent follows.
-        :param skills: Skills defined inline.
-        :param dependencies: Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`.
+        :param skills: Skills defined inline. The supplied list replaces the entire saved list.
 
-        :param tools: Tool providers and the subset of their tools available to the agent.
-        :param glean_search_config: Glean Search configuration. Send `null` to turn off Glean Search.
+        :param dependencies: Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`. The supplied list replaces the entire saved list.
+
+        :param tools: Tool providers and the subset of their tools available to the agent. The supplied list replaces the entire saved list.
+
+        :param glean_search_config: Glean Search configuration. The supplied object replaces the entire saved configuration, including `datasource_instances` and `urls`, so omitted fields are not kept. Send `null` to turn off Glean Search.
+
         :param model: Agentic model the agent runs on and its reasoning effort.
-        :param service_credentials: Service credentials the agent uses to call tools.
+        :param service_credentials: Service credentials the agent uses to call tools. The supplied list replaces the entire saved list.
+
         :param channels: Messaging channels the agent is deployed to. Requires `use_agent_identity`.
-        :param subagents: Subagents the agent dispatches work to. Subagents cannot contain subagents. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
+        :param subagents: Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list replaces the entire saved list, so saved subagents left out are removed. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
 
         :param trigger: How the agent is invoked. Applies to top-level agents only.
         :param retries: Override the default retry configuration for this method
@@ -1097,48 +1161,63 @@ class Agents(BaseSDK):
         instructions: Optional[str] = None,
         skills: Optional[
             Union[
-                Iterable[models.PlatformAgentSkill],
-                Iterable[models.PlatformAgentSkillTypedDict],
+                Iterable[models_platformagentskill.PlatformAgentSkill],
+                Iterable[models_platformagentskill.PlatformAgentSkillTypedDict],
             ]
         ] = None,
         dependencies: Optional[
             Union[
-                Iterable[models.PlatformAgentDependency],
-                Iterable[models.PlatformAgentDependencyTypedDict],
+                Iterable[models_platformagentdependency.PlatformAgentDependency],
+                Iterable[
+                    models_platformagentdependency.PlatformAgentDependencyTypedDict
+                ],
             ]
         ] = None,
         tools: Optional[
             Union[
-                Iterable[models.PlatformAgentToolset],
-                Iterable[models.PlatformAgentToolsetTypedDict],
+                Iterable[models_platformagenttoolset.PlatformAgentToolset],
+                Iterable[models_platformagenttoolset.PlatformAgentToolsetTypedDict],
             ]
         ] = None,
         glean_search_config: OptionalNullable[
             Union[
-                models.PlatformAgentGleanSearchConfig,
-                models.PlatformAgentGleanSearchConfigTypedDict,
+                models_platformagentgleansearchconfig.PlatformAgentGleanSearchConfig,
+                models_platformagentgleansearchconfig.PlatformAgentGleanSearchConfigTypedDict,
             ]
         ] = UNSET,
         model: Optional[
-            Union[models.PlatformAgentLlmModel, models.PlatformAgentLlmModelTypedDict]
+            Union[
+                models_platformagentllmmodel.PlatformAgentLlmModel,
+                models_platformagentllmmodel.PlatformAgentLlmModelTypedDict,
+            ]
         ] = None,
         service_credentials: Optional[
             Union[
-                Iterable[models.PlatformAgentServiceCredential],
-                Iterable[models.PlatformAgentServiceCredentialTypedDict],
+                Iterable[
+                    models_platformagentservicecredential.PlatformAgentServiceCredential
+                ],
+                Iterable[
+                    models_platformagentservicecredential.PlatformAgentServiceCredentialTypedDict
+                ],
             ]
         ] = None,
         channels: Optional[
-            Union[models.PlatformAgentChannels, models.PlatformAgentChannelsTypedDict]
+            Union[
+                models_platformagentchannels.PlatformAgentChannels,
+                models_platformagentchannels.PlatformAgentChannelsTypedDict,
+            ]
         ] = None,
         subagents: Optional[
             Union[
-                Iterable[models.PlatformSubagent],
-                Iterable[models.PlatformSubagentTypedDict],
+                Iterable[models_platformsubagent.PlatformSubagent],
+                Iterable[models_platformsubagent.PlatformSubagentTypedDict],
             ]
         ] = None,
         trigger: Optional[
-            Union[models.PlatformAgentTrigger, models.PlatformAgentTriggerTypedDict]
+            Union[
+                models_platformagenttrigger.PlatformAgentTrigger,
+                models_platformagenttrigger.PlatformAgentTriggerTypedDict,
+            ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1154,15 +1233,19 @@ class Agents(BaseSDK):
         :param name: Human-readable name.
         :param description: Description of the agent's purpose and behavior.
         :param instructions: System prompt the agent follows.
-        :param skills: Skills defined inline.
-        :param dependencies: Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`.
+        :param skills: Skills defined inline. The supplied list replaces the entire saved list.
 
-        :param tools: Tool providers and the subset of their tools available to the agent.
-        :param glean_search_config: Glean Search configuration. Send `null` to turn off Glean Search.
+        :param dependencies: Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`. The supplied list replaces the entire saved list.
+
+        :param tools: Tool providers and the subset of their tools available to the agent. The supplied list replaces the entire saved list.
+
+        :param glean_search_config: Glean Search configuration. The supplied object replaces the entire saved configuration, including `datasource_instances` and `urls`, so omitted fields are not kept. Send `null` to turn off Glean Search.
+
         :param model: Agentic model the agent runs on and its reasoning effort.
-        :param service_credentials: Service credentials the agent uses to call tools.
+        :param service_credentials: Service credentials the agent uses to call tools. The supplied list replaces the entire saved list.
+
         :param channels: Messaging channels the agent is deployed to. Requires `use_agent_identity`.
-        :param subagents: Subagents the agent dispatches work to. Subagents cannot contain subagents. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
+        :param subagents: Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list replaces the entire saved list, so saved subagents left out are removed. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
 
         :param trigger: How the agent is invoked. Applies to top-level agents only.
         :param retries: Override the default retry configuration for this method
@@ -1754,13 +1837,13 @@ class Agents(BaseSDK):
         input: Optional[Mapping[str, Any]] = None,
         messages: Optional[
             Union[
-                Iterable[models.PlatformMessageInput],
-                Iterable[models.PlatformMessageInputTypedDict],
+                Iterable[models_platformmessage_input.PlatformMessageInput],
+                Iterable[models_platformmessage_input.PlatformMessageInputTypedDict],
             ]
         ] = None,
         metadata: Optional[Mapping[str, Any]] = None,
         execution_mode: Optional[
-            models.PlatformAgentsCreateRunExecutionMode
+            models_platform_agents_create_runop.PlatformAgentsCreateRunExecutionMode
         ] = models.PlatformAgentsCreateRunExecutionMode.REQUEST_BOUND,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1907,13 +1990,13 @@ class Agents(BaseSDK):
         input: Optional[Mapping[str, Any]] = None,
         messages: Optional[
             Union[
-                Iterable[models.PlatformMessageInput],
-                Iterable[models.PlatformMessageInputTypedDict],
+                Iterable[models_platformmessage_input.PlatformMessageInput],
+                Iterable[models_platformmessage_input.PlatformMessageInputTypedDict],
             ]
         ] = None,
         metadata: Optional[Mapping[str, Any]] = None,
         execution_mode: Optional[
-            models.PlatformAgentsCreateRunExecutionMode
+            models_platform_agents_create_runop.PlatformAgentsCreateRunExecutionMode
         ] = models.PlatformAgentsCreateRunExecutionMode.REQUEST_BOUND,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2527,8 +2610,12 @@ class Agents(BaseSDK):
         agent_id: str,
         run_id: str,
         responses: Union[
-            Iterable[models.PlatformAgentRunApprovalDecision],
-            Iterable[models.PlatformAgentRunApprovalDecisionTypedDict],
+            Iterable[
+                models_platformagentrunapprovaldecision.PlatformAgentRunApprovalDecision
+            ],
+            Iterable[
+                models_platformagentrunapprovaldecision.PlatformAgentRunApprovalDecisionTypedDict
+            ],
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2656,8 +2743,12 @@ class Agents(BaseSDK):
         agent_id: str,
         run_id: str,
         responses: Union[
-            Iterable[models.PlatformAgentRunApprovalDecision],
-            Iterable[models.PlatformAgentRunApprovalDecisionTypedDict],
+            Iterable[
+                models_platformagentrunapprovaldecision.PlatformAgentRunApprovalDecision
+            ],
+            Iterable[
+                models_platformagentrunapprovaldecision.PlatformAgentRunApprovalDecisionTypedDict
+            ],
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2786,13 +2877,13 @@ class Agents(BaseSDK):
         input: Optional[Mapping[str, Any]] = None,
         messages: Optional[
             Union[
-                Iterable[models.PlatformMessageInput],
-                Iterable[models.PlatformMessageInputTypedDict],
+                Iterable[models_platformmessage_input.PlatformMessageInput],
+                Iterable[models_platformmessage_input.PlatformMessageInputTypedDict],
             ]
         ] = None,
         metadata: Optional[Mapping[str, Any]] = None,
         execution_mode: Optional[
-            models.PlatformAgentsCreateRunStreamExecutionMode
+            models_platform_agents_create_run_streamop.PlatformAgentsCreateRunStreamExecutionMode
         ] = models.PlatformAgentsCreateRunStreamExecutionMode.REQUEST_BOUND,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2952,13 +3043,13 @@ class Agents(BaseSDK):
         input: Optional[Mapping[str, Any]] = None,
         messages: Optional[
             Union[
-                Iterable[models.PlatformMessageInput],
-                Iterable[models.PlatformMessageInputTypedDict],
+                Iterable[models_platformmessage_input.PlatformMessageInput],
+                Iterable[models_platformmessage_input.PlatformMessageInputTypedDict],
             ]
         ] = None,
         metadata: Optional[Mapping[str, Any]] = None,
         execution_mode: Optional[
-            models.PlatformAgentsCreateRunStreamExecutionMode
+            models_platform_agents_create_run_streamop.PlatformAgentsCreateRunStreamExecutionMode
         ] = models.PlatformAgentsCreateRunStreamExecutionMode.REQUEST_BOUND,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,

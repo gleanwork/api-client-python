@@ -50,7 +50,20 @@ func (e *PlatformAdminAgentFilterOperator) UnmarshalJSON(data []byte) error {
 
 // PlatformAdminAgentFilter - A filter on one agent field.
 type PlatformAdminAgentFilter struct {
-	// The agent field to filter on. name matches agents whose name contains the value. description matches agents whose description contains the value. Matching ignores case and surrounding whitespace. Each value is at most 256 characters.
+	// What to filter on.
+	// - name: matches agents whose name contains the value, ignoring case and
+	//   surrounding whitespace. Each value is at most 256 characters.
+	//
+	// - description: matches agents whose description contains the value,
+	//   ignoring case and surrounding whitespace. Each value is at most 256
+	//   characters.
+	//
+	// - is_orphaned: "true" matches agents with no owner who is an active user,
+	//   meaning a user who is still in the workspace's people directory. This
+	//   includes agents owned only by identity-provider groups or departments and
+	//   agents with no owner. "false" matches the other agents. Agents built by
+	//   Glean, including Turnkey agents, are never orphaned. Any other value
+	//   returns 400.
 	//
 	Field string `json:"field" queryParam:"name=field"`
 	// The values to match. An agent matches when any value matches.

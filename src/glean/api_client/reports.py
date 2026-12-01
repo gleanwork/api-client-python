@@ -4,6 +4,7 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import dlpconfig as models_dlpconfig
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -14,7 +15,9 @@ class Reports(BaseSDK):
     def create(
         self,
         *,
-        config: Optional[Union[models.DlpConfig, models.DlpConfigTypedDict]] = None,
+        config: Optional[
+            Union[models_dlpconfig.DlpConfig, models_dlpconfig.DlpConfigTypedDict]
+        ] = None,
         frequency: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -109,7 +112,9 @@ class Reports(BaseSDK):
     async def create_async(
         self,
         *,
-        config: Optional[Union[models.DlpConfig, models.DlpConfigTypedDict]] = None,
+        config: Optional[
+            Union[models_dlpconfig.DlpConfig, models_dlpconfig.DlpConfigTypedDict]
+        ] = None,
         frequency: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,

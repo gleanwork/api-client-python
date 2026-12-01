@@ -4,6 +4,7 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import verifyrequest as models_verifyrequest
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -416,7 +417,7 @@ class ClientVerification(BaseSDK):
         *,
         document_id: str,
         locale: Optional[str] = None,
-        action: Optional[models.VerifyRequestAction] = None,
+        action: Optional[models_verifyrequest.VerifyRequestAction] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -517,7 +518,7 @@ class ClientVerification(BaseSDK):
         *,
         document_id: str,
         locale: Optional[str] = None,
-        action: Optional[models.VerifyRequestAction] = None,
+        action: Optional[models_verifyrequest.VerifyRequestAction] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,

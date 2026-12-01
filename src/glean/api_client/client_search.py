@@ -5,6 +5,18 @@ from .basesdk import BaseSDK
 from datetime import datetime
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    authtoken as models_authtoken,
+    autocompleterequest as models_autocompleterequest,
+    document as models_document,
+    documentspec_union as models_documentspec_union,
+    feedrequest as models_feedrequest,
+    feedrequestoptions as models_feedrequestoptions,
+    recommendationsrequestoptions as models_recommendationsrequestoptions,
+    searchrequestinputdetails as models_searchrequestinputdetails,
+    searchrequestoptions as models_searchrequestoptions,
+    sessioninfo as models_sessioninfo,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -20,10 +32,12 @@ class ClientSearch(BaseSDK):
         timestamp: Optional[datetime] = None,
         tracking_token: Optional[str] = None,
         session_info: Optional[
-            Union[models.SessionInfo, models.SessionInfoTypedDict]
+            Union[
+                models_sessioninfo.SessionInfo, models_sessioninfo.SessionInfoTypedDict
+            ]
         ] = None,
         source_document: Optional[
-            Union[models.Document, models.DocumentTypedDict]
+            Union[models_document.Document, models_document.DocumentTypedDict]
         ] = None,
         page_size: Optional[int] = None,
         max_snippet_size: Optional[int] = None,
@@ -31,12 +45,15 @@ class ClientSearch(BaseSDK):
         result_tab_ids: Optional[Iterable[str]] = None,
         input_details: Optional[
             Union[
-                models.SearchRequestInputDetails,
-                models.SearchRequestInputDetailsTypedDict,
+                models_searchrequestinputdetails.SearchRequestInputDetails,
+                models_searchrequestinputdetails.SearchRequestInputDetailsTypedDict,
             ]
         ] = None,
         request_options: Optional[
-            Union[models.SearchRequestOptions, models.SearchRequestOptionsTypedDict]
+            Union[
+                models_searchrequestoptions.SearchRequestOptions,
+                models_searchrequestoptions.SearchRequestOptionsTypedDict,
+            ]
         ] = None,
         timeout_millis: Optional[int] = None,
         disable_spellcheck: Optional[bool] = None,
@@ -177,10 +194,12 @@ class ClientSearch(BaseSDK):
         timestamp: Optional[datetime] = None,
         tracking_token: Optional[str] = None,
         session_info: Optional[
-            Union[models.SessionInfo, models.SessionInfoTypedDict]
+            Union[
+                models_sessioninfo.SessionInfo, models_sessioninfo.SessionInfoTypedDict
+            ]
         ] = None,
         source_document: Optional[
-            Union[models.Document, models.DocumentTypedDict]
+            Union[models_document.Document, models_document.DocumentTypedDict]
         ] = None,
         page_size: Optional[int] = None,
         max_snippet_size: Optional[int] = None,
@@ -188,12 +207,15 @@ class ClientSearch(BaseSDK):
         result_tab_ids: Optional[Iterable[str]] = None,
         input_details: Optional[
             Union[
-                models.SearchRequestInputDetails,
-                models.SearchRequestInputDetailsTypedDict,
+                models_searchrequestinputdetails.SearchRequestInputDetails,
+                models_searchrequestinputdetails.SearchRequestInputDetailsTypedDict,
             ]
         ] = None,
         request_options: Optional[
-            Union[models.SearchRequestOptions, models.SearchRequestOptionsTypedDict]
+            Union[
+                models_searchrequestoptions.SearchRequestOptions,
+                models_searchrequestoptions.SearchRequestOptionsTypedDict,
+            ]
         ] = None,
         timeout_millis: Optional[int] = None,
         disable_spellcheck: Optional[bool] = None,
@@ -332,15 +354,22 @@ class ClientSearch(BaseSDK):
         locale: Optional[str] = None,
         tracking_token: Optional[str] = None,
         session_info: Optional[
-            Union[models.SessionInfo, models.SessionInfoTypedDict]
+            Union[
+                models_sessioninfo.SessionInfo, models_sessioninfo.SessionInfoTypedDict
+            ]
         ] = None,
         query: Optional[str] = None,
         datasources_filter: Optional[Iterable[str]] = None,
         datasource: Optional[str] = None,
-        result_types: Optional[Iterable[models.AutocompleteRequestResultType]] = None,
+        result_types: Optional[
+            Iterable[models_autocompleterequest.AutocompleteRequestResultType]
+        ] = None,
         result_size: Optional[int] = None,
         auth_tokens: Optional[
-            Union[Iterable[models.AuthToken], Iterable[models.AuthTokenTypedDict]]
+            Union[
+                Iterable[models_authtoken.AuthToken],
+                Iterable[models_authtoken.AuthTokenTypedDict],
+            ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -467,15 +496,22 @@ class ClientSearch(BaseSDK):
         locale: Optional[str] = None,
         tracking_token: Optional[str] = None,
         session_info: Optional[
-            Union[models.SessionInfo, models.SessionInfoTypedDict]
+            Union[
+                models_sessioninfo.SessionInfo, models_sessioninfo.SessionInfoTypedDict
+            ]
         ] = None,
         query: Optional[str] = None,
         datasources_filter: Optional[Iterable[str]] = None,
         datasource: Optional[str] = None,
-        result_types: Optional[Iterable[models.AutocompleteRequestResultType]] = None,
+        result_types: Optional[
+            Iterable[models_autocompleterequest.AutocompleteRequestResultType]
+        ] = None,
         result_size: Optional[int] = None,
         auth_tokens: Optional[
-            Union[Iterable[models.AuthToken], Iterable[models.AuthTokenTypedDict]]
+            Union[
+                Iterable[models_authtoken.AuthToken],
+                Iterable[models_authtoken.AuthTokenTypedDict],
+            ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -600,13 +636,18 @@ class ClientSearch(BaseSDK):
         self,
         *,
         locale: Optional[str] = None,
-        categories: Optional[Iterable[models.FeedRequestCategory]] = None,
+        categories: Optional[Iterable[models_feedrequest.FeedRequestCategory]] = None,
         request_options: Optional[
-            Union[models.FeedRequestOptions, models.FeedRequestOptionsTypedDict]
+            Union[
+                models_feedrequestoptions.FeedRequestOptions,
+                models_feedrequestoptions.FeedRequestOptionsTypedDict,
+            ]
         ] = None,
         timeout_millis: Optional[int] = None,
         session_info: Optional[
-            Union[models.SessionInfo, models.SessionInfoTypedDict]
+            Union[
+                models_sessioninfo.SessionInfo, models_sessioninfo.SessionInfoTypedDict
+            ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -717,13 +758,18 @@ class ClientSearch(BaseSDK):
         self,
         *,
         locale: Optional[str] = None,
-        categories: Optional[Iterable[models.FeedRequestCategory]] = None,
+        categories: Optional[Iterable[models_feedrequest.FeedRequestCategory]] = None,
         request_options: Optional[
-            Union[models.FeedRequestOptions, models.FeedRequestOptionsTypedDict]
+            Union[
+                models_feedrequestoptions.FeedRequestOptions,
+                models_feedrequestoptions.FeedRequestOptionsTypedDict,
+            ]
         ] = None,
         timeout_millis: Optional[int] = None,
         session_info: Optional[
-            Union[models.SessionInfo, models.SessionInfoTypedDict]
+            Union[
+                models_sessioninfo.SessionInfo, models_sessioninfo.SessionInfoTypedDict
+            ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -837,20 +883,25 @@ class ClientSearch(BaseSDK):
         timestamp: Optional[datetime] = None,
         tracking_token: Optional[str] = None,
         session_info: Optional[
-            Union[models.SessionInfo, models.SessionInfoTypedDict]
+            Union[
+                models_sessioninfo.SessionInfo, models_sessioninfo.SessionInfoTypedDict
+            ]
         ] = None,
         source_document: Optional[
-            Union[models.Document, models.DocumentTypedDict]
+            Union[models_document.Document, models_document.DocumentTypedDict]
         ] = None,
         page_size: Optional[int] = None,
         max_snippet_size: Optional[int] = None,
         recommendation_document_spec: Optional[
-            Union[models.DocumentSpecUnion, models.DocumentSpecUnionTypedDict]
+            Union[
+                models_documentspec_union.DocumentSpecUnion,
+                models_documentspec_union.DocumentSpecUnionTypedDict,
+            ]
         ] = None,
         request_options: Optional[
             Union[
-                models.RecommendationsRequestOptions,
-                models.RecommendationsRequestOptionsTypedDict,
+                models_recommendationsrequestoptions.RecommendationsRequestOptions,
+                models_recommendationsrequestoptions.RecommendationsRequestOptionsTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -981,20 +1032,25 @@ class ClientSearch(BaseSDK):
         timestamp: Optional[datetime] = None,
         tracking_token: Optional[str] = None,
         session_info: Optional[
-            Union[models.SessionInfo, models.SessionInfoTypedDict]
+            Union[
+                models_sessioninfo.SessionInfo, models_sessioninfo.SessionInfoTypedDict
+            ]
         ] = None,
         source_document: Optional[
-            Union[models.Document, models.DocumentTypedDict]
+            Union[models_document.Document, models_document.DocumentTypedDict]
         ] = None,
         page_size: Optional[int] = None,
         max_snippet_size: Optional[int] = None,
         recommendation_document_spec: Optional[
-            Union[models.DocumentSpecUnion, models.DocumentSpecUnionTypedDict]
+            Union[
+                models_documentspec_union.DocumentSpecUnion,
+                models_documentspec_union.DocumentSpecUnionTypedDict,
+            ]
         ] = None,
         request_options: Optional[
             Union[
-                models.RecommendationsRequestOptions,
-                models.RecommendationsRequestOptionsTypedDict,
+                models_recommendationsrequestoptions.RecommendationsRequestOptions,
+                models_recommendationsrequestoptions.RecommendationsRequestOptionsTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1126,10 +1182,12 @@ class ClientSearch(BaseSDK):
         timestamp: Optional[datetime] = None,
         tracking_token: Optional[str] = None,
         session_info: Optional[
-            Union[models.SessionInfo, models.SessionInfoTypedDict]
+            Union[
+                models_sessioninfo.SessionInfo, models_sessioninfo.SessionInfoTypedDict
+            ]
         ] = None,
         source_document: Optional[
-            Union[models.Document, models.DocumentTypedDict]
+            Union[models_document.Document, models_document.DocumentTypedDict]
         ] = None,
         page_size: Optional[int] = None,
         max_snippet_size: Optional[int] = None,
@@ -1137,12 +1195,15 @@ class ClientSearch(BaseSDK):
         result_tab_ids: Optional[Iterable[str]] = None,
         input_details: Optional[
             Union[
-                models.SearchRequestInputDetails,
-                models.SearchRequestInputDetailsTypedDict,
+                models_searchrequestinputdetails.SearchRequestInputDetails,
+                models_searchrequestinputdetails.SearchRequestInputDetailsTypedDict,
             ]
         ] = None,
         request_options: Optional[
-            Union[models.SearchRequestOptions, models.SearchRequestOptionsTypedDict]
+            Union[
+                models_searchrequestoptions.SearchRequestOptions,
+                models_searchrequestoptions.SearchRequestOptionsTypedDict,
+            ]
         ] = None,
         timeout_millis: Optional[int] = None,
         disable_spellcheck: Optional[bool] = None,
@@ -1283,10 +1344,12 @@ class ClientSearch(BaseSDK):
         timestamp: Optional[datetime] = None,
         tracking_token: Optional[str] = None,
         session_info: Optional[
-            Union[models.SessionInfo, models.SessionInfoTypedDict]
+            Union[
+                models_sessioninfo.SessionInfo, models_sessioninfo.SessionInfoTypedDict
+            ]
         ] = None,
         source_document: Optional[
-            Union[models.Document, models.DocumentTypedDict]
+            Union[models_document.Document, models_document.DocumentTypedDict]
         ] = None,
         page_size: Optional[int] = None,
         max_snippet_size: Optional[int] = None,
@@ -1294,12 +1357,15 @@ class ClientSearch(BaseSDK):
         result_tab_ids: Optional[Iterable[str]] = None,
         input_details: Optional[
             Union[
-                models.SearchRequestInputDetails,
-                models.SearchRequestInputDetailsTypedDict,
+                models_searchrequestinputdetails.SearchRequestInputDetails,
+                models_searchrequestinputdetails.SearchRequestInputDetailsTypedDict,
             ]
         ] = None,
         request_options: Optional[
-            Union[models.SearchRequestOptions, models.SearchRequestOptionsTypedDict]
+            Union[
+                models_searchrequestoptions.SearchRequestOptions,
+                models_searchrequestoptions.SearchRequestOptionsTypedDict,
+            ]
         ] = None,
         timeout_millis: Optional[int] = None,
         disable_spellcheck: Optional[bool] = None,

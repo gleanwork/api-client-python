@@ -4,6 +4,14 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    datasourcebulkmembershipdefinition as models_datasourcebulkmembershipdefinition,
+    datasourcegroupdefinition as models_datasourcegroupdefinition,
+    datasourcemembershipdefinition as models_datasourcemembershipdefinition,
+    datasourceuserdefinition as models_datasourceuserdefinition,
+    documentpermissionsdefinition as models_documentpermissionsdefinition,
+    processallmembershipsrequest as models_processallmembershipsrequest,
+)
 from glean.api_client.types import BaseModel, OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from typing import Iterable, List, Mapping, Optional, Union, cast
@@ -15,8 +23,8 @@ class IndexingPermissions(BaseSDK):
         *,
         datasource: str,
         permissions: Union[
-            models.DocumentPermissionsDefinition,
-            models.DocumentPermissionsDefinitionTypedDict,
+            models_documentpermissionsdefinition.DocumentPermissionsDefinition,
+            models_documentpermissionsdefinition.DocumentPermissionsDefinitionTypedDict,
         ],
         object_type: Optional[str] = None,
         id: Optional[str] = None,
@@ -122,8 +130,8 @@ class IndexingPermissions(BaseSDK):
         *,
         datasource: str,
         permissions: Union[
-            models.DocumentPermissionsDefinition,
-            models.DocumentPermissionsDefinitionTypedDict,
+            models_documentpermissionsdefinition.DocumentPermissionsDefinition,
+            models_documentpermissionsdefinition.DocumentPermissionsDefinitionTypedDict,
         ],
         object_type: Optional[str] = None,
         id: Optional[str] = None,
@@ -229,7 +237,8 @@ class IndexingPermissions(BaseSDK):
         *,
         datasource: str,
         user: Union[
-            models.DatasourceUserDefinition, models.DatasourceUserDefinitionTypedDict
+            models_datasourceuserdefinition.DatasourceUserDefinition,
+            models_datasourceuserdefinition.DatasourceUserDefinitionTypedDict,
         ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -326,7 +335,8 @@ class IndexingPermissions(BaseSDK):
         *,
         datasource: str,
         user: Union[
-            models.DatasourceUserDefinition, models.DatasourceUserDefinitionTypedDict
+            models_datasourceuserdefinition.DatasourceUserDefinition,
+            models_datasourceuserdefinition.DatasourceUserDefinitionTypedDict,
         ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -424,8 +434,8 @@ class IndexingPermissions(BaseSDK):
         upload_id: str,
         datasource: str,
         users: Union[
-            Iterable[models.DatasourceUserDefinition],
-            Iterable[models.DatasourceUserDefinitionTypedDict],
+            Iterable[models_datasourceuserdefinition.DatasourceUserDefinition],
+            Iterable[models_datasourceuserdefinition.DatasourceUserDefinitionTypedDict],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -538,8 +548,8 @@ class IndexingPermissions(BaseSDK):
         upload_id: str,
         datasource: str,
         users: Union[
-            Iterable[models.DatasourceUserDefinition],
-            Iterable[models.DatasourceUserDefinitionTypedDict],
+            Iterable[models_datasourceuserdefinition.DatasourceUserDefinition],
+            Iterable[models_datasourceuserdefinition.DatasourceUserDefinitionTypedDict],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -651,7 +661,8 @@ class IndexingPermissions(BaseSDK):
         *,
         datasource: str,
         group: Union[
-            models.DatasourceGroupDefinition, models.DatasourceGroupDefinitionTypedDict
+            models_datasourcegroupdefinition.DatasourceGroupDefinition,
+            models_datasourcegroupdefinition.DatasourceGroupDefinitionTypedDict,
         ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -748,7 +759,8 @@ class IndexingPermissions(BaseSDK):
         *,
         datasource: str,
         group: Union[
-            models.DatasourceGroupDefinition, models.DatasourceGroupDefinitionTypedDict
+            models_datasourcegroupdefinition.DatasourceGroupDefinition,
+            models_datasourcegroupdefinition.DatasourceGroupDefinitionTypedDict,
         ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -846,8 +858,10 @@ class IndexingPermissions(BaseSDK):
         upload_id: str,
         datasource: str,
         groups: Union[
-            Iterable[models.DatasourceGroupDefinition],
-            Iterable[models.DatasourceGroupDefinitionTypedDict],
+            Iterable[models_datasourcegroupdefinition.DatasourceGroupDefinition],
+            Iterable[
+                models_datasourcegroupdefinition.DatasourceGroupDefinitionTypedDict
+            ],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -960,8 +974,10 @@ class IndexingPermissions(BaseSDK):
         upload_id: str,
         datasource: str,
         groups: Union[
-            Iterable[models.DatasourceGroupDefinition],
-            Iterable[models.DatasourceGroupDefinitionTypedDict],
+            Iterable[models_datasourcegroupdefinition.DatasourceGroupDefinition],
+            Iterable[
+                models_datasourcegroupdefinition.DatasourceGroupDefinitionTypedDict
+            ],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -1073,8 +1089,8 @@ class IndexingPermissions(BaseSDK):
         *,
         datasource: str,
         membership: Union[
-            models.DatasourceMembershipDefinition,
-            models.DatasourceMembershipDefinitionTypedDict,
+            models_datasourcemembershipdefinition.DatasourceMembershipDefinition,
+            models_datasourcemembershipdefinition.DatasourceMembershipDefinitionTypedDict,
         ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1173,8 +1189,8 @@ class IndexingPermissions(BaseSDK):
         *,
         datasource: str,
         membership: Union[
-            models.DatasourceMembershipDefinition,
-            models.DatasourceMembershipDefinitionTypedDict,
+            models_datasourcemembershipdefinition.DatasourceMembershipDefinition,
+            models_datasourcemembershipdefinition.DatasourceMembershipDefinitionTypedDict,
         ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1274,8 +1290,12 @@ class IndexingPermissions(BaseSDK):
         upload_id: str,
         datasource: str,
         memberships: Union[
-            Iterable[models.DatasourceBulkMembershipDefinition],
-            Iterable[models.DatasourceBulkMembershipDefinitionTypedDict],
+            Iterable[
+                models_datasourcebulkmembershipdefinition.DatasourceBulkMembershipDefinition
+            ],
+            Iterable[
+                models_datasourcebulkmembershipdefinition.DatasourceBulkMembershipDefinitionTypedDict
+            ],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -1386,8 +1406,12 @@ class IndexingPermissions(BaseSDK):
         upload_id: str,
         datasource: str,
         memberships: Union[
-            Iterable[models.DatasourceBulkMembershipDefinition],
-            Iterable[models.DatasourceBulkMembershipDefinitionTypedDict],
+            Iterable[
+                models_datasourcebulkmembershipdefinition.DatasourceBulkMembershipDefinition
+            ],
+            Iterable[
+                models_datasourcebulkmembershipdefinition.DatasourceBulkMembershipDefinitionTypedDict
+            ],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -1497,8 +1521,8 @@ class IndexingPermissions(BaseSDK):
         *,
         request: Optional[
             Union[
-                models.ProcessAllMembershipsRequest,
-                models.ProcessAllMembershipsRequestTypedDict,
+                models_processallmembershipsrequest.ProcessAllMembershipsRequest,
+                models_processallmembershipsrequest.ProcessAllMembershipsRequestTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1598,8 +1622,8 @@ class IndexingPermissions(BaseSDK):
         *,
         request: Optional[
             Union[
-                models.ProcessAllMembershipsRequest,
-                models.ProcessAllMembershipsRequestTypedDict,
+                models_processallmembershipsrequest.ProcessAllMembershipsRequest,
+                models_processallmembershipsrequest.ProcessAllMembershipsRequestTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -2087,8 +2111,8 @@ class IndexingPermissions(BaseSDK):
         *,
         datasource: str,
         membership: Union[
-            models.DatasourceMembershipDefinition,
-            models.DatasourceMembershipDefinitionTypedDict,
+            models_datasourcemembershipdefinition.DatasourceMembershipDefinition,
+            models_datasourcemembershipdefinition.DatasourceMembershipDefinitionTypedDict,
         ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -2187,8 +2211,8 @@ class IndexingPermissions(BaseSDK):
         *,
         datasource: str,
         membership: Union[
-            models.DatasourceMembershipDefinition,
-            models.DatasourceMembershipDefinitionTypedDict,
+            models_datasourcemembershipdefinition.DatasourceMembershipDefinition,
+            models_datasourcemembershipdefinition.DatasourceMembershipDefinitionTypedDict,
         ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,

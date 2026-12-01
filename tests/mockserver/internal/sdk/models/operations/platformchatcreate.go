@@ -86,6 +86,12 @@ type PlatformChatCreateRequest struct {
 	// Continue an existing stored conversation. Incompatible with message-array `input` and with `store: false`.
 	//
 	ConversationID *string `json:"conversation_id,omitempty"`
+	// Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model.
+	//
+	Model *string `json:"model,omitempty"`
+	// Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies. When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other request checks still apply.
+	//
+	ReasoningEffort *components.PlatformReasoningEffort `json:"reasoning_effort,omitempty"`
 }
 
 func (p PlatformChatCreateRequest) MarshalJSON() ([]byte, error) {
@@ -122,6 +128,20 @@ func (o *PlatformChatCreateRequest) GetConversationID() *string {
 		return nil
 	}
 	return o.ConversationID
+}
+
+func (o *PlatformChatCreateRequest) GetModel() *string {
+	if o == nil {
+		return nil
+	}
+	return o.Model
+}
+
+func (o *PlatformChatCreateRequest) GetReasoningEffort() *components.PlatformReasoningEffort {
+	if o == nil {
+		return nil
+	}
+	return o.ReasoningEffort
 }
 
 type PlatformChatCreateResponse struct {

@@ -17,7 +17,9 @@ def test_chat_sdk_platform_chat_create():
         assert glean is not None
 
         res = glean.chat.create(
-            input="Summarize our parental leave policy.", store=True
+            input="Summarize our parental leave policy.",
+            store=True,
+            model="GPT5_6_LUNA",
         )
         assert res is not None
 

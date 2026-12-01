@@ -45,23 +45,31 @@ class PlatformAgentUpdateRequestTypedDict(TypedDict):
     instructions: NotRequired[str]
     r"""System prompt the agent follows."""
     skills: NotRequired[List[PlatformAgentSkillTypedDict]]
-    r"""Skills defined inline."""
+    r"""Skills defined inline. The supplied list replaces the entire saved list.
+
+    """
     dependencies: NotRequired[List[PlatformAgentDependencyTypedDict]]
-    r"""Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`.
+    r"""Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`. The supplied list replaces the entire saved list.
 
     """
     tools: NotRequired[List[PlatformAgentToolsetTypedDict]]
-    r"""Tool providers and the subset of their tools available to the agent."""
+    r"""Tool providers and the subset of their tools available to the agent. The supplied list replaces the entire saved list.
+
+    """
     glean_search_config: NotRequired[Nullable[PlatformAgentGleanSearchConfigTypedDict]]
-    r"""Glean Search configuration. Send `null` to turn off Glean Search."""
+    r"""Glean Search configuration. The supplied object replaces the entire saved configuration, including `datasource_instances` and `urls`, so omitted fields are not kept. Send `null` to turn off Glean Search.
+
+    """
     model: NotRequired[PlatformAgentLlmModelTypedDict]
     r"""Agentic model the agent runs on and its reasoning effort."""
     service_credentials: NotRequired[List[PlatformAgentServiceCredentialTypedDict]]
-    r"""Service credentials the agent uses to call tools."""
+    r"""Service credentials the agent uses to call tools. The supplied list replaces the entire saved list.
+
+    """
     channels: NotRequired[PlatformAgentChannelsTypedDict]
     r"""Messaging channels the agent is deployed to. Requires `use_agent_identity`."""
     subagents: NotRequired[List[PlatformSubagentTypedDict]]
-    r"""Subagents the agent dispatches work to. Subagents cannot contain subagents. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
+    r"""Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list replaces the entire saved list, so saved subagents left out are removed. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
 
     """
     trigger: NotRequired[PlatformAgentTriggerTypedDict]
@@ -81,30 +89,38 @@ class PlatformAgentUpdateRequest(BaseModel):
     r"""System prompt the agent follows."""
 
     skills: Optional[List[PlatformAgentSkill]] = None
-    r"""Skills defined inline."""
+    r"""Skills defined inline. The supplied list replaces the entire saved list.
+
+    """
 
     dependencies: Optional[List[PlatformAgentDependency]] = None
-    r"""Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`.
+    r"""Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`. The supplied list replaces the entire saved list.
 
     """
 
     tools: Optional[List[PlatformAgentToolset]] = None
-    r"""Tool providers and the subset of their tools available to the agent."""
+    r"""Tool providers and the subset of their tools available to the agent. The supplied list replaces the entire saved list.
+
+    """
 
     glean_search_config: OptionalNullable[PlatformAgentGleanSearchConfig] = UNSET
-    r"""Glean Search configuration. Send `null` to turn off Glean Search."""
+    r"""Glean Search configuration. The supplied object replaces the entire saved configuration, including `datasource_instances` and `urls`, so omitted fields are not kept. Send `null` to turn off Glean Search.
+
+    """
 
     model: Optional[PlatformAgentLlmModel] = None
     r"""Agentic model the agent runs on and its reasoning effort."""
 
     service_credentials: Optional[List[PlatformAgentServiceCredential]] = None
-    r"""Service credentials the agent uses to call tools."""
+    r"""Service credentials the agent uses to call tools. The supplied list replaces the entire saved list.
+
+    """
 
     channels: Optional[PlatformAgentChannels] = None
     r"""Messaging channels the agent is deployed to. Requires `use_agent_identity`."""
 
     subagents: Optional[List[PlatformSubagent]] = None
-    r"""Subagents the agent dispatches work to. Subagents cannot contain subagents. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
+    r"""Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list replaces the entire saved list, so saved subagents left out are removed. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
 
     """
 
