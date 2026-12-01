@@ -4,6 +4,10 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    custommetadatapropertydefinition as models_custommetadatapropertydefinition,
+    customproperty as models_customproperty,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -17,7 +21,8 @@ class CustomMetadata(BaseSDK):
         doc_id: str,
         group_name: str,
         custom_metadata: Union[
-            Iterable[models.CustomProperty], Iterable[models.CustomPropertyTypedDict]
+            Iterable[models_customproperty.CustomProperty],
+            Iterable[models_customproperty.CustomPropertyTypedDict],
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -140,7 +145,8 @@ class CustomMetadata(BaseSDK):
         doc_id: str,
         group_name: str,
         custom_metadata: Union[
-            Iterable[models.CustomProperty], Iterable[models.CustomPropertyTypedDict]
+            Iterable[models_customproperty.CustomProperty],
+            Iterable[models_customproperty.CustomPropertyTypedDict],
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -684,8 +690,12 @@ class CustomMetadata(BaseSDK):
         *,
         group_name: str,
         metadata_keys: Union[
-            Iterable[models.CustomMetadataPropertyDefinition],
-            Iterable[models.CustomMetadataPropertyDefinitionTypedDict],
+            Iterable[
+                models_custommetadatapropertydefinition.CustomMetadataPropertyDefinition
+            ],
+            Iterable[
+                models_custommetadatapropertydefinition.CustomMetadataPropertyDefinitionTypedDict
+            ],
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -807,8 +817,12 @@ class CustomMetadata(BaseSDK):
         *,
         group_name: str,
         metadata_keys: Union[
-            Iterable[models.CustomMetadataPropertyDefinition],
-            Iterable[models.CustomMetadataPropertyDefinitionTypedDict],
+            Iterable[
+                models_custommetadatapropertydefinition.CustomMetadataPropertyDefinition
+            ],
+            Iterable[
+                models_custommetadatapropertydefinition.CustomMetadataPropertyDefinitionTypedDict
+            ],
         ],
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,

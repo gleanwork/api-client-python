@@ -4,6 +4,9 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    platformadminagentfilter as models_platformadminagentfilter,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -18,8 +21,10 @@ class AdminAgents(BaseSDK):
         cursor: Optional[str] = None,
         filters: Optional[
             Union[
-                Iterable[models.PlatformAdminAgentFilter],
-                Iterable[models.PlatformAdminAgentFilterTypedDict],
+                Iterable[models_platformadminagentfilter.PlatformAdminAgentFilter],
+                Iterable[
+                    models_platformadminagentfilter.PlatformAdminAgentFilterTypedDict
+                ],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -35,7 +40,7 @@ class AdminAgents(BaseSDK):
         :param page_size: Maximum number of agents to return. Defaults to 50. Maximum is 100.
         :param cursor: Opaque pagination cursor from a previous response. Send the same filters that the previous request used.
 
-        :param filters: JSON-encoded filters that choose which agents are returned. The supported fields are name and description, with the operator EQUALS. Multiple values OR within a filter. Multiple filters AND together, and each field can appear in only one filter. For example, to return agents whose name contains \"HR\", send [{\"field\":\"name\",\"values\":[\"HR\"]}].
+        :param filters: JSON-encoded filters that choose which agents are returned. The supported fields are name, description, and is_orphaned, with the operator EQUALS. Multiple values OR within a filter. Multiple filters AND together, and each field can appear in only one filter. For example, to return agents whose name contains \"HR\", send [{\"field\":\"name\",\"values\":[\"HR\"]}]. To return orphaned agents, send [{\"field\":\"is_orphaned\",\"values\":[\"true\"]}].
 
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -144,8 +149,10 @@ class AdminAgents(BaseSDK):
         cursor: Optional[str] = None,
         filters: Optional[
             Union[
-                Iterable[models.PlatformAdminAgentFilter],
-                Iterable[models.PlatformAdminAgentFilterTypedDict],
+                Iterable[models_platformadminagentfilter.PlatformAdminAgentFilter],
+                Iterable[
+                    models_platformadminagentfilter.PlatformAdminAgentFilterTypedDict
+                ],
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -161,7 +168,7 @@ class AdminAgents(BaseSDK):
         :param page_size: Maximum number of agents to return. Defaults to 50. Maximum is 100.
         :param cursor: Opaque pagination cursor from a previous response. Send the same filters that the previous request used.
 
-        :param filters: JSON-encoded filters that choose which agents are returned. The supported fields are name and description, with the operator EQUALS. Multiple values OR within a filter. Multiple filters AND together, and each field can appear in only one filter. For example, to return agents whose name contains \"HR\", send [{\"field\":\"name\",\"values\":[\"HR\"]}].
+        :param filters: JSON-encoded filters that choose which agents are returned. The supported fields are name, description, and is_orphaned, with the operator EQUALS. Multiple values OR within a filter. Multiple filters AND together, and each field can appear in only one filter. For example, to return agents whose name contains \"HR\", send [{\"field\":\"name\",\"values\":[\"HR\"]}]. To return orphaned agents, send [{\"field\":\"is_orphaned\",\"values\":[\"true\"]}].
 
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method

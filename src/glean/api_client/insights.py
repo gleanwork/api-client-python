@@ -4,6 +4,13 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    agentsinsightsv2request as models_agentsinsightsv2request,
+    insightsassistantrequest as models_insightsassistantrequest,
+    insightsoverviewrequest as models_insightsoverviewrequest,
+    mcpbreakdowninsightsrequest as models_mcpbreakdowninsightsrequest,
+    mcpinsightsrequest as models_mcpinsightsrequest,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -17,27 +24,32 @@ class Insights(BaseSDK):
         locale: Optional[str] = None,
         overview_request: Optional[
             Union[
-                models.InsightsOverviewRequest, models.InsightsOverviewRequestTypedDict
+                models_insightsoverviewrequest.InsightsOverviewRequest,
+                models_insightsoverviewrequest.InsightsOverviewRequestTypedDict,
             ]
         ] = None,
         assistant_request: Optional[
             Union[
-                models.InsightsAssistantRequest,
-                models.InsightsAssistantRequestTypedDict,
+                models_insightsassistantrequest.InsightsAssistantRequest,
+                models_insightsassistantrequest.InsightsAssistantRequestTypedDict,
             ]
         ] = None,
         agents_request: Optional[
             Union[
-                models.AgentsInsightsV2Request, models.AgentsInsightsV2RequestTypedDict
+                models_agentsinsightsv2request.AgentsInsightsV2Request,
+                models_agentsinsightsv2request.AgentsInsightsV2RequestTypedDict,
             ]
         ] = None,
         mcp_request: Optional[
-            Union[models.McpInsightsRequest, models.McpInsightsRequestTypedDict]
+            Union[
+                models_mcpinsightsrequest.McpInsightsRequest,
+                models_mcpinsightsrequest.McpInsightsRequestTypedDict,
+            ]
         ] = None,
         mcp_breakdown_request: Optional[
             Union[
-                models.McpBreakdownInsightsRequest,
-                models.McpBreakdownInsightsRequestTypedDict,
+                models_mcpbreakdowninsightsrequest.McpBreakdownInsightsRequest,
+                models_mcpbreakdowninsightsrequest.McpBreakdownInsightsRequestTypedDict,
             ]
         ] = None,
         disable_per_user_insights: Optional[bool] = None,
@@ -160,27 +172,32 @@ class Insights(BaseSDK):
         locale: Optional[str] = None,
         overview_request: Optional[
             Union[
-                models.InsightsOverviewRequest, models.InsightsOverviewRequestTypedDict
+                models_insightsoverviewrequest.InsightsOverviewRequest,
+                models_insightsoverviewrequest.InsightsOverviewRequestTypedDict,
             ]
         ] = None,
         assistant_request: Optional[
             Union[
-                models.InsightsAssistantRequest,
-                models.InsightsAssistantRequestTypedDict,
+                models_insightsassistantrequest.InsightsAssistantRequest,
+                models_insightsassistantrequest.InsightsAssistantRequestTypedDict,
             ]
         ] = None,
         agents_request: Optional[
             Union[
-                models.AgentsInsightsV2Request, models.AgentsInsightsV2RequestTypedDict
+                models_agentsinsightsv2request.AgentsInsightsV2Request,
+                models_agentsinsightsv2request.AgentsInsightsV2RequestTypedDict,
             ]
         ] = None,
         mcp_request: Optional[
-            Union[models.McpInsightsRequest, models.McpInsightsRequestTypedDict]
+            Union[
+                models_mcpinsightsrequest.McpInsightsRequest,
+                models_mcpinsightsrequest.McpInsightsRequestTypedDict,
+            ]
         ] = None,
         mcp_breakdown_request: Optional[
             Union[
-                models.McpBreakdownInsightsRequest,
-                models.McpBreakdownInsightsRequestTypedDict,
+                models_mcpbreakdowninsightsrequest.McpBreakdownInsightsRequest,
+                models_mcpbreakdowninsightsrequest.McpBreakdownInsightsRequestTypedDict,
             ]
         ] = None,
         disable_per_user_insights: Optional[bool] = None,

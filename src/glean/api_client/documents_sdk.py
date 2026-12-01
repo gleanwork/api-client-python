@@ -4,6 +4,10 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    platformdocumentinclude as models_platformdocumentinclude,
+    platformdocumentsbatchrequest as models_platformdocumentsbatchrequest,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -15,7 +19,9 @@ class DocumentsSDK(BaseSDK):
         self,
         *,
         url: str,
-        include: Optional[Iterable[models.PlatformDocumentInclude]] = None,
+        include: Optional[
+            Iterable[models_platformdocumentinclude.PlatformDocumentInclude]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -130,7 +136,9 @@ class DocumentsSDK(BaseSDK):
         self,
         *,
         url: str,
-        include: Optional[Iterable[models.PlatformDocumentInclude]] = None,
+        include: Optional[
+            Iterable[models_platformdocumentinclude.PlatformDocumentInclude]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -245,7 +253,9 @@ class DocumentsSDK(BaseSDK):
         self,
         *,
         document_id: str,
-        include: Optional[Iterable[models.PlatformDocumentInclude]] = None,
+        include: Optional[
+            Iterable[models_platformdocumentinclude.PlatformDocumentInclude]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -361,7 +371,9 @@ class DocumentsSDK(BaseSDK):
         self,
         *,
         document_id: str,
-        include: Optional[Iterable[models.PlatformDocumentInclude]] = None,
+        include: Optional[
+            Iterable[models_platformdocumentinclude.PlatformDocumentInclude]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -477,10 +489,16 @@ class DocumentsSDK(BaseSDK):
         self,
         *,
         document_specs: Union[
-            Iterable[models.PlatformDocumentsBatchRequestDocumentSpec],
-            Iterable[models.PlatformDocumentsBatchRequestDocumentSpecTypedDict],
+            Iterable[
+                models_platformdocumentsbatchrequest.PlatformDocumentsBatchRequestDocumentSpec
+            ],
+            Iterable[
+                models_platformdocumentsbatchrequest.PlatformDocumentsBatchRequestDocumentSpecTypedDict
+            ],
         ],
-        include: Optional[Iterable[models.PlatformDocumentInclude]] = None,
+        include: Optional[
+            Iterable[models_platformdocumentinclude.PlatformDocumentInclude]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -603,10 +621,16 @@ class DocumentsSDK(BaseSDK):
         self,
         *,
         document_specs: Union[
-            Iterable[models.PlatformDocumentsBatchRequestDocumentSpec],
-            Iterable[models.PlatformDocumentsBatchRequestDocumentSpecTypedDict],
+            Iterable[
+                models_platformdocumentsbatchrequest.PlatformDocumentsBatchRequestDocumentSpec
+            ],
+            Iterable[
+                models_platformdocumentsbatchrequest.PlatformDocumentsBatchRequestDocumentSpecTypedDict
+            ],
         ],
-        include: Optional[Iterable[models.PlatformDocumentInclude]] = None,
+        include: Optional[
+            Iterable[models_platformdocumentinclude.PlatformDocumentInclude]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,

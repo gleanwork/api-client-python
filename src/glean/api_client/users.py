@@ -4,6 +4,10 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    platformuserfilter as models_platformuserfilter,
+    platformuserinclude as models_platformuserinclude,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -18,11 +22,13 @@ class Users(BaseSDK):
         cursor: Optional[str] = None,
         filters: Optional[
             Union[
-                Iterable[models.PlatformUserFilter],
-                Iterable[models.PlatformUserFilterTypedDict],
+                Iterable[models_platformuserfilter.PlatformUserFilter],
+                Iterable[models_platformuserfilter.PlatformUserFilterTypedDict],
             ]
         ] = None,
-        include: Optional[Iterable[models.PlatformUserInclude]] = None,
+        include: Optional[
+            Iterable[models_platformuserinclude.PlatformUserInclude]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -148,11 +154,13 @@ class Users(BaseSDK):
         cursor: Optional[str] = None,
         filters: Optional[
             Union[
-                Iterable[models.PlatformUserFilter],
-                Iterable[models.PlatformUserFilterTypedDict],
+                Iterable[models_platformuserfilter.PlatformUserFilter],
+                Iterable[models_platformuserfilter.PlatformUserFilterTypedDict],
             ]
         ] = None,
-        include: Optional[Iterable[models.PlatformUserInclude]] = None,
+        include: Optional[
+            Iterable[models_platformuserinclude.PlatformUserInclude]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -275,7 +283,9 @@ class Users(BaseSDK):
         self,
         *,
         user_id: str,
-        include: Optional[Iterable[models.PlatformUserInclude]] = None,
+        include: Optional[
+            Iterable[models_platformuserinclude.PlatformUserInclude]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -390,7 +400,9 @@ class Users(BaseSDK):
         self,
         *,
         user_id: str,
-        include: Optional[Iterable[models.PlatformUserInclude]] = None,
+        include: Optional[
+            Iterable[models_platformuserinclude.PlatformUserInclude]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,

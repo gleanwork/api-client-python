@@ -2,8 +2,8 @@ openapi: 3.1.0
 info:
   version: "0.9.0"
   title: Glean API
-  x-source-commit-sha: 5ea171465dea96f4a6b95ddbd29ac49e79c4cbc2
-  x-open-api-commit-sha: be97c2f0596a40665168049f3113a150494c1ff0
+  x-source-commit-sha: 31ad03140234f66424854f64d0106442914e8fae
+  x-open-api-commit-sha: f55eff25e144e29e05f049264bcf2db6777b91d3
   description: |
     # Introduction
     In addition to the data sources that Glean has built-in support for, Glean also provides a REST API that enables customers to put arbitrary content in the search index. This is useful, for example, for doing permissions-aware search over content in internal tools that reside on-prem as well as for searching over applications that Glean does not currently support first class. In addition these APIs allow the customer to push organization data (people info, organization structure etc) into Glean.
@@ -875,6 +875,68 @@ paths:
           $ref: "#/components/responses/PlatformServiceUnavailable"
       x-speakeasy-group: chat
       x-speakeasy-name-override: cancel
+      security:
+        - APIToken: []
+  /api/models:
+    get:
+      tags:
+        - Models
+      summary: List models
+      description: |
+        Lists the models that the deployment configures for the caller. `endpoints` reports which Platform endpoints accept each model. For a caller that passes the access check, a model without `endpoints.chat` is rejected at `/model`. Other request checks still apply.
+      operationId: platform-models-list
+      x-visibility: Public
+      x-glean-release:
+        stage: beta
+        introduced: "2026-10-07"
+      x-glean-scopes:
+        legacy:
+          - MODELS
+        platform:
+          - models:read
+      parameters:
+        - in: query
+          name: page_size
+          description: Maximum number of models to return. Defaults to 20. Maximum is 100.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - in: query
+          name: cursor
+          description: |
+            Opaque pagination cursor from a previous response. Cursors do not expire.
+          required: false
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        "200":
+          description: Models configured for the caller.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformModelsListResponse"
+        "400":
+          $ref: "#/components/responses/PlatformBadRequest"
+        "401":
+          $ref: "#/components/responses/PlatformUnauthorized"
+        "403":
+          $ref: "#/components/responses/PlatformForbidden"
+        "404":
+          $ref: "#/components/responses/PlatformNotFound"
+        "408":
+          $ref: "#/components/responses/PlatformRequestTimeout"
+        "429":
+          $ref: "#/components/responses/PlatformTooManyRequests"
+        "500":
+          $ref: "#/components/responses/PlatformInternalServerError"
+        "503":
+          $ref: "#/components/responses/PlatformServiceUnavailable"
+      x-speakeasy-group: models
+      x-speakeasy-name-override: list
       security:
         - APIToken: []
   /api/skills:
@@ -3309,6 +3371,50 @@ paths:
       x-speakeasy-name-override: get
       security:
         - APIToken: []
+  /api/anonymous-auth-tokens:
+    post:
+      tags:
+        - Auth tokens
+      summary: Create an anonymous auth token
+      description: |
+        Creates a short-lived auth token for anonymous external search, for example with the [Web SDK](https://developers.glean.com/web). Call this from your backend with an API token that has anonymous permissions and the anonymous_auth_tokens:write scope, then pass the returned token to the browser. The returned token acts as no user and expires at expires_at. Any other caller gets 403, and so does a deployment where anonymous external search is off.
+      operationId: platform-anonymous-auth-tokens-create
+      x-glean-scopes:
+        legacy:
+          - ANONYMOUS_AUTH_TOKEN_CREATOR
+        platform:
+          - anonymous_auth_tokens:write
+      x-visibility: Public
+      x-glean-release:
+        stage: beta
+        introduced: "2026-11-18"
+      responses:
+        "201":
+          description: The anonymous auth token was created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformCreateAnonymousAuthTokenResponse"
+        "400":
+          $ref: "#/components/responses/PlatformBadRequest"
+        "401":
+          $ref: "#/components/responses/PlatformUnauthorized"
+        "403":
+          $ref: "#/components/responses/PlatformForbidden"
+        "404":
+          $ref: "#/components/responses/PlatformNotFound"
+        "408":
+          $ref: "#/components/responses/PlatformRequestTimeout"
+        "429":
+          $ref: "#/components/responses/PlatformTooManyRequests"
+        "500":
+          $ref: "#/components/responses/PlatformInternalServerError"
+        "503":
+          $ref: "#/components/responses/PlatformServiceUnavailable"
+      x-speakeasy-group: anonymousauthtokens
+      x-speakeasy-name-override: create
+      security:
+        - APIToken: []
   /api/users:
     get:
       tags:
@@ -3525,7 +3631,7 @@ paths:
         - in: query
           name: filters
           description: |
-            JSON-encoded filters that choose which agents are returned. The supported fields are name and description, with the operator EQUALS. Multiple values OR within a filter. Multiple filters AND together, and each field can appear in only one filter. For example, to return agents whose name contains "HR", send [{"field":"name","values":["HR"]}].
+            JSON-encoded filters that choose which agents are returned. The supported fields are name, description, and is_orphaned, with the operator EQUALS. Multiple values OR within a filter. Multiple filters AND together, and each field can appear in only one filter. For example, to return agents whose name contains "HR", send [{"field":"name","values":["HR"]}]. To return orphaned agents, send [{"field":"is_orphaned","values":["true"]}].
           required: false
           content:
             application/json:
@@ -5481,6 +5587,46 @@ paths:
       x-glean-release:
         stage: ga
       x-speakeasy-name-override: retrieveFile
+      x-speakeasy-group: client.chat
+  /rest/api/v1/images:
+    get:
+      operationId: getImage
+      summary: Download a document image
+      description: |
+        Download an image from an indexed document, such as an image linked in a chat response. Chat responses link these images as `/api/v1/images?key=<key>`; pass the same key here. Returns the image bytes with a Content-Type header matching the image format. Only document images are supported, and the caller must have access to the source document.
+      tags:
+        - Chat
+      security:
+        - APIToken: []
+      parameters:
+        - name: key
+          in: query
+          description: Image key from the image URL in a chat response.
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Image content.
+          content:
+            image/*:
+              schema:
+                type: string
+                format: binary
+        "400":
+          description: Key missing or invalid, or not a document image.
+        "401":
+          description: Missing or invalid API token.
+        "403":
+          description: Caller does not have access to the source document.
+        "404":
+          description: Image not found.
+        "500":
+          description: Internal server error.
+      x-visibility: Public
+      x-glean-release:
+        stage: ga
+      x-speakeasy-name-override: retrieveImage
       x-speakeasy-group: client.chat
   /rest/api/v1/agents:
     post:
@@ -10583,43 +10729,53 @@ components:
           description: System prompt the agent follows.
         skills:
           type: array
-          description: Skills defined inline.
+          description: |
+            Skills defined inline. The supplied list replaces the entire saved list.
           items:
             $ref: "#/components/schemas/PlatformAgentSkill"
         dependencies:
           type: array
           description: |
-            Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`.
+            Published artifacts referenced by platform ID. Their content is not inlined in `skills` or `subagents`. The supplied list replaces the entire saved list.
           items:
             $ref: "#/components/schemas/PlatformAgentDependency"
         tools:
           type: array
-          description: Tool providers and the subset of their tools available to the agent.
+          description: |
+            Tool providers and the subset of their tools available to the agent. The supplied list replaces the entire saved list.
           items:
             $ref: "#/components/schemas/PlatformAgentToolset"
         glean_search_config:
-          description: Glean Search configuration. Send `null` to turn off Glean Search.
+          description: |
+            Glean Search configuration. The supplied object replaces the entire saved configuration, including `datasource_instances` and `urls`, so omitted fields are not kept. Send `null` to turn off Glean Search.
           x-go-type: AgentGleanSearchConfig
           anyOf:
             - $ref: "#/components/schemas/PlatformAgentGleanSearchConfig"
             - type: "null"
         model:
           $ref: "#/components/schemas/PlatformAgentLlmModel"
+          description: |
+            Agentic model the agent runs on and its reasoning effort. The supplied object replaces the entire saved model configuration, so omitted fields fall back to defaults. Send `{}` to reset the model to defaults.
         service_credentials:
           type: array
-          description: Service credentials the agent uses to call tools.
+          description: |
+            Service credentials the agent uses to call tools. The supplied list replaces the entire saved list.
           items:
             $ref: "#/components/schemas/PlatformAgentServiceCredential"
         channels:
           $ref: "#/components/schemas/PlatformAgentChannels"
+          description: |
+            Messaging channels the agent is deployed to. Requires `use_agent_identity`. The supplied object replaces all saved channel settings, including Slack channel mappings, so omitted channels and fields are removed. Send `{}` to clear all channels.
         subagents:
           type: array
           description: |
-            Subagents the agent dispatches work to. Subagents cannot contain subagents. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
+            Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list replaces the entire saved list, so saved subagents left out are removed. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
           items:
             $ref: "#/components/schemas/PlatformSubagent"
         trigger:
           $ref: "#/components/schemas/PlatformAgentTrigger"
+          description: |
+            How the agent is invoked. Applies to top-level agents only. The supplied object replaces the entire saved trigger, including its input fields, prompts, and content filters, so omitted fields are removed.
     PlatformActionSummary:
       type: object
       required:
@@ -11278,6 +11434,24 @@ components:
         content:
           type: string
           minLength: 1
+    PlatformModelId:
+      type: string
+      description: |
+        Opaque model identifier: the internal model enum name (for example `GPT5_6_LUNA`). Case-sensitive; never parse it.
+      pattern: ^[A-Z0-9_]+$
+      example: GPT5_6_LUNA
+    PlatformReasoningEffort:
+      type: string
+      description: |
+        How much reasoning a model applies to a turn, from least effort to most.
+      enum:
+        - NONE
+        - MINIMAL
+        - LOW
+        - MEDIUM
+        - HIGH
+        - XHIGH
+        - MAX
     PlatformChatCreateRequest:
       type: object
       additionalProperties: false
@@ -11311,6 +11485,22 @@ components:
           minLength: 1
           description: |
             Continue an existing stored conversation. Incompatible with message-array `input` and with `store: false`.
+        model:
+          description: |
+            Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model.
+          x-glean-release:
+            stage: beta
+            introduced: "2026-10-07"
+          allOf:
+            - $ref: "#/components/schemas/PlatformModelId"
+        reasoning_effort:
+          description: |
+            Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies. When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other request checks still apply.
+          x-glean-release:
+            stage: beta
+            introduced: "2026-10-07"
+          allOf:
+            - $ref: "#/components/schemas/PlatformReasoningEffort"
     PlatformChatStreamResponseId:
       type: string
       minLength: 1
@@ -11654,6 +11844,77 @@ components:
           type: string
           minLength: 1
           description: An identifier for this request.
+    PlatformModelChatEndpoint:
+      type: object
+      additionalProperties: false
+      description: |
+        The model is usable with Platform chat, and `POST /api/chat` accepts it as `model`. When `chat` is present, `POST /api/chat` does not reject the model at `/model`, except across a deployment change. Other request checks still apply, and the access check runs before the model check. Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a different model, and agent routing and expert handoffs can delegate parts of a turn.
+      required:
+        - reasoning_efforts
+      properties:
+        reasoning_efforts:
+          type: array
+          description: |
+            Reasoning efforts that `POST /api/chat` accepts for this model as `reasoning_effort`, ordered from least to most. The list comes from the chat decision for the caller. `POST /api/chat` does not reject a listed effort at `/reasoning_effort`, except across a deployment change. Other request checks still apply. An empty array means that the model accepts no `reasoning_effort`. Clients must tolerate unknown values.
+          items:
+            $ref: "#/components/schemas/PlatformReasoningEffort"
+    PlatformModelEndpoints:
+      type: object
+      additionalProperties: false
+      description: |
+        The Platform endpoints that accept this model, one property per endpoint. A property is absent when that endpoint does not accept the model. For a caller that passes the access check, a model without `chat` is rejected at `/model` by `POST /api/chat`. Other request checks still apply. Clients must tolerate unknown properties.
+      properties:
+        chat:
+          $ref: "#/components/schemas/PlatformModelChatEndpoint"
+    PlatformModel:
+      type: object
+      description: A model configured for the caller.
+      additionalProperties: false
+      required:
+        - id
+        - display_name
+        - creator
+        - endpoints
+      properties:
+        id:
+          $ref: "#/components/schemas/PlatformModelId"
+        display_name:
+          type: string
+          description: Human-readable name for the model.
+        creator:
+          type: string
+          description: Organization that created the model.
+        description:
+          type: string
+          description: Description of the model. Omitted when the deployment has none.
+        endpoints:
+          $ref: "#/components/schemas/PlatformModelEndpoints"
+    PlatformModelsListResponse:
+      type: object
+      description: A paginated list of models configured for the caller.
+      additionalProperties: false
+      required:
+        - results
+        - has_more
+        - next_cursor
+        - request_id
+      properties:
+        results:
+          type: array
+          description: Models configured for the caller, ordered by `id`.
+          items:
+            $ref: "#/components/schemas/PlatformModel"
+        has_more:
+          type: boolean
+          description: Whether additional results are available.
+        next_cursor:
+          type:
+            - string
+            - "null"
+          description: Cursor for the next page, or null when no more results are available.
+        request_id:
+          type: string
+          description: Platform-generated request ID for support correlation.
     PlatformSkillStatus:
       type: string
       enum:
@@ -13435,7 +13696,7 @@ components:
             - string
             - "null"
           description: |
-            Server-owned feature taxonomy: ARTIFACT_AUDIO, ASSISTANT, DEEP_RESEARCH, DICTATION, ENGRAM_MEMORY, GLEAN_CODE, GLEAN_IN_SLACK, GLEAN_IN_TEAMS, IMAGE_GENERATION, INDEPENDENT_AGENT_MEMORY, MEETING_NOTES (from AUDIO_TRANSCRIPTION), PRESENTATION_GENERATION, PRISM_PAID, REALTIME_VOICE (from VOICE_TRANSCRIPTION), SKILL_SCAN, API, SEARCH, or OTHER for unknown nonempty subtypes. API uses the recorded entity when subtype is absent. Values can be added.
+            Server-owned feature taxonomy: ARTIFACT_AUDIO, ARTIFACT_VIDEO, ASSISTANT, DEEP_RESEARCH, DICTATION, ENGRAM_MEMORY, GLEAN_CODE, GLEAN_IN_SLACK, GLEAN_IN_TEAMS, IMAGE_GENERATION, INDEPENDENT_AGENT_MEMORY, MEETING_NOTES (from AUDIO_TRANSCRIPTION), PRESENTATION_GENERATION, PRISM_PAID, REALTIME_VOICE (from VOICE_TRANSCRIPTION), SKILL_SCAN, API, SEARCH, or OTHER for unknown nonempty subtypes. API uses the recorded entity when subtype is absent. Values can be added.
         model_id:
           type:
             - string
@@ -15399,6 +15660,36 @@ components:
         request_id:
           type: string
           description: Request identifier for correlating this response.
+    PlatformAnonymousAuthToken:
+      type: object
+      description: A short-lived auth token for anonymous external search.
+      additionalProperties: false
+      required:
+        - token
+        - expires_at
+      properties:
+        token:
+          type: string
+          description: |
+            The auth token. Treat it as a secret until it expires, and do not log it.
+        expires_at:
+          type: string
+          format: date-time
+          description: When the auth token expires.
+    PlatformCreateAnonymousAuthTokenResponse:
+      type: object
+      description: The anonymous auth token that was created.
+      additionalProperties: false
+      required:
+        - anonymous_auth_token
+        - request_id
+      properties:
+        anonymous_auth_token:
+          $ref: "#/components/schemas/PlatformAnonymousAuthToken"
+          description: The anonymous auth token.
+        request_id:
+          type: string
+          description: Platform-generated request ID for support correlation.
     PlatformUserFilter:
       type: object
       additionalProperties: false
@@ -15589,9 +15880,22 @@ components:
       properties:
         field:
           type: string
-          pattern: ^(name|description)$
+          pattern: ^(name|description|is_orphaned)$
           description: |
-            The agent field to filter on. name matches agents whose name contains the value. description matches agents whose description contains the value. Matching ignores case and surrounding whitespace. Each value is at most 256 characters.
+            What to filter on.
+            - name: matches agents whose name contains the value, ignoring case and
+              surrounding whitespace. Each value is at most 256 characters.
+
+            - description: matches agents whose description contains the value,
+              ignoring case and surrounding whitespace. Each value is at most 256
+              characters.
+
+            - is_orphaned: "true" matches agents with no owner who is an active user,
+              meaning a user who is still in the workspace's people directory. This
+              includes agents owned only by identity-provider groups or departments and
+              agents with no owner. "false" matches the other agents. Agents built by
+              Glean, including Turnkey agents, are never orphaned. Any other value
+              returns 400.
         values:
           type: array
           minItems: 1
@@ -28015,6 +28319,7 @@ x-glean-platform-tag-groups:
     tags:
       - Agents
       - Chat
+      - Models
       - Skills
   - name: Search & Data
     tags:
@@ -28030,6 +28335,7 @@ x-glean-platform-tag-groups:
   - name: Account
     tags:
       - Usage
+      - Auth tokens
   - name: Administration
     tags:
       - Admin Agents

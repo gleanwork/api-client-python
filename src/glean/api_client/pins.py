@@ -4,6 +4,10 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    facetfilter as models_facetfilter,
+    listpinsop as models_listpinsop,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -17,7 +21,10 @@ class Pins(BaseSDK):
         locale: Optional[str] = None,
         queries: Optional[Iterable[str]] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -125,7 +132,10 @@ class Pins(BaseSDK):
         locale: Optional[str] = None,
         queries: Optional[Iterable[str]] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -427,7 +437,8 @@ class Pins(BaseSDK):
         self,
         *,
         request_body: Union[
-            models.ListpinsRequestBody, models.ListpinsRequestBodyTypedDict
+            models_listpinsop.ListpinsRequestBody,
+            models_listpinsop.ListpinsRequestBodyTypedDict,
         ],
         locale: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -527,7 +538,8 @@ class Pins(BaseSDK):
         self,
         *,
         request_body: Union[
-            models.ListpinsRequestBody, models.ListpinsRequestBodyTypedDict
+            models_listpinsop.ListpinsRequestBody,
+            models_listpinsop.ListpinsRequestBodyTypedDict,
         ],
         locale: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -629,7 +641,10 @@ class Pins(BaseSDK):
         locale: Optional[str] = None,
         queries: Optional[Iterable[str]] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         document_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -737,7 +752,10 @@ class Pins(BaseSDK):
         locale: Optional[str] = None,
         queries: Optional[Iterable[str]] = None,
         audience_filters: Optional[
-            Union[Iterable[models.FacetFilter], Iterable[models.FacetFilterTypedDict]]
+            Union[
+                Iterable[models_facetfilter.FacetFilter],
+                Iterable[models_facetfilter.FacetFilterTypedDict],
+            ]
         ] = None,
         document_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,

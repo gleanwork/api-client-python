@@ -4,6 +4,10 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    platformtriggerdelivery as models_platformtriggerdelivery,
+    platformtriggerstatus as models_platformtriggerstatus,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -16,7 +20,8 @@ class Triggers(BaseSDK):
         *,
         preset_id: str,
         delivery: Union[
-            models.PlatformTriggerDelivery, models.PlatformTriggerDeliveryTypedDict
+            models_platformtriggerdelivery.PlatformTriggerDelivery,
+            models_platformtriggerdelivery.PlatformTriggerDeliveryTypedDict,
         ],
         description: Optional[str] = None,
         inputs: Optional[Mapping[str, Any]] = None,
@@ -142,7 +147,8 @@ class Triggers(BaseSDK):
         *,
         preset_id: str,
         delivery: Union[
-            models.PlatformTriggerDelivery, models.PlatformTriggerDeliveryTypedDict
+            models_platformtriggerdelivery.PlatformTriggerDelivery,
+            models_platformtriggerdelivery.PlatformTriggerDeliveryTypedDict,
         ],
         description: Optional[str] = None,
         inputs: Optional[Mapping[str, Any]] = None,
@@ -705,12 +711,13 @@ class Triggers(BaseSDK):
         self,
         *,
         trigger_id: str,
-        status: Optional[models.PlatformTriggerStatus] = None,
+        status: Optional[models_platformtriggerstatus.PlatformTriggerStatus] = None,
         description: Optional[str] = None,
         inputs: Optional[Mapping[str, Any]] = None,
         delivery: Optional[
             Union[
-                models.PlatformTriggerDelivery, models.PlatformTriggerDeliveryTypedDict
+                models_platformtriggerdelivery.PlatformTriggerDelivery,
+                models_platformtriggerdelivery.PlatformTriggerDeliveryTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -842,12 +849,13 @@ class Triggers(BaseSDK):
         self,
         *,
         trigger_id: str,
-        status: Optional[models.PlatformTriggerStatus] = None,
+        status: Optional[models_platformtriggerstatus.PlatformTriggerStatus] = None,
         description: Optional[str] = None,
         inputs: Optional[Mapping[str, Any]] = None,
         delivery: Optional[
             Union[
-                models.PlatformTriggerDelivery, models.PlatformTriggerDeliveryTypedDict
+                models_platformtriggerdelivery.PlatformTriggerDelivery,
+                models_platformtriggerdelivery.PlatformTriggerDeliveryTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,

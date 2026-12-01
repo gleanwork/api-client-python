@@ -5,6 +5,11 @@ from .basesdk import BaseSDK
 from datetime import datetime
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    documentspec_union as models_documentspec_union,
+    getdocumentsbyfacetsrequest as models_getdocumentsbyfacetsrequest,
+    getdocumentsrequest as models_getdocumentsrequest,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -221,7 +226,10 @@ class ClientDocuments(BaseSDK):
         *,
         locale: Optional[str] = None,
         get_documents_request: Optional[
-            Union[models.GetDocumentsRequest, models.GetDocumentsRequestTypedDict]
+            Union[
+                models_getdocumentsrequest.GetDocumentsRequest,
+                models_getdocumentsrequest.GetDocumentsRequestTypedDict,
+            ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -325,7 +333,10 @@ class ClientDocuments(BaseSDK):
         *,
         locale: Optional[str] = None,
         get_documents_request: Optional[
-            Union[models.GetDocumentsRequest, models.GetDocumentsRequestTypedDict]
+            Union[
+                models_getdocumentsrequest.GetDocumentsRequest,
+                models_getdocumentsrequest.GetDocumentsRequestTypedDict,
+            ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -430,8 +441,8 @@ class ClientDocuments(BaseSDK):
         locale: Optional[str] = None,
         get_documents_by_facets_request: Optional[
             Union[
-                models.GetDocumentsByFacetsRequest,
-                models.GetDocumentsByFacetsRequestTypedDict,
+                models_getdocumentsbyfacetsrequest.GetDocumentsByFacetsRequest,
+                models_getdocumentsbyfacetsrequest.GetDocumentsByFacetsRequestTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -542,8 +553,8 @@ class ClientDocuments(BaseSDK):
         locale: Optional[str] = None,
         get_documents_by_facets_request: Optional[
             Union[
-                models.GetDocumentsByFacetsRequest,
-                models.GetDocumentsByFacetsRequestTypedDict,
+                models_getdocumentsbyfacetsrequest.GetDocumentsByFacetsRequest,
+                models_getdocumentsbyfacetsrequest.GetDocumentsByFacetsRequestTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -652,8 +663,8 @@ class ClientDocuments(BaseSDK):
         self,
         *,
         document_specs: Union[
-            Iterable[models.DocumentSpecUnion],
-            Iterable[models.DocumentSpecUnionTypedDict],
+            Iterable[models_documentspec_union.DocumentSpecUnion],
+            Iterable[models_documentspec_union.DocumentSpecUnionTypedDict],
         ],
         locale: Optional[str] = None,
         timestamp: Optional[datetime] = None,
@@ -767,8 +778,8 @@ class ClientDocuments(BaseSDK):
         self,
         *,
         document_specs: Union[
-            Iterable[models.DocumentSpecUnion],
-            Iterable[models.DocumentSpecUnionTypedDict],
+            Iterable[models_documentspec_union.DocumentSpecUnion],
+            Iterable[models_documentspec_union.DocumentSpecUnionTypedDict],
         ],
         locale: Optional[str] = None,
         timestamp: Optional[datetime] = None,

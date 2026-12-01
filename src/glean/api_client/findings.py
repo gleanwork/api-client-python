@@ -4,6 +4,11 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    dlpexportfindingsrequest as models_dlpexportfindingsrequest,
+    dlpfindingfilter as models_dlpfindingfilter,
+    dlpissuefilter as models_dlpissuefilter,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -14,15 +19,23 @@ class Findings(BaseSDK):
     def create(
         self,
         *,
-        export_type: Optional[models.DlpExportFindingsRequestExportType] = None,
+        export_type: Optional[
+            models_dlpexportfindingsrequest.DlpExportFindingsRequestExportType
+        ] = None,
         filter_: Optional[
-            Union[models.DlpFindingFilter, models.DlpFindingFilterTypedDict]
+            Union[
+                models_dlpfindingfilter.DlpFindingFilter,
+                models_dlpfindingfilter.DlpFindingFilterTypedDict,
+            ]
         ] = None,
         issue_filter: Optional[
-            Union[models.DlpIssueFilter, models.DlpIssueFilterTypedDict]
+            Union[
+                models_dlpissuefilter.DlpIssueFilter,
+                models_dlpissuefilter.DlpIssueFilterTypedDict,
+            ]
         ] = None,
         file_name: Optional[str] = None,
-        field_scope: Optional[models.FieldScope] = None,
+        field_scope: Optional[models_dlpexportfindingsrequest.FieldScope] = None,
         fields_to_exclude: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -129,15 +142,23 @@ class Findings(BaseSDK):
     async def create_async(
         self,
         *,
-        export_type: Optional[models.DlpExportFindingsRequestExportType] = None,
+        export_type: Optional[
+            models_dlpexportfindingsrequest.DlpExportFindingsRequestExportType
+        ] = None,
         filter_: Optional[
-            Union[models.DlpFindingFilter, models.DlpFindingFilterTypedDict]
+            Union[
+                models_dlpfindingfilter.DlpFindingFilter,
+                models_dlpfindingfilter.DlpFindingFilterTypedDict,
+            ]
         ] = None,
         issue_filter: Optional[
-            Union[models.DlpIssueFilter, models.DlpIssueFilterTypedDict]
+            Union[
+                models_dlpissuefilter.DlpIssueFilter,
+                models_dlpissuefilter.DlpIssueFilterTypedDict,
+            ]
         ] = None,
         file_name: Optional[str] = None,
-        field_scope: Optional[models.FieldScope] = None,
+        field_scope: Optional[models_dlpexportfindingsrequest.FieldScope] = None,
         fields_to_exclude: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,

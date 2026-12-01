@@ -4,6 +4,10 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    platformfilter as models_platformfilter,
+    platformtimerange as models_platformtimerange,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -20,12 +24,15 @@ class Search(BaseSDK):
         datasources: Optional[Iterable[str]] = None,
         filters: Optional[
             Union[
-                Iterable[models.PlatformFilter],
-                Iterable[models.PlatformFilterTypedDict],
+                Iterable[models_platformfilter.PlatformFilter],
+                Iterable[models_platformfilter.PlatformFilterTypedDict],
             ]
         ] = None,
         time_range: Optional[
-            Union[models.PlatformTimeRange, models.PlatformTimeRangeTypedDict]
+            Union[
+                models_platformtimerange.PlatformTimeRange,
+                models_platformtimerange.PlatformTimeRangeTypedDict,
+            ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -164,12 +171,15 @@ class Search(BaseSDK):
         datasources: Optional[Iterable[str]] = None,
         filters: Optional[
             Union[
-                Iterable[models.PlatformFilter],
-                Iterable[models.PlatformFilterTypedDict],
+                Iterable[models_platformfilter.PlatformFilter],
+                Iterable[models_platformfilter.PlatformFilterTypedDict],
             ]
         ] = None,
         time_range: Optional[
-            Union[models.PlatformTimeRange, models.PlatformTimeRangeTypedDict]
+            Union[
+                models_platformtimerange.PlatformTimeRange,
+                models_platformtimerange.PlatformTimeRangeTypedDict,
+            ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,

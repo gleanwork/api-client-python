@@ -4,6 +4,10 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    employeeinfodefinition as models_employeeinfodefinition,
+    teaminfodefinition as models_teaminfodefinition,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -426,7 +430,8 @@ class People(BaseSDK):
         self,
         *,
         employee: Union[
-            models.EmployeeInfoDefinition, models.EmployeeInfoDefinitionTypedDict
+            models_employeeinfodefinition.EmployeeInfoDefinition,
+            models_employeeinfodefinition.EmployeeInfoDefinitionTypedDict,
         ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -520,7 +525,8 @@ class People(BaseSDK):
         self,
         *,
         employee: Union[
-            models.EmployeeInfoDefinition, models.EmployeeInfoDefinitionTypedDict
+            models_employeeinfodefinition.EmployeeInfoDefinition,
+            models_employeeinfodefinition.EmployeeInfoDefinitionTypedDict,
         ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -618,8 +624,8 @@ class People(BaseSDK):
         *,
         upload_id: str,
         employees: Union[
-            Iterable[models.EmployeeInfoDefinition],
-            Iterable[models.EmployeeInfoDefinitionTypedDict],
+            Iterable[models_employeeinfodefinition.EmployeeInfoDefinition],
+            Iterable[models_employeeinfodefinition.EmployeeInfoDefinitionTypedDict],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -739,8 +745,8 @@ class People(BaseSDK):
         *,
         upload_id: str,
         employees: Union[
-            Iterable[models.EmployeeInfoDefinition],
-            Iterable[models.EmployeeInfoDefinitionTypedDict],
+            Iterable[models_employeeinfodefinition.EmployeeInfoDefinition],
+            Iterable[models_employeeinfodefinition.EmployeeInfoDefinitionTypedDict],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -1199,7 +1205,10 @@ class People(BaseSDK):
     def index_team(
         self,
         *,
-        team: Union[models.TeamInfoDefinition, models.TeamInfoDefinitionTypedDict],
+        team: Union[
+            models_teaminfodefinition.TeamInfoDefinition,
+            models_teaminfodefinition.TeamInfoDefinitionTypedDict,
+        ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1291,7 +1300,10 @@ class People(BaseSDK):
     async def index_team_async(
         self,
         *,
-        team: Union[models.TeamInfoDefinition, models.TeamInfoDefinitionTypedDict],
+        team: Union[
+            models_teaminfodefinition.TeamInfoDefinition,
+            models_teaminfodefinition.TeamInfoDefinitionTypedDict,
+        ],
         version: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1563,8 +1575,8 @@ class People(BaseSDK):
         *,
         upload_id: str,
         teams: Union[
-            Iterable[models.TeamInfoDefinition],
-            Iterable[models.TeamInfoDefinitionTypedDict],
+            Iterable[models_teaminfodefinition.TeamInfoDefinition],
+            Iterable[models_teaminfodefinition.TeamInfoDefinitionTypedDict],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,
@@ -1667,8 +1679,8 @@ class People(BaseSDK):
         *,
         upload_id: str,
         teams: Union[
-            Iterable[models.TeamInfoDefinition],
-            Iterable[models.TeamInfoDefinitionTypedDict],
+            Iterable[models_teaminfodefinition.TeamInfoDefinition],
+            Iterable[models_teaminfodefinition.TeamInfoDefinitionTypedDict],
         ],
         is_first_page: Optional[bool] = None,
         is_last_page: Optional[bool] = None,

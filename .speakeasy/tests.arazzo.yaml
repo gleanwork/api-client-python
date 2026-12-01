@@ -159865,3 +159865,50 @@ workflows:
               type: simple
       x-speakeasy-test-group: chat_SDK
       x-speakeasy-test-rebuild: true
+    - workflowId: platform-models-list
+      steps:
+        - stepId: test
+          operationId: platform-models-list
+          parameters:
+            - name: page_size
+              in: query
+              value: 20
+          successCriteria:
+            - condition: $statusCode == 200
+            - condition: $response.header.Content-Type == application/json
+            - context: $response.body
+              condition: |
+                {"results":[{"id":"GPT5_6_LUNA","display_name":"Aliyah76","creator":"<value>","endpoints":{}}],"has_more":false,"next_cursor":"<value>","request_id":"<id>"}
+              type: simple
+      x-speakeasy-test-group: models
+      x-speakeasy-test-rebuild: true
+    - workflowId: platform-anonymous-auth-tokens-create
+      steps:
+        - stepId: test
+          operationId: platform-anonymous-auth-tokens-create
+          successCriteria:
+            - condition: $statusCode == 201
+            - condition: $response.header.Content-Type == application/json
+            - context: $response.body
+              condition: |
+                {"anonymous_auth_token":{"token":"<value>","expires_at":"2026-08-31T08:43:32.756Z"},"request_id":"<id>"}
+              type: simple
+      x-speakeasy-test-group: anonymousauthtokens
+      x-speakeasy-test-rebuild: true
+    - workflowId: getImage
+      steps:
+        - stepId: test
+          operationId: getImage
+          parameters:
+            - name: key
+              in: query
+              value: <key>
+          successCriteria:
+            - condition: $statusCode == 200
+            - condition: $response.header.Content-Type == image/*
+            - context: $response.body
+              condition: |
+                "x-file: example.file"
+              type: simple
+      x-speakeasy-test-group: client_chat
+      x-speakeasy-test-rebuild: true

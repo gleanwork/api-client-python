@@ -6,6 +6,8 @@ from .platformchatinputmessage import (
     PlatformChatInputMessage,
     PlatformChatInputMessageTypedDict,
 )
+from .platformreasoningeffort import PlatformReasoningEffort
+from glean.api_client import models
 from glean.api_client.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -15,7 +17,7 @@ from glean.api_client.types import (
 from glean.api_client.types.basemodel import current_filtered_dump
 from glean.api_client.utils import validate_const
 import pydantic
-from pydantic import model_serializer
+from pydantic import field_serializer, model_serializer
 from pydantic.functional_validators import AfterValidator
 from typing import List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
@@ -52,6 +54,14 @@ class PlatformChatCreateStreamRequestTypedDict(TypedDict):
     r"""Continue an existing stored conversation. Incompatible with message-array `input` and with `store: false`.
 
     """
+    model: NotRequired[str]
+    r"""Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model.
+
+    """
+    reasoning_effort: NotRequired[PlatformReasoningEffort]
+    r"""Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies. When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other request checks still apply.
+
+    """
 
 
 class PlatformChatCreateStreamRequest(BaseModel):
@@ -75,12 +85,33 @@ class PlatformChatCreateStreamRequest(BaseModel):
 
     """
 
+    model: Optional[str] = None
+    r"""Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model.
+
+    """
+
+    reasoning_effort: Optional[PlatformReasoningEffort] = None
+    r"""Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies. When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other request checks still apply.
+
+    """
+
+    @field_serializer("reasoning_effort")
+    def serialize_reasoning_effort(self, value):
+        if isinstance(value, str):
+            try:
+                return models.PlatformReasoningEffort(value)
+            except ValueError:
+                return value
+        return value
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["stream", "store", "conversation_id"])
+        optional_fields = set(
+            ["stream", "store", "conversation_id", "model", "reasoning_effort"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

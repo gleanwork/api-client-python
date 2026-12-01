@@ -4,6 +4,11 @@
 from .basesdk import BaseSDK
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.models import (
+    importagentrequest as models_importagentrequest,
+    importagentsyncmode as models_importagentsyncmode,
+    message_input as models_message_input,
+)
 from glean.api_client.types import OptionalNullable, UNSET
 from glean.api_client.utils import get_security_from_env
 from glean.api_client.utils.unmarshal_json_response import unmarshal_json_response
@@ -904,14 +909,18 @@ class ClientAgents(BaseSDK):
         self,
         *,
         agent_id: str,
-        bundle: Union[models.Bundle, models.BundleTypedDict],
+        bundle: Union[
+            models_importagentrequest.Bundle, models_importagentrequest.BundleTypedDict
+        ],
         locale: Optional[str] = None,
         timezone_offset: Optional[int] = None,
         git_commit_sha: Optional[str] = None,
         git_author_id: Optional[str] = None,
         commit_message: Optional[str] = None,
-        sync_mode: Optional[models.ImportAgentSyncMode] = None,
-        version_source: Optional[models.VersionSource] = models.VersionSource.USER,
+        sync_mode: Optional[models_importagentsyncmode.ImportAgentSyncMode] = None,
+        version_source: Optional[
+            models_importagentrequest.VersionSource
+        ] = models.VersionSource.USER,
         published_baseline_hash: Optional[str] = None,
         is_draft: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1041,14 +1050,18 @@ class ClientAgents(BaseSDK):
         self,
         *,
         agent_id: str,
-        bundle: Union[models.Bundle, models.BundleTypedDict],
+        bundle: Union[
+            models_importagentrequest.Bundle, models_importagentrequest.BundleTypedDict
+        ],
         locale: Optional[str] = None,
         timezone_offset: Optional[int] = None,
         git_commit_sha: Optional[str] = None,
         git_author_id: Optional[str] = None,
         commit_message: Optional[str] = None,
-        sync_mode: Optional[models.ImportAgentSyncMode] = None,
-        version_source: Optional[models.VersionSource] = models.VersionSource.USER,
+        sync_mode: Optional[models_importagentsyncmode.ImportAgentSyncMode] = None,
+        version_source: Optional[
+            models_importagentrequest.VersionSource
+        ] = models.VersionSource.USER,
         published_baseline_hash: Optional[str] = None,
         is_draft: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1397,7 +1410,10 @@ class ClientAgents(BaseSDK):
         agent_id: str,
         input: Optional[Mapping[str, Any]] = None,
         messages: Optional[
-            Union[Iterable[models.MessageInput], Iterable[models.MessageInputTypedDict]]
+            Union[
+                Iterable[models_message_input.MessageInput],
+                Iterable[models_message_input.MessageInputTypedDict],
+            ]
         ] = None,
         metadata: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1522,7 +1538,10 @@ class ClientAgents(BaseSDK):
         agent_id: str,
         input: Optional[Mapping[str, Any]] = None,
         messages: Optional[
-            Union[Iterable[models.MessageInput], Iterable[models.MessageInputTypedDict]]
+            Union[
+                Iterable[models_message_input.MessageInput],
+                Iterable[models_message_input.MessageInputTypedDict],
+            ]
         ] = None,
         metadata: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1647,7 +1666,10 @@ class ClientAgents(BaseSDK):
         agent_id: str,
         input: Optional[Mapping[str, Any]] = None,
         messages: Optional[
-            Union[Iterable[models.MessageInput], Iterable[models.MessageInputTypedDict]]
+            Union[
+                Iterable[models_message_input.MessageInput],
+                Iterable[models_message_input.MessageInputTypedDict],
+            ]
         ] = None,
         metadata: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1769,7 +1791,10 @@ class ClientAgents(BaseSDK):
         agent_id: str,
         input: Optional[Mapping[str, Any]] = None,
         messages: Optional[
-            Union[Iterable[models.MessageInput], Iterable[models.MessageInputTypedDict]]
+            Union[
+                Iterable[models_message_input.MessageInput],
+                Iterable[models_message_input.MessageInputTypedDict],
+            ]
         ] = None,
         metadata: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
