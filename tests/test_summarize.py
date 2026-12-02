@@ -23,7 +23,7 @@ def test_summarize_summarize():
                     "ugc_id": "<id>",
                 },
                 {
-                    "url": "https://heavy-castanet.name",
+                    "url": "https://super-stay.net/",
                 },
             ]
         )

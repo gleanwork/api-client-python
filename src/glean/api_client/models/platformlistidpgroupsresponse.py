@@ -22,7 +22,7 @@ class PlatformListIdpGroupsResponseTypedDict(TypedDict):
     r"""One page of IdP groups."""
 
     results: List[PlatformIdpGroupTypedDict]
-    r"""The IdP groups on this page, ordered by display_name and then by idp_group_id.
+    r"""The IdP groups on this page, ordered by display_name and then by idp_group_id. Only about the first 2 KB of a name is compared, less when idp_group_id is long, so names that share that leading part are ordered by idp_group_id.
 
     """
     has_more: bool
@@ -37,7 +37,7 @@ class PlatformListIdpGroupsResponse(BaseModel):
     r"""One page of IdP groups."""
 
     results: List[PlatformIdpGroup]
-    r"""The IdP groups on this page, ordered by display_name and then by idp_group_id.
+    r"""The IdP groups on this page, ordered by display_name and then by idp_group_id. Only about the first 2 KB of a name is compared, less when idp_group_id is long, so names that share that leading part are ordered by idp_group_id.
 
     """
 
