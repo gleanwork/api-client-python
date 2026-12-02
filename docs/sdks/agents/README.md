@@ -14,11 +14,13 @@
 * [get_run](#get_run) - Get agent run
 * [cancel_run](#cancel_run) - Cancel an agent run
 * [respond_to_run](#respond_to_run) - Respond to agent run approvals
+* [list_versions](#list_versions) - List agent versions
+* [get_version](#get_version) - Get agent version
 * [create_run_stream](#create_run_stream) - Create a streaming agent run
 
 ## create
 
-Create and publish an agent from its complete definition.
+Create an agent from its complete definition. The agent is published unless `draft` is true.
 
 
 ### Example Usage
@@ -37,7 +39,7 @@ with Glean(
         {
             "name": "HR Policy Agent",
         },
-    ])
+    ], draft=False)
 
     # Handle response
     print(res)
@@ -61,6 +63,7 @@ with Glean(
 | `channels`                                                                                                                                                                                                                                                  | [Optional[models.PlatformAgentChannels]](../../models/platformagentchannels.md)                                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                                                                                          | Messaging channels the agent is deployed to. Requires `use_agent_identity`.                                                                                                                                                                                 |                                                                                                                                                                                                                                                             |
 | `subagents`                                                                                                                                                                                                                                                 | List[[models.PlatformSubagent](../../models/platformsubagent.md)]                                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                                                                          | Subagents the agent dispatches work to. Subagents cannot contain subagents, and their dependencies may only reference published skills.<br/>                                                                                                                |                                                                                                                                                                                                                                                             |
 | `trigger`                                                                                                                                                                                                                                                   | [Optional[models.PlatformAgentTrigger]](../../models/platformagenttrigger.md)                                                                                                                                                                               | :heavy_minus_sign:                                                                                                                                                                                                                                          | How the agent is invoked. Applies to top-level agents only.                                                                                                                                                                                                 |                                                                                                                                                                                                                                                             |
+| `draft`                                                                                                                                                                                                                                                     | *Optional[bool]*                                                                                                                                                                                                                                            | :heavy_minus_sign:                                                                                                                                                                                                                                          | Whether to save the agent as an unpublished draft instead of publishing it.<br/>                                                                                                                                                                            |                                                                                                                                                                                                                                                             |
 | `retries`                                                                                                                                                                                                                                                   | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                                                                                                            | :heavy_minus_sign:                                                                                                                                                                                                                                          | Configuration to override the default retry behavior of the client.                                                                                                                                                                                         |                                                                                                                                                                                                                                                             |
 
 ### Response
@@ -163,7 +166,7 @@ with Glean(
 
 ## update
 
-Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to a published agent are published. Updates to a draft agent stay in its draft until `draft` is false.
 
 
 ### Example Usage
@@ -206,6 +209,7 @@ with Glean(
 | `channels`                                                                                                                                                                                                                                                              | [Optional[models.PlatformAgentChannels]](../../models/platformagentchannels.md)                                                                                                                                                                                         | :heavy_minus_sign:                                                                                                                                                                                                                                                      | Messaging channels the agent is deployed to. Requires `use_agent_identity`.                                                                                                                                                                                             |                                                                                                                                                                                                                                                                         |
 | `subagents`                                                                                                                                                                                                                                                             | List[[models.PlatformSubagent](../../models/platformsubagent.md)]                                                                                                                                                                                                       | :heavy_minus_sign:                                                                                                                                                                                                                                                      | Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list replaces the entire saved list, so saved subagents left out are removed. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.<br/> |                                                                                                                                                                                                                                                                         |
 | `trigger`                                                                                                                                                                                                                                                               | [Optional[models.PlatformAgentTrigger]](../../models/platformagenttrigger.md)                                                                                                                                                                                           | :heavy_minus_sign:                                                                                                                                                                                                                                                      | How the agent is invoked. Applies to top-level agents only.                                                                                                                                                                                                             |                                                                                                                                                                                                                                                                         |
+| `draft`                                                                                                                                                                                                                                                                 | *Optional[bool]*                                                                                                                                                                                                                                                        | :heavy_minus_sign:                                                                                                                                                                                                                                                      | Whether the update is saved as an unpublished draft. Defaults to the agent's current state. `false` publishes a draft agent. `true` isn't allowed for a published agent.<br/>                                                                                           |                                                                                                                                                                                                                                                                         |
 | `retries`                                                                                                                                                                                                                                                               | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                                                                                                                                                                                                        | :heavy_minus_sign:                                                                                                                                                                                                                                                      | Configuration to override the default retry behavior of the client.                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                         |
 
 ### Response
@@ -497,6 +501,95 @@ with Glean(
 | errors.PlatformProblemDetailError      | 400, 401, 403, 404, 408, 409, 413, 429 | application/problem+json               |
 | errors.PlatformProblemDetailError      | 500, 503                               | application/problem+json               |
 | errors.GleanError                      | 4XX, 5XX                               | \*/\*                                  |
+
+## list_versions
+
+List saved versions of an agent, newest first. Requires permission to edit the agent.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="platform-agents-list-versions" method="get" path="/api/agents/{agent_id}/versions" -->
+```python
+from glean.api_client import Glean
+import os
+
+
+with Glean(
+    api_token=os.getenv("GLEAN_API_TOKEN"),
+) as glean:
+
+    res = glean.agents.list_versions(agent_id="{agent_id}", page_size=20)
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            | Example                                                                |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `agent_id`                                                             | *str*                                                                  | :heavy_check_mark:                                                     | ID of the agent whose versions to list.                                | {agent_id}                                                             |
+| `page_size`                                                            | *Optional[int]*                                                        | :heavy_minus_sign:                                                     | Maximum number of versions to return. Defaults to 20. Maximum is 50.   |                                                                        |
+| `cursor`                                                               | *Optional[str]*                                                        | :heavy_minus_sign:                                                     | Opaque pagination cursor returned as next_cursor by the previous page. |                                                                        |
+| `retries`                                                              | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)       | :heavy_minus_sign:                                                     | Configuration to override the default retry behavior of the client.    |                                                                        |
+
+### Response
+
+**[models.PlatformAgentVersionsListResponse](../../models/platformagentversionslistresponse.md)**
+
+### Errors
+
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| errors.PlatformProblemDetailError | 400, 401, 403, 404, 408, 429      | application/problem+json          |
+| errors.PlatformProblemDetailError | 500, 503                          | application/problem+json          |
+| errors.GleanError                 | 4XX, 5XX                          | \*/\*                             |
+
+## get_version
+
+Retrieve a saved version of an agent, including the complete agent it saved.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="platform-agents-get-version" method="get" path="/api/agents/{agent_id}/versions/{version_id}" -->
+```python
+from glean.api_client import Glean
+import os
+
+
+with Glean(
+    api_token=os.getenv("GLEAN_API_TOKEN"),
+) as glean:
+
+    res = glean.agents.get_version(agent_id="{agent_id}", version_id="{version_id}")
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                       | Type                                                                            | Required                                                                        | Description                                                                     | Example                                                                         |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `agent_id`                                                                      | *str*                                                                           | :heavy_check_mark:                                                              | ID of the agent.                                                                | {agent_id}                                                                      |
+| `version_id`                                                                    | *str*                                                                           | :heavy_check_mark:                                                              | Opaque ID of the agent version to retrieve, as returned by List agent versions. | {version_id}                                                                    |
+| `retries`                                                                       | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                | :heavy_minus_sign:                                                              | Configuration to override the default retry behavior of the client.             |                                                                                 |
+
+### Response
+
+**[models.PlatformAgentVersionGetResponse](../../models/platformagentversiongetresponse.md)**
+
+### Errors
+
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| errors.PlatformProblemDetailError | 400, 401, 403, 404, 408, 429      | application/problem+json          |
+| errors.PlatformProblemDetailError | 500, 503                          | application/problem+json          |
+| errors.GleanError                 | 4XX, 5XX                          | \*/\*                             |
 
 ## create_run_stream
 

@@ -23,6 +23,8 @@ func GeneratedHandlers(ctx context.Context, dir *logging.HTTPFileDirectory, rt *
 		NewGeneratedHandler(ctx, http.MethodGet, "/api/agents/{agent_id}", pathGetAPIAgentsAgentID(dir, rt)),
 		NewGeneratedHandler(ctx, http.MethodGet, "/api/agents/{agent_id}/runs/{run_id}", pathGetAPIAgentsAgentIDRunsRunID(dir, rt)),
 		NewGeneratedHandler(ctx, http.MethodGet, "/api/agents/{agent_id}/schemas", pathGetAPIAgentsAgentIDSchemas(dir, rt)),
+		NewGeneratedHandler(ctx, http.MethodGet, "/api/agents/{agent_id}/versions", pathGetAPIAgentsAgentIDVersions(dir, rt)),
+		NewGeneratedHandler(ctx, http.MethodGet, "/api/agents/{agent_id}/versions/{version_id}", pathGetAPIAgentsAgentIDVersionsVersionID(dir, rt)),
 		NewGeneratedHandler(ctx, http.MethodGet, "/api/departments", pathGetAPIDepartments(dir, rt)),
 		NewGeneratedHandler(ctx, http.MethodGet, "/api/departments/{department_id}", pathGetAPIDepartmentsDepartmentID(dir, rt)),
 		NewGeneratedHandler(ctx, http.MethodGet, "/api/documents", pathGetAPIDocuments(dir, rt)),
