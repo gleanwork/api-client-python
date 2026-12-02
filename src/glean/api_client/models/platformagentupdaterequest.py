@@ -74,6 +74,10 @@ class PlatformAgentUpdateRequestTypedDict(TypedDict):
     """
     trigger: NotRequired[PlatformAgentTriggerTypedDict]
     r"""How the agent is invoked. Applies to top-level agents only."""
+    draft: NotRequired[bool]
+    r"""Whether the update is saved as an unpublished draft. Defaults to the agent's current state. `false` publishes a draft agent. `true` isn't allowed for a published agent.
+
+    """
 
 
 class PlatformAgentUpdateRequest(BaseModel):
@@ -127,6 +131,11 @@ class PlatformAgentUpdateRequest(BaseModel):
     trigger: Optional[PlatformAgentTrigger] = None
     r"""How the agent is invoked. Applies to top-level agents only."""
 
+    draft: Optional[bool] = None
+    r"""Whether the update is saved as an unpublished draft. Defaults to the agent's current state. `false` publishes a draft agent. `true` isn't allowed for a published agent.
+
+    """
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -146,6 +155,7 @@ class PlatformAgentUpdateRequest(BaseModel):
                 "channels",
                 "subagents",
                 "trigger",
+                "draft",
             ]
         )
         nullable_fields = set(["glean_search_config"])

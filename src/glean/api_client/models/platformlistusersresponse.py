@@ -22,7 +22,9 @@ class PlatformListUsersResponseTypedDict(TypedDict):
     r"""One page of users."""
 
     results: List[PlatformUserTypedDict]
-    r"""The users on this page, ordered by display_name and then by user_id."""
+    r"""The users on this page, ordered by display_name and then by user_id. Only about the first 2 KB of a name is compared, less when user_id is long, so names that share that leading part are ordered by user_id.
+
+    """
     has_more: bool
     r"""Whether more users are available after this page."""
     request_id: str
@@ -35,7 +37,9 @@ class PlatformListUsersResponse(BaseModel):
     r"""One page of users."""
 
     results: List[PlatformUser]
-    r"""The users on this page, ordered by display_name and then by user_id."""
+    r"""The users on this page, ordered by display_name and then by user_id. Only about the first 2 KB of a name is compared, less when user_id is long, so names that share that leading part are ordered by user_id.
+
+    """
 
     has_more: bool
     r"""Whether more users are available after this page."""
