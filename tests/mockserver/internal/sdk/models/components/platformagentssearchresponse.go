@@ -3,9 +3,17 @@
 
 package components
 
+import (
+	"mockserver/internal/sdk/optionalnullable"
+)
+
 type PlatformAgentsSearchResponse struct {
-	// Agents matching the search request.
+	// Agents on this page that match the search request.
 	Agents []PlatformAgent `json:"agents"`
+	// Whether more matching agents are available after this page.
+	HasMore bool `json:"has_more"`
+	// Opaque cursor for the next page; null or absent when has_more is false.
+	NextCursor optionalnullable.OptionalNullable[string] `json:"next_cursor,omitempty"`
 	// Platform-generated request ID for support correlation.
 	RequestID string `json:"request_id"`
 }
@@ -15,6 +23,20 @@ func (o *PlatformAgentsSearchResponse) GetAgents() []PlatformAgent {
 		return []PlatformAgent{}
 	}
 	return o.Agents
+}
+
+func (o *PlatformAgentsSearchResponse) GetHasMore() bool {
+	if o == nil {
+		return false
+	}
+	return o.HasMore
+}
+
+func (o *PlatformAgentsSearchResponse) GetNextCursor() optionalnullable.OptionalNullable[string] {
+	if o == nil {
+		return nil
+	}
+	return o.NextCursor
 }
 
 func (o *PlatformAgentsSearchResponse) GetRequestID() string {
