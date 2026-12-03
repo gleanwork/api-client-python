@@ -29,6 +29,8 @@ const (
 	PlatformTriggerEventReasonClosed               PlatformTriggerEventReason = "CLOSED"
 	PlatformTriggerEventReasonCommentAdded         PlatformTriggerEventReason = "COMMENT_ADDED"
 	PlatformTriggerEventReasonCommentResolved      PlatformTriggerEventReason = "COMMENT_RESOLVED"
+	PlatformTriggerEventReasonCalendarGuestAdded   PlatformTriggerEventReason = "CALENDAR_GUEST_ADDED"
+	PlatformTriggerEventReasonCalendarGuestRemoved PlatformTriggerEventReason = "CALENDAR_GUEST_REMOVED"
 )
 
 func (e PlatformTriggerEventReason) ToPointer() *PlatformTriggerEventReason {
@@ -73,6 +75,10 @@ func (e *PlatformTriggerEventReason) UnmarshalJSON(data []byte) error {
 	case "COMMENT_ADDED":
 		fallthrough
 	case "COMMENT_RESOLVED":
+		fallthrough
+	case "CALENDAR_GUEST_ADDED":
+		fallthrough
+	case "CALENDAR_GUEST_REMOVED":
 		*e = PlatformTriggerEventReason(v)
 		return nil
 	default:

@@ -1,0 +1,11 @@
+# PlatformAgentVersionCreateRequest
+
+Complete agent to save and the name of the version.
+
+
+## Fields
+
+| Field                                                                                                      | Type                                                                                                       | Required                                                                                                   | Description                                                                                                | Example                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `display_name`                                                                                             | *str*                                                                                                      | :heavy_check_mark:                                                                                         | Name of the version. Leading and trailing whitespace is removed.                                           |                                                                                                            |
+| `agent`                                                                                                    | [models.PlatformAgentCreateRequest](../models/platformagentcreaterequest.md)                               | :heavy_check_mark:                                                                                         | Complete agent definition.                                                                                 | {<br/>"name": "HR Policy Agent",<br/>"instructions": "Answer employee questions about HR policies and benefits."<br/>} |
