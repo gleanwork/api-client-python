@@ -22,7 +22,9 @@ class PlatformListAdminAgentsResponseTypedDict(TypedDict):
     r"""One page of agents."""
 
     results: List[PlatformAgentTypedDict]
-    r"""The agents on this page, ordered by name and then by agent_id."""
+    r"""The agents on this page, ordered by name and then by agent_id. Only about the first 2 KB of a name is compared, less when agent_id is long, so names that share that leading part are ordered by agent_id.
+
+    """
     has_more: bool
     r"""Whether more agents are available after this page."""
     request_id: str
@@ -35,7 +37,9 @@ class PlatformListAdminAgentsResponse(BaseModel):
     r"""One page of agents."""
 
     results: List[PlatformAgent]
-    r"""The agents on this page, ordered by name and then by agent_id."""
+    r"""The agents on this page, ordered by name and then by agent_id. Only about the first 2 KB of a name is compared, less when agent_id is long, so names that share that leading part are ordered by agent_id.
+
+    """
 
     has_more: bool
     r"""Whether more agents are available after this page."""
