@@ -25,7 +25,7 @@ class PlatformListDepartmentsResponseTypedDict(TypedDict):
     r"""One page of departments."""
 
     results: List[PlatformDepartmentReferenceTypedDict]
-    r"""The departments on this page, ordered by display_name and then by department_id.
+    r"""The departments on this page, ordered by display_name and then by department_id. Only about the first 2 KB of a name is compared, less when department_id is long, so names that share that leading part are ordered by department_id.
 
     """
     has_more: bool
@@ -40,7 +40,7 @@ class PlatformListDepartmentsResponse(BaseModel):
     r"""One page of departments."""
 
     results: List[PlatformDepartmentReference]
-    r"""The departments on this page, ordered by display_name and then by department_id.
+    r"""The departments on this page, ordered by display_name and then by department_id. Only about the first 2 KB of a name is compared, less when department_id is long, so names that share that leading part are ordered by department_id.
 
     """
 
