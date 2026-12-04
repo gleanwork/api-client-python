@@ -9,7 +9,8 @@ import (
 
 // PlatformListOAuthClientsResponse - One page of OAuth clients.
 type PlatformListOAuthClientsResponse struct {
-	// The clients on this page, ordered by display_name and then by client_id.
+	// The clients on this page, ordered by display_name and then by client_id. Only about the first 2 KB of a name is compared, less when client_id is long, so names that share that leading part are ordered by client_id.
+	//
 	Results []PlatformOAuthClient `json:"results"`
 	// Whether more clients are available after this page.
 	HasMore bool `json:"has_more"`

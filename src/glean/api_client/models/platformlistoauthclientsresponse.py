@@ -22,7 +22,9 @@ class PlatformListOAuthClientsResponseTypedDict(TypedDict):
     r"""One page of OAuth clients."""
 
     results: List[PlatformOAuthClientTypedDict]
-    r"""The clients on this page, ordered by display_name and then by client_id."""
+    r"""The clients on this page, ordered by display_name and then by client_id. Only about the first 2 KB of a name is compared, less when client_id is long, so names that share that leading part are ordered by client_id.
+
+    """
     has_more: bool
     r"""Whether more clients are available after this page."""
     request_id: str
@@ -35,7 +37,9 @@ class PlatformListOAuthClientsResponse(BaseModel):
     r"""One page of OAuth clients."""
 
     results: List[PlatformOAuthClient]
-    r"""The clients on this page, ordered by display_name and then by client_id."""
+    r"""The clients on this page, ordered by display_name and then by client_id. Only about the first 2 KB of a name is compared, less when client_id is long, so names that share that leading part are ordered by client_id.
+
+    """
 
     has_more: bool
     r"""Whether more clients are available after this page."""
