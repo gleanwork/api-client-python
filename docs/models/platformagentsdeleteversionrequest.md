@@ -1,0 +1,9 @@
+# PlatformAgentsDeleteVersionRequest
+
+
+## Fields
+
+| Field                                                                         | Type                                                                          | Required                                                                      | Description                                                                   | Example                                                                       |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `agent_id`                                                                    | *str*                                                                         | :heavy_check_mark:                                                            | ID of the agent.                                                              | {agent_id}                                                                    |
+| `version_id`                                                                  | *str*                                                                         | :heavy_check_mark:                                                            | Opaque ID of the agent version to delete, as returned by List agent versions. | {version_id}                                                                  |
