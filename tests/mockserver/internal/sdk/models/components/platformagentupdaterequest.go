@@ -39,6 +39,9 @@ type PlatformAgentUpdateRequest struct {
 	Subagents []PlatformSubagent `json:"subagents,omitempty"`
 	// How the agent is invoked. Applies to top-level agents only.
 	Trigger *PlatformAgentTrigger `json:"trigger,omitempty"`
+	// Whether the update is saved as an unpublished draft. Defaults to the agent's current state. `false` publishes a draft agent. `true` isn't allowed for a published agent.
+	//
+	Draft *bool `json:"draft,omitempty"`
 }
 
 func (o *PlatformAgentUpdateRequest) GetName() *string {
@@ -123,4 +126,11 @@ func (o *PlatformAgentUpdateRequest) GetTrigger() *PlatformAgentTrigger {
 		return nil
 	}
 	return o.Trigger
+}
+
+func (o *PlatformAgentUpdateRequest) GetDraft() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.Draft
 }
