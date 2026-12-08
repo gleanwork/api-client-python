@@ -43,6 +43,7 @@ class FeedbackCategory(str, Enum):
     SUMMARY = "SUMMARY"
     GENERAL = "GENERAL"
     PRISM = "PRISM"
+    GERALD = "GERALD"
     PROMPTS = "PROMPTS"
 
 

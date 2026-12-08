@@ -5,6 +5,7 @@ from __future__ import annotations
 from .agentconfig import AgentConfig, AgentConfigTypedDict
 from .chatmessagecitation import ChatMessageCitation, ChatMessageCitationTypedDict
 from .chatmessagefragment import ChatMessageFragment, ChatMessageFragmentTypedDict
+from .messagetype import MessageType
 from enum import Enum
 from glean.api_client import models, utils
 from glean.api_client.types import (
@@ -23,41 +24,6 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 class Author(str, Enum, metaclass=utils.OpenEnumMeta):
     USER = "USER"
     GLEAN_AI = "GLEAN_AI"
-
-
-class MessageType(str, Enum, metaclass=utils.OpenEnumMeta):
-    r"""Semantically groups content of a certain type. It can be used for purposes such as differential UI treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified."""
-
-    # An intermediate state message for progress updates.
-    UPDATE = "UPDATE"
-    # A user query or response message.
-    CONTENT = "CONTENT"
-    # A message providing context in addition to the user query.
-    CONTEXT = "CONTEXT"
-    # Control signal for message streaming.
-    CONTROL = "CONTROL"
-    # Control signal indicating the start of a message stream.
-    CONTROL_START = "CONTROL_START"
-    # Control signal indicating the end of a message stream.
-    CONTROL_FINISH = "CONTROL_FINISH"
-    # Control signal indicating the message stream was cancelled.
-    CONTROL_CANCEL = "CONTROL_CANCEL"
-    # Indicates the message streaming needed to be retried.
-    CONTROL_RETRY = "CONTROL_RETRY"
-    # Fallback control signal for unrecognized control types.
-    CONTROL_UNKNOWN = "CONTROL_UNKNOWN"
-    # A debug message. Strictly used internally.
-    DEBUG = "DEBUG"
-    # A debug message to be used while debugging Action creation.
-    DEBUG_EXTERNAL = "DEBUG_EXTERNAL"
-    # A message that describes an error while processing the request.
-    ERROR = "ERROR"
-    # A heading message used to distinguish different sections of the holistic response.
-    HEADING = "HEADING"
-    # A warning message to be shown to the user.
-    WARNING = "WARNING"
-    # A message used to for server-side tool auth/use, for request and response.
-    SERVER_TOOL = "SERVER_TOOL"
 
 
 class ChatMessageTypedDict(TypedDict):
@@ -79,7 +45,7 @@ class ChatMessageTypedDict(TypedDict):
     message_tracking_token: NotRequired[str]
     r"""Opaque tracking token generated server-side."""
     message_type: NotRequired[MessageType]
-    r"""Semantically groups content of a certain type. It can be used for purposes such as differential UI treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified."""
+    r"""Semantic type of a chat message."""
     has_more_fragments: NotRequired[bool]
     r"""Signals there are additional response fragments incoming."""
 
@@ -124,7 +90,7 @@ class ChatMessage(BaseModel):
     message_type: Annotated[
         Optional[MessageType], pydantic.Field(alias="messageType")
     ] = MessageType.CONTENT
-    r"""Semantically groups content of a certain type. It can be used for purposes such as differential UI treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified."""
+    r"""Semantic type of a chat message."""
 
     has_more_fragments: Annotated[
         Optional[bool],
@@ -168,7 +134,7 @@ class ChatMessage(BaseModel):
                 "ts",
                 "messageId",
                 "messageTrackingToken",
-                "messageType",
+                "MessageType",
                 "hasMoreFragments",
             ]
         )
