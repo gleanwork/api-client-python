@@ -21,13 +21,17 @@ class PlatformAgentRunTypedDict(TypedDict):
     agent_id: str
     r"""ID of the agent being run."""
     status: PlatformAgentExecutionStatus
-    r"""Status of the agent run."""
+    r"""Status of the agent run. `requires_input` means the run paused for user input; continue it by creating a run with `USER` messages and this run's `metadata.chat_session_id`. Tool approval pauses require DURABLE execution.
+
+    """
     input: NotRequired[Dict[str, Any]]
     r"""Input fields for an input-form triggered agent."""
     messages: NotRequired[List[PlatformMessageTypedDict]]
     r"""Messages passed to the agent."""
     metadata: NotRequired[Dict[str, Any]]
-    r"""Metadata passed to the agent."""
+    r"""Metadata passed to the agent. Successful or paused runs started without conversation history return `chat_session_id`, which a later run can pass in its metadata to continue the conversation.
+
+    """
 
 
 class PlatformAgentRun(BaseModel):
@@ -35,7 +39,9 @@ class PlatformAgentRun(BaseModel):
     r"""ID of the agent being run."""
 
     status: PlatformAgentExecutionStatus
-    r"""Status of the agent run."""
+    r"""Status of the agent run. `requires_input` means the run paused for user input; continue it by creating a run with `USER` messages and this run's `metadata.chat_session_id`. Tool approval pauses require DURABLE execution.
+
+    """
 
     input: Optional[Dict[str, Any]] = None
     r"""Input fields for an input-form triggered agent."""
@@ -44,7 +50,9 @@ class PlatformAgentRun(BaseModel):
     r"""Messages passed to the agent."""
 
     metadata: Optional[Dict[str, Any]] = None
-    r"""Metadata passed to the agent."""
+    r"""Metadata passed to the agent. Successful or paused runs started without conversation history return `chat_session_id`, which a later run can pass in its metadata to continue the conversation.
+
+    """
 
     @field_serializer("status")
     def serialize_status(self, value):

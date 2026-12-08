@@ -17,18 +17,32 @@ from typing_extensions import NotRequired, TypedDict
 class PlatformAgentsSearchRequestTypedDict(TypedDict):
     name: NotRequired[str]
     r"""Case-insensitive substring to match against agent names. If omitted or empty, no name filter is applied."""
+    page_size: NotRequired[int]
+    r"""Maximum number of agents to return. Defaults to 100. Maximum is 100."""
+    cursor: NotRequired[str]
+    r"""Opaque pagination cursor from a previous response. Send the same name that the previous request used.
+
+    """
 
 
 class PlatformAgentsSearchRequest(BaseModel):
     name: Optional[str] = None
     r"""Case-insensitive substring to match against agent names. If omitted or empty, no name filter is applied."""
 
+    page_size: Optional[int] = 100
+    r"""Maximum number of agents to return. Defaults to 100. Maximum is 100."""
+
+    cursor: Optional[str] = None
+    r"""Opaque pagination cursor from a previous response. Send the same name that the previous request used.
+
+    """
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["name"])
+        optional_fields = set(["name", "page_size", "cursor"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

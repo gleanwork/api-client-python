@@ -3,21 +3,84 @@
 
 from __future__ import annotations
 from .platformagent import PlatformAgent, PlatformAgentTypedDict
-from glean.api_client.types import BaseModel
-from typing import List
-from typing_extensions import TypedDict
+from glean.api_client.types import (
+    BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from glean.api_client.types.basemodel import current_filtered_dump
+import pydantic
+from pydantic import model_serializer
+from typing import List, Optional
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class PlatformAgentsSearchResponseTypedDict(TypedDict):
     agents: List[PlatformAgentTypedDict]
-    r"""Agents matching the search request."""
+    r"""Deprecated. Use results, which has the same contents."""
+    has_more: bool
+    r"""Whether more matching agents are available after this page."""
     request_id: str
     r"""Platform-generated request ID for support correlation."""
+    results: NotRequired[List[PlatformAgentTypedDict]]
+    r"""Agents on this page that match the search request, ordered by created_at, oldest first, and then by agent_id. Servers that predate this field send only agents, so read agents when results is absent. Becomes required when agents is removed."""
+    next_cursor: NotRequired[Nullable[str]]
+    r"""Opaque cursor for the next page; null or absent when has_more is false."""
 
 
 class PlatformAgentsSearchResponse(BaseModel):
-    agents: List[PlatformAgent]
-    r"""Agents matching the search request."""
+    agents: Annotated[
+        List[PlatformAgent],
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - Deprecated on 2026-11-30, removal scheduled for 2027-07-15: Use results instead, which returns the same agents. results is the standard field for the items in Platform API list and search responses.."
+        ),
+    ]
+    r"""Deprecated. Use results, which has the same contents."""
+
+    has_more: bool
+    r"""Whether more matching agents are available after this page."""
 
     request_id: str
     r"""Platform-generated request ID for support correlation."""
+
+    results: Optional[List[PlatformAgent]] = None
+    r"""Agents on this page that match the search request, ordered by created_at, oldest first, and then by agent_id. Servers that predate this field send only agents, so read agents when results is absent. Becomes required when agents is removed."""
+
+    next_cursor: OptionalNullable[str] = UNSET
+    r"""Opaque cursor for the next page; null or absent when has_more is false."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["results", "next_cursor"])
+        nullable_fields = set(["next_cursor"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
+
+            if val != UNSET_SENTINEL:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
+
+        return m

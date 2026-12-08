@@ -329,7 +329,7 @@ if TYPE_CHECKING:
         ChatFileSourceTypedDict,
     )
     from .chatfilestatus import ChatFileStatus
-    from .chatmessage import Author, ChatMessage, ChatMessageTypedDict, MessageType
+    from .chatmessage import Author, ChatMessage, ChatMessageTypedDict
     from .chatmessagecitation import ChatMessageCitation, ChatMessageCitationTypedDict
     from .chatmessagefragment import ChatMessageFragment, ChatMessageFragmentTypedDict
     from .chatmetadataresult import ChatMetadataResult, ChatMetadataResultTypedDict
@@ -1256,6 +1256,7 @@ if TYPE_CHECKING:
         MessagesRequestTypedDict,
     )
     from .messagesresponse import MessagesResponse, MessagesResponseTypedDict
+    from .messagetype import MessageType
     from .objectdefinition import (
         DocCategory,
         ObjectDefinition,
@@ -1337,6 +1338,14 @@ if TYPE_CHECKING:
         PlatformAgentsCreateRunResponse,
         PlatformAgentsCreateRunResponseTypedDict,
     )
+    from .platform_agents_create_versionop import (
+        PlatformAgentsCreateVersionRequest,
+        PlatformAgentsCreateVersionRequestTypedDict,
+    )
+    from .platform_agents_delete_versionop import (
+        PlatformAgentsDeleteVersionRequest,
+        PlatformAgentsDeleteVersionRequestTypedDict,
+    )
     from .platform_agents_deleteop import (
         PlatformAgentsDeleteRequest,
         PlatformAgentsDeleteRequestTypedDict,
@@ -1349,9 +1358,21 @@ if TYPE_CHECKING:
         PlatformAgentsGetSchemasRequest,
         PlatformAgentsGetSchemasRequestTypedDict,
     )
+    from .platform_agents_get_versionop import (
+        PlatformAgentsGetVersionRequest,
+        PlatformAgentsGetVersionRequestTypedDict,
+    )
     from .platform_agents_getop import (
         PlatformAgentsGetRequest,
         PlatformAgentsGetRequestTypedDict,
+    )
+    from .platform_agents_list_runsop import (
+        PlatformAgentsListRunsRequest,
+        PlatformAgentsListRunsRequestTypedDict,
+    )
+    from .platform_agents_list_versionsop import (
+        PlatformAgentsListVersionsRequest,
+        PlatformAgentsListVersionsRequestTypedDict,
     )
     from .platform_agents_updateop import (
         PlatformAgentsUpdateRequest,
@@ -1616,11 +1637,16 @@ if TYPE_CHECKING:
         PlatformAgentRunStreamMessage,
         PlatformAgentRunStreamMessageTypedDict,
     )
+    from .platformagentrunsummary import (
+        PlatformAgentRunSummary,
+        PlatformAgentRunSummaryTypedDict,
+    )
     from .platformagentruntoolapproval import (
         PlatformAgentRunToolApproval,
         PlatformAgentRunToolApprovalType,
         PlatformAgentRunToolApprovalTypedDict,
     )
+    from .platformagentruntrigger import PlatformAgentRunTrigger
     from .platformagentrunwaitresponse import (
         PlatformAgentRunWaitResponse,
         PlatformAgentRunWaitResponseTypedDict,
@@ -1674,6 +1700,26 @@ if TYPE_CHECKING:
     from .platformagentupdaterequest import (
         PlatformAgentUpdateRequest,
         PlatformAgentUpdateRequestTypedDict,
+    )
+    from .platformagentversion import (
+        PlatformAgentVersion,
+        PlatformAgentVersionTypedDict,
+    )
+    from .platformagentversioncreaterequest import (
+        PlatformAgentVersionCreateRequest,
+        PlatformAgentVersionCreateRequestTypedDict,
+    )
+    from .platformagentversiongetresponse import (
+        PlatformAgentVersionGetResponse,
+        PlatformAgentVersionGetResponseTypedDict,
+    )
+    from .platformagentversionslistresponse import (
+        PlatformAgentVersionsListResponse,
+        PlatformAgentVersionsListResponseTypedDict,
+    )
+    from .platformagentversionwithdefinition import (
+        PlatformAgentVersionWithDefinition,
+        PlatformAgentVersionWithDefinitionTypedDict,
     )
     from .platformanonymousauthtoken import (
         PlatformAnonymousAuthToken,
@@ -1925,6 +1971,10 @@ if TYPE_CHECKING:
     from .platformlistadminagentsresponse import (
         PlatformListAdminAgentsResponse,
         PlatformListAdminAgentsResponseTypedDict,
+    )
+    from .platformlistagentrunsresponse import (
+        PlatformListAgentRunsResponse,
+        PlatformListAgentRunsResponseTypedDict,
     )
     from .platformlistdepartmentsresponse import (
         PlatformListDepartmentsResponse,
@@ -3748,9 +3798,12 @@ __all__ = [
     "PlatformAgentRunStreamEventTypedDict",
     "PlatformAgentRunStreamMessage",
     "PlatformAgentRunStreamMessageTypedDict",
+    "PlatformAgentRunSummary",
+    "PlatformAgentRunSummaryTypedDict",
     "PlatformAgentRunToolApproval",
     "PlatformAgentRunToolApprovalType",
     "PlatformAgentRunToolApprovalTypedDict",
+    "PlatformAgentRunTrigger",
     "PlatformAgentRunTypedDict",
     "PlatformAgentRunWaitResponse",
     "PlatformAgentRunWaitResponseTypedDict",
@@ -3776,6 +3829,16 @@ __all__ = [
     "PlatformAgentTypedDict",
     "PlatformAgentUpdateRequest",
     "PlatformAgentUpdateRequestTypedDict",
+    "PlatformAgentVersion",
+    "PlatformAgentVersionCreateRequest",
+    "PlatformAgentVersionCreateRequestTypedDict",
+    "PlatformAgentVersionGetResponse",
+    "PlatformAgentVersionGetResponseTypedDict",
+    "PlatformAgentVersionTypedDict",
+    "PlatformAgentVersionWithDefinition",
+    "PlatformAgentVersionWithDefinitionTypedDict",
+    "PlatformAgentVersionsListResponse",
+    "PlatformAgentVersionsListResponseTypedDict",
     "PlatformAgentsCancelRunRequest",
     "PlatformAgentsCancelRunRequestTypedDict",
     "PlatformAgentsCreateRunExecutionMode",
@@ -3792,14 +3855,24 @@ __all__ = [
     "PlatformAgentsCreateRunStreamRequestBody",
     "PlatformAgentsCreateRunStreamRequestBodyTypedDict",
     "PlatformAgentsCreateRunStreamRequestTypedDict",
+    "PlatformAgentsCreateVersionRequest",
+    "PlatformAgentsCreateVersionRequestTypedDict",
     "PlatformAgentsDeleteRequest",
     "PlatformAgentsDeleteRequestTypedDict",
+    "PlatformAgentsDeleteVersionRequest",
+    "PlatformAgentsDeleteVersionRequestTypedDict",
     "PlatformAgentsGetRequest",
     "PlatformAgentsGetRequestTypedDict",
     "PlatformAgentsGetRunRequest",
     "PlatformAgentsGetRunRequestTypedDict",
     "PlatformAgentsGetSchemasRequest",
     "PlatformAgentsGetSchemasRequestTypedDict",
+    "PlatformAgentsGetVersionRequest",
+    "PlatformAgentsGetVersionRequestTypedDict",
+    "PlatformAgentsListRunsRequest",
+    "PlatformAgentsListRunsRequestTypedDict",
+    "PlatformAgentsListVersionsRequest",
+    "PlatformAgentsListVersionsRequestTypedDict",
     "PlatformAgentsSearchRequest",
     "PlatformAgentsSearchRequestTypedDict",
     "PlatformAgentsSearchResponse",
@@ -3975,6 +4048,8 @@ __all__ = [
     "PlatformIdpGroupTypedDict",
     "PlatformListAdminAgentsResponse",
     "PlatformListAdminAgentsResponseTypedDict",
+    "PlatformListAgentRunsResponse",
+    "PlatformListAgentRunsResponseTypedDict",
     "PlatformListDepartmentsResponse",
     "PlatformListDepartmentsResponseTypedDict",
     "PlatformListIdpGroupsResponse",
@@ -4779,7 +4854,6 @@ _dynamic_imports: dict[str, str] = {
     "Author": ".chatmessage",
     "ChatMessage": ".chatmessage",
     "ChatMessageTypedDict": ".chatmessage",
-    "MessageType": ".chatmessage",
     "ChatMessageCitation": ".chatmessagecitation",
     "ChatMessageCitationTypedDict": ".chatmessagecitation",
     "ChatMessageFragment": ".chatmessagefragment",
@@ -5478,6 +5552,7 @@ _dynamic_imports: dict[str, str] = {
     "MessagesRequestTypedDict": ".messagesrequest",
     "MessagesResponse": ".messagesresponse",
     "MessagesResponseTypedDict": ".messagesresponse",
+    "MessageType": ".messagetype",
     "DocCategory": ".objectdefinition",
     "ObjectDefinition": ".objectdefinition",
     "ObjectDefinitionTypedDict": ".objectdefinition",
@@ -5545,14 +5620,24 @@ _dynamic_imports: dict[str, str] = {
     "PlatformAgentsCreateRunRequestTypedDict": ".platform_agents_create_runop",
     "PlatformAgentsCreateRunResponse": ".platform_agents_create_runop",
     "PlatformAgentsCreateRunResponseTypedDict": ".platform_agents_create_runop",
+    "PlatformAgentsCreateVersionRequest": ".platform_agents_create_versionop",
+    "PlatformAgentsCreateVersionRequestTypedDict": ".platform_agents_create_versionop",
+    "PlatformAgentsDeleteVersionRequest": ".platform_agents_delete_versionop",
+    "PlatformAgentsDeleteVersionRequestTypedDict": ".platform_agents_delete_versionop",
     "PlatformAgentsDeleteRequest": ".platform_agents_deleteop",
     "PlatformAgentsDeleteRequestTypedDict": ".platform_agents_deleteop",
     "PlatformAgentsGetRunRequest": ".platform_agents_get_runop",
     "PlatformAgentsGetRunRequestTypedDict": ".platform_agents_get_runop",
     "PlatformAgentsGetSchemasRequest": ".platform_agents_get_schemasop",
     "PlatformAgentsGetSchemasRequestTypedDict": ".platform_agents_get_schemasop",
+    "PlatformAgentsGetVersionRequest": ".platform_agents_get_versionop",
+    "PlatformAgentsGetVersionRequestTypedDict": ".platform_agents_get_versionop",
     "PlatformAgentsGetRequest": ".platform_agents_getop",
     "PlatformAgentsGetRequestTypedDict": ".platform_agents_getop",
+    "PlatformAgentsListRunsRequest": ".platform_agents_list_runsop",
+    "PlatformAgentsListRunsRequestTypedDict": ".platform_agents_list_runsop",
+    "PlatformAgentsListVersionsRequest": ".platform_agents_list_versionsop",
+    "PlatformAgentsListVersionsRequestTypedDict": ".platform_agents_list_versionsop",
     "PlatformAgentsUpdateRequest": ".platform_agents_updateop",
     "PlatformAgentsUpdateRequestTypedDict": ".platform_agents_updateop",
     "PlatformChatCancelRequest": ".platform_chat_cancelop",
@@ -5697,9 +5782,12 @@ _dynamic_imports: dict[str, str] = {
     "PlatformAgentRunStreamEventTypedDict": ".platformagentrunstreamevent",
     "PlatformAgentRunStreamMessage": ".platformagentrunstreammessage",
     "PlatformAgentRunStreamMessageTypedDict": ".platformagentrunstreammessage",
+    "PlatformAgentRunSummary": ".platformagentrunsummary",
+    "PlatformAgentRunSummaryTypedDict": ".platformagentrunsummary",
     "PlatformAgentRunToolApproval": ".platformagentruntoolapproval",
     "PlatformAgentRunToolApprovalType": ".platformagentruntoolapproval",
     "PlatformAgentRunToolApprovalTypedDict": ".platformagentruntoolapproval",
+    "PlatformAgentRunTrigger": ".platformagentruntrigger",
     "PlatformAgentRunWaitResponse": ".platformagentrunwaitresponse",
     "PlatformAgentRunWaitResponseTypedDict": ".platformagentrunwaitresponse",
     "PlatformAgentSchedule": ".platformagentschedule",
@@ -5731,6 +5819,16 @@ _dynamic_imports: dict[str, str] = {
     "PlatformAgentTriggerTypedDict": ".platformagenttrigger",
     "PlatformAgentUpdateRequest": ".platformagentupdaterequest",
     "PlatformAgentUpdateRequestTypedDict": ".platformagentupdaterequest",
+    "PlatformAgentVersion": ".platformagentversion",
+    "PlatformAgentVersionTypedDict": ".platformagentversion",
+    "PlatformAgentVersionCreateRequest": ".platformagentversioncreaterequest",
+    "PlatformAgentVersionCreateRequestTypedDict": ".platformagentversioncreaterequest",
+    "PlatformAgentVersionGetResponse": ".platformagentversiongetresponse",
+    "PlatformAgentVersionGetResponseTypedDict": ".platformagentversiongetresponse",
+    "PlatformAgentVersionsListResponse": ".platformagentversionslistresponse",
+    "PlatformAgentVersionsListResponseTypedDict": ".platformagentversionslistresponse",
+    "PlatformAgentVersionWithDefinition": ".platformagentversionwithdefinition",
+    "PlatformAgentVersionWithDefinitionTypedDict": ".platformagentversionwithdefinition",
     "PlatformAnonymousAuthToken": ".platformanonymousauthtoken",
     "PlatformAnonymousAuthTokenTypedDict": ".platformanonymousauthtoken",
     "PlatformAuthenticationSuggestion": ".platformauthenticationsuggestion",
@@ -5878,6 +5976,8 @@ _dynamic_imports: dict[str, str] = {
     "PlatformIdpGroupFilterTypedDict": ".platformidpgroupfilter",
     "PlatformListAdminAgentsResponse": ".platformlistadminagentsresponse",
     "PlatformListAdminAgentsResponseTypedDict": ".platformlistadminagentsresponse",
+    "PlatformListAgentRunsResponse": ".platformlistagentrunsresponse",
+    "PlatformListAgentRunsResponseTypedDict": ".platformlistagentrunsresponse",
     "PlatformListDepartmentsResponse": ".platformlistdepartmentsresponse",
     "PlatformListDepartmentsResponseTypedDict": ".platformlistdepartmentsresponse",
     "PlatformListIdpGroupsResponse": ".platformlistidpgroupsresponse",

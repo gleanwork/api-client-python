@@ -1,0 +1,9 @@
+# PlatformAgentsCreateVersionRequest
+
+
+## Fields
+
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                | Example                                                                                    |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `agent_id`                                                                                 | *str*                                                                                      | :heavy_check_mark:                                                                         | ID of the agent to save a version of.                                                      | {agent_id}                                                                                 |
+| `platform_agent_version_create_request`                                                    | [models.PlatformAgentVersionCreateRequest](../models/platformagentversioncreaterequest.md) | :heavy_check_mark:                                                                         | N/A                                                                                        |                                                                                            |

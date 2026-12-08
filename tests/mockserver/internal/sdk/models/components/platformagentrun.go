@@ -10,9 +10,11 @@ type PlatformAgentRun struct {
 	Input map[string]any `json:"input,omitempty"`
 	// Messages passed to the agent.
 	Messages []PlatformMessage `json:"messages,omitempty"`
-	// Metadata passed to the agent.
+	// Metadata passed to the agent. Successful or paused runs started without conversation history return `chat_session_id`, which a later run can pass in its metadata to continue the conversation.
+	//
 	Metadata map[string]any `json:"metadata,omitempty"`
-	// Status of the agent run.
+	// Status of the agent run. `requires_input` means the run paused for user input; continue it by creating a run with `USER` messages and this run's `metadata.chat_session_id`. Tool approval pauses require DURABLE execution.
+	//
 	Status PlatformAgentExecutionStatus `json:"status"`
 }
 
