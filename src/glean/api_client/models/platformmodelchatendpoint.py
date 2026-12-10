@@ -9,7 +9,7 @@ from typing_extensions import TypedDict
 
 
 class PlatformModelChatEndpointTypedDict(TypedDict):
-    r"""The model is usable with Platform chat, and `POST /api/chat` accepts it as `model`. When `chat` is present, `POST /api/chat` does not reject the model at `/model`, except across a deployment change. Other request checks still apply, and the access check runs before the model check. Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a different model, and agent routing and expert handoffs can delegate parts of a turn."""
+    r"""The model is usable with Platform chat, and `POST /api/chat` accepts it as `model`. When `chat` is present, `POST /api/chat` does not reject the model at `/model`, except across a deployment change. Other request checks still apply, and the access check runs before the model check. Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a different model, and agent routing and expert handoffs can delegate parts of a turn. With a `JSON_SCHEMA` text format, the turn runs on the selected model or is rejected at `/text/format`, and experts are not used."""
 
     reasoning_efforts: List[PlatformReasoningEffort]
     r"""Reasoning efforts that `POST /api/chat` accepts for this model as `reasoning_effort`, ordered from least to most. The list comes from the chat decision for the caller. `POST /api/chat` does not reject a listed effort at `/reasoning_effort`, except across a deployment change. Other request checks still apply. An empty array means that the model accepts no `reasoning_effort`. Clients must tolerate unknown values.
@@ -18,7 +18,7 @@ class PlatformModelChatEndpointTypedDict(TypedDict):
 
 
 class PlatformModelChatEndpoint(BaseModel):
-    r"""The model is usable with Platform chat, and `POST /api/chat` accepts it as `model`. When `chat` is present, `POST /api/chat` does not reject the model at `/model`, except across a deployment change. Other request checks still apply, and the access check runs before the model check. Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a different model, and agent routing and expert handoffs can delegate parts of a turn."""
+    r"""The model is usable with Platform chat, and `POST /api/chat` accepts it as `model`. When `chat` is present, `POST /api/chat` does not reject the model at `/model`, except across a deployment change. Other request checks still apply, and the access check runs before the model check. Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a different model, and agent routing and expert handoffs can delegate parts of a turn. With a `JSON_SCHEMA` text format, the turn runs on the selected model or is rejected at `/text/format`, and experts are not used."""
 
     reasoning_efforts: List[PlatformReasoningEffort]
     r"""Reasoning efforts that `POST /api/chat` accepts for this model as `reasoning_effort`, ordered from least to most. The list comes from the chat decision for the caller. `POST /api/chat` does not reject a listed effort at `/reasoning_effort`, except across a deployment change. Other request checks still apply. An empty array means that the model accepts no `reasoning_effort`. Clients must tolerate unknown values.

@@ -3,9 +3,29 @@
 
 package components
 
+import (
+	"mockserver/internal/sdk/utils"
+)
+
 type PlatformAgentsSearchRequest struct {
 	// Case-insensitive substring to match against agent names. If omitted or empty, no name filter is applied.
 	Name *string `json:"name,omitempty"`
+	// Maximum number of agents to return. Defaults to 100. Maximum is 100.
+	PageSize *int64 `default:"100" json:"page_size"`
+	// Opaque pagination cursor from a previous response. Send the same name that the previous request used.
+	//
+	Cursor *string `json:"cursor,omitempty"`
+}
+
+func (p PlatformAgentsSearchRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PlatformAgentsSearchRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (o *PlatformAgentsSearchRequest) GetName() *string {
@@ -13,4 +33,18 @@ func (o *PlatformAgentsSearchRequest) GetName() *string {
 		return nil
 	}
 	return o.Name
+}
+
+func (o *PlatformAgentsSearchRequest) GetPageSize() *int64 {
+	if o == nil {
+		return nil
+	}
+	return o.PageSize
+}
+
+func (o *PlatformAgentsSearchRequest) GetCursor() *string {
+	if o == nil {
+		return nil
+	}
+	return o.Cursor
 }
