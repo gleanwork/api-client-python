@@ -7,7 +7,9 @@ from glean.api_client._hooks import HookContext
 from glean.api_client.models import (
     platform_agents_create_run_streamop as models_platform_agents_create_run_streamop,
     platform_agents_create_runop as models_platform_agents_create_runop,
+    platform_agents_getop as models_platform_agents_getop,
     platformagentchannels as models_platformagentchannels,
+    platformagentcreaterequest as models_platformagentcreaterequest,
     platformagentdependency as models_platformagentdependency,
     platformagentgleansearchconfig as models_platformagentgleansearchconfig,
     platformagentllmmodel as models_platformagentllmmodel,
@@ -93,6 +95,7 @@ class Agents(BaseSDK):
                 models_platformagenttrigger.PlatformAgentTriggerTypedDict,
             ]
         ] = None,
+        draft: Optional[bool] = False,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -100,7 +103,7 @@ class Agents(BaseSDK):
     ) -> models.PlatformAgentGetResponse:
         r"""Create agent
 
-        Create and publish an agent from its complete definition.
+        Create an agent from its complete definition. The agent is published unless `draft` is true.
 
 
         :param name: Human-readable name.
@@ -120,6 +123,8 @@ class Agents(BaseSDK):
         :param subagents: Subagents the agent dispatches work to. Subagents cannot contain subagents, and their dependencies may only reference published skills.
 
         :param trigger: How the agent is invoked. Applies to top-level agents only.
+        :param draft: Whether to save the agent as an unpublished draft instead of publishing it.
+
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -168,6 +173,7 @@ class Agents(BaseSDK):
             trigger=utils.get_pydantic_model(
                 trigger, Optional[models.PlatformAgentTrigger]
             ),
+            draft=draft,
         )
 
         req = self._build_request(
@@ -210,7 +216,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-codegen-request-body-name": "payload",
-                    "x-glean-release": {"introduced": "2026-11-18", "stage": "beta"},
+                    "x-glean-release": {"stage": "ga"},
                     "x-glean-scopes": {
                         "legacy": ["AGENTS"],
                         "platform": ["agents:write"],
@@ -316,6 +322,7 @@ class Agents(BaseSDK):
                 models_platformagenttrigger.PlatformAgentTriggerTypedDict,
             ]
         ] = None,
+        draft: Optional[bool] = False,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -323,7 +330,7 @@ class Agents(BaseSDK):
     ) -> models.PlatformAgentGetResponse:
         r"""Create agent
 
-        Create and publish an agent from its complete definition.
+        Create an agent from its complete definition. The agent is published unless `draft` is true.
 
 
         :param name: Human-readable name.
@@ -343,6 +350,8 @@ class Agents(BaseSDK):
         :param subagents: Subagents the agent dispatches work to. Subagents cannot contain subagents, and their dependencies may only reference published skills.
 
         :param trigger: How the agent is invoked. Applies to top-level agents only.
+        :param draft: Whether to save the agent as an unpublished draft instead of publishing it.
+
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -391,6 +400,7 @@ class Agents(BaseSDK):
             trigger=utils.get_pydantic_model(
                 trigger, Optional[models.PlatformAgentTrigger]
             ),
+            draft=draft,
         )
 
         req = self._build_request_async(
@@ -433,7 +443,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-codegen-request-body-name": "payload",
-                    "x-glean-release": {"introduced": "2026-11-18", "stage": "beta"},
+                    "x-glean-release": {"stage": "ga"},
                     "x-glean-scopes": {
                         "legacy": ["AGENTS"],
                         "platform": ["agents:write"],
@@ -476,6 +486,8 @@ class Agents(BaseSDK):
         self,
         *,
         name: Optional[str] = None,
+        page_size: Optional[int] = 100,
+        cursor: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -483,10 +495,13 @@ class Agents(BaseSDK):
     ) -> models.PlatformAgentsSearchResponse:
         r"""Search agents
 
-        Search agents available to the authenticated user by agent name.
+        Search agents available to the authenticated user by agent name. Results come one page at a time. When has_more is true, send next_cursor as cursor, with the same name, to get the next page.
 
 
         :param name: Case-insensitive substring to match against agent names. If omitted or empty, no name filter is applied.
+        :param page_size: Maximum number of agents to return. Defaults to 100. Maximum is 100.
+        :param cursor: Opaque pagination cursor from a previous response. Send the same name that the previous request used.
+
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -504,6 +519,8 @@ class Agents(BaseSDK):
 
         request = models.PlatformAgentsSearchRequest(
             name=name,
+            page_size=page_size,
+            cursor=cursor,
         )
 
         req = self._build_request(
@@ -591,6 +608,8 @@ class Agents(BaseSDK):
         self,
         *,
         name: Optional[str] = None,
+        page_size: Optional[int] = 100,
+        cursor: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -598,10 +617,13 @@ class Agents(BaseSDK):
     ) -> models.PlatformAgentsSearchResponse:
         r"""Search agents
 
-        Search agents available to the authenticated user by agent name.
+        Search agents available to the authenticated user by agent name. Results come one page at a time. When has_more is true, send next_cursor as cursor, with the same name, to get the next page.
 
 
         :param name: Case-insensitive substring to match against agent names. If omitted or empty, no name filter is applied.
+        :param page_size: Maximum number of agents to return. Defaults to 100. Maximum is 100.
+        :param cursor: Opaque pagination cursor from a previous response. Send the same name that the previous request used.
+
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -619,6 +641,8 @@ class Agents(BaseSDK):
 
         request = models.PlatformAgentsSearchRequest(
             name=name,
+            page_size=page_size,
+            cursor=cursor,
         )
 
         req = self._build_request_async(
@@ -706,6 +730,9 @@ class Agents(BaseSDK):
         self,
         *,
         agent_id: str,
+        state: Optional[
+            models_platform_agents_getop.PlatformAgentsGetState
+        ] = models.PlatformAgentsGetState.PUBLISHED,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -717,6 +744,8 @@ class Agents(BaseSDK):
 
 
         :param agent_id: ID of the agent to retrieve.
+        :param state: Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary.
+
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -734,6 +763,7 @@ class Agents(BaseSDK):
 
         request = models.PlatformAgentsGetRequest(
             agent_id=agent_id,
+            state=state,
         )
 
         req = self._build_request(
@@ -815,6 +845,9 @@ class Agents(BaseSDK):
         self,
         *,
         agent_id: str,
+        state: Optional[
+            models_platform_agents_getop.PlatformAgentsGetState
+        ] = models.PlatformAgentsGetState.PUBLISHED,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -826,6 +859,8 @@ class Agents(BaseSDK):
 
 
         :param agent_id: ID of the agent to retrieve.
+        :param state: Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary.
+
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -843,6 +878,7 @@ class Agents(BaseSDK):
 
         request = models.PlatformAgentsGetRequest(
             agent_id=agent_id,
+            state=state,
         )
 
         req = self._build_request_async(
@@ -987,6 +1023,7 @@ class Agents(BaseSDK):
                 models_platformagenttrigger.PlatformAgentTriggerTypedDict,
             ]
         ] = None,
+        draft: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -994,7 +1031,7 @@ class Agents(BaseSDK):
     ) -> models.PlatformAgentGetResponse:
         r"""Update agent
 
-        Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+        Update an agent. Draft saves use the working draft, or the published definition if no draft exists. Publishing uses the published definition, or the draft of a never-published agent, and replaces the working draft with the result. Omitted fields are kept from the selected version. Returns the saved definition.
 
 
         :param agent_id: The ID of the agent to update.
@@ -1016,6 +1053,8 @@ class Agents(BaseSDK):
         :param subagents: Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list replaces the entire saved list, so saved subagents left out are removed. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
 
         :param trigger: How the agent is invoked. Applies to top-level agents only.
+        :param draft: Set true to save the update as a draft or false to publish the update. If omitted, never-published agents stay in draft and previously published agents are published.
+
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1066,6 +1105,7 @@ class Agents(BaseSDK):
                 trigger=utils.get_pydantic_model(
                     trigger, Optional[models.PlatformAgentTrigger]
                 ),
+                draft=draft,
             ),
         )
 
@@ -1113,7 +1153,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-codegen-request-body-name": "payload",
-                    "x-glean-release": {"introduced": "2026-11-18", "stage": "beta"},
+                    "x-glean-release": {"stage": "ga"},
                     "x-glean-scopes": {
                         "legacy": ["AGENTS"],
                         "platform": ["agents:write"],
@@ -1219,6 +1259,7 @@ class Agents(BaseSDK):
                 models_platformagenttrigger.PlatformAgentTriggerTypedDict,
             ]
         ] = None,
+        draft: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1226,7 +1267,7 @@ class Agents(BaseSDK):
     ) -> models.PlatformAgentGetResponse:
         r"""Update agent
 
-        Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+        Update an agent. Draft saves use the working draft, or the published definition if no draft exists. Publishing uses the published definition, or the draft of a never-published agent, and replaces the working draft with the result. Omitted fields are kept from the selected version. Returns the saved definition.
 
 
         :param agent_id: The ID of the agent to update.
@@ -1248,6 +1289,8 @@ class Agents(BaseSDK):
         :param subagents: Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list replaces the entire saved list, so saved subagents left out are removed. Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
 
         :param trigger: How the agent is invoked. Applies to top-level agents only.
+        :param draft: Set true to save the update as a draft or false to publish the update. If omitted, never-published agents stay in draft and previously published agents are published.
+
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1298,6 +1341,7 @@ class Agents(BaseSDK):
                 trigger=utils.get_pydantic_model(
                     trigger, Optional[models.PlatformAgentTrigger]
                 ),
+                draft=draft,
             ),
         )
 
@@ -1345,7 +1389,7 @@ class Agents(BaseSDK):
                 tags=["Agents"],
                 extensions={
                     "x-codegen-request-body-name": "payload",
-                    "x-glean-release": {"introduced": "2026-11-18", "stage": "beta"},
+                    "x-glean-release": {"stage": "ga"},
                     "x-glean-scopes": {
                         "legacy": ["AGENTS"],
                         "platform": ["agents:write"],
@@ -1454,7 +1498,7 @@ class Agents(BaseSDK):
                 ),
                 tags=["Agents"],
                 extensions={
-                    "x-glean-release": {"introduced": "2026-11-18", "stage": "beta"},
+                    "x-glean-release": {"stage": "ga"},
                     "x-glean-scopes": {
                         "legacy": ["AGENTS"],
                         "platform": ["agents:write"],
@@ -1563,7 +1607,7 @@ class Agents(BaseSDK):
                 ),
                 tags=["Agents"],
                 extensions={
-                    "x-glean-release": {"introduced": "2026-11-18", "stage": "beta"},
+                    "x-glean-release": {"stage": "ga"},
                     "x-glean-scopes": {
                         "legacy": ["AGENTS"],
                         "platform": ["agents:write"],
@@ -1830,6 +1874,242 @@ class Agents(BaseSDK):
 
         raise errors.GleanError("Unexpected response received", http_res)
 
+    def list_runs(
+        self,
+        *,
+        agent_id: str,
+        page_size: Optional[int] = 50,
+        cursor: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.PlatformListAgentRunsResponse:
+        r"""List agent runs
+
+        List the authenticated user's persisted runs of an agent, newest first. Each result holds run metadata only
+
+
+        :param agent_id: ID of the agent whose runs should be listed.
+        :param page_size: Maximum number of runs to return. Defaults to 50. Maximum is 100.
+        :param cursor: Opaque pagination cursor from a previous response. Send it with the same agent_id that the previous request used.
+
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.PlatformAgentsListRunsRequest(
+            agent_id=agent_id,
+            page_size=page_size,
+            cursor=cursor,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/agents/{agent_id}/runs",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="platform-agents-list-runs",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Agents"],
+                extensions={
+                    "x-glean-release": {"stage": "ga"},
+                    "x-glean-scopes": {
+                        "legacy": ["AGENTS"],
+                        "platform": ["agents:run"],
+                    },
+                    "x-visibility": "Public",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.PlatformListAgentRunsResponse, http_res
+            )
+        if utils.match_response(
+            http_res,
+            ["400", "401", "403", "404", "408", "429"],
+            "application/problem+json",
+        ):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+
+        raise errors.GleanError("Unexpected response received", http_res)
+
+    async def list_runs_async(
+        self,
+        *,
+        agent_id: str,
+        page_size: Optional[int] = 50,
+        cursor: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.PlatformListAgentRunsResponse:
+        r"""List agent runs
+
+        List the authenticated user's persisted runs of an agent, newest first. Each result holds run metadata only
+
+
+        :param agent_id: ID of the agent whose runs should be listed.
+        :param page_size: Maximum number of runs to return. Defaults to 50. Maximum is 100.
+        :param cursor: Opaque pagination cursor from a previous response. Send it with the same agent_id that the previous request used.
+
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.PlatformAgentsListRunsRequest(
+            agent_id=agent_id,
+            page_size=page_size,
+            cursor=cursor,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/agents/{agent_id}/runs",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="platform-agents-list-runs",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Agents"],
+                extensions={
+                    "x-glean-release": {"stage": "ga"},
+                    "x-glean-scopes": {
+                        "legacy": ["AGENTS"],
+                        "platform": ["agents:run"],
+                    },
+                    "x-visibility": "Public",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.PlatformListAgentRunsResponse, http_res
+            )
+        if utils.match_response(
+            http_res,
+            ["400", "401", "403", "404", "408", "429"],
+            "application/problem+json",
+        ):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+
+        raise errors.GleanError("Unexpected response received", http_res)
+
     def create_run(
         self,
         *,
@@ -1857,9 +2137,10 @@ class Agents(BaseSDK):
 
         :param agent_id: ID of the agent to run.
         :param input: Input fields for an input-form triggered agent.
-        :param messages: Messages to pass to the agent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`.
+        :param messages: Messages to pass to the agent, ordered from oldest to newest, so the last message is the most recent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with `metadata.chat_session_id`. The most recent message should be a `USER` message.
 
-        :param metadata: Metadata to pass to the agent.
+        :param metadata: Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in DURABLE mode.
+
         :param execution_mode: REQUEST_BOUND preserves the existing wait/stream behavior. DURABLE starts a fresh, persisted execution with a 30-minute execution timeout and returns immediately. DURABLE requires stream to be false or omitted and does not accept metadata.chat_session_id. It does not bypass tool approval requirements or provide automatic QE-crash resumption. Expiry is read-triggered: the next GET of the run marks an active turn FAILED if more than 40 minutes have passed since the turn was accepted. There is no periodic sweep, so the stored run can remain RUNNING until it is read. Expiry never replays execution or expires approval-paused runs, and failure does not prove that external tool work has stopped.
 
         :param retries: Override the default retry configuration for this method
@@ -2010,9 +2291,10 @@ class Agents(BaseSDK):
 
         :param agent_id: ID of the agent to run.
         :param input: Input fields for an input-form triggered agent.
-        :param messages: Messages to pass to the agent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`.
+        :param messages: Messages to pass to the agent, ordered from oldest to newest, so the last message is the most recent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with `metadata.chat_session_id`. The most recent message should be a `USER` message.
 
-        :param metadata: Metadata to pass to the agent.
+        :param metadata: Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in DURABLE mode.
+
         :param execution_mode: REQUEST_BOUND preserves the existing wait/stream behavior. DURABLE starts a fresh, persisted execution with a 30-minute execution timeout and returns immediately. DURABLE requires stream to be false or omitted and does not accept metadata.chat_session_id. It does not bypass tool approval requirements or provide automatic QE-crash resumption. Expiry is read-triggered: the next GET of the run marks an active turn FAILED if more than 40 minutes have passed since the turn was accepted. There is no periodic sweep, so the stored run can remain RUNNING until it is read. Expiry never replays execution or expires approval-paused runs, and failure does not prove that external tool work has stopped.
 
         :param retries: Override the default retry configuration for this method
@@ -2870,6 +3152,956 @@ class Agents(BaseSDK):
 
         raise errors.GleanError("Unexpected response received", http_res)
 
+    def list_versions(
+        self,
+        *,
+        agent_id: str,
+        page_size: Optional[int] = 20,
+        cursor: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.PlatformAgentVersionsListResponse:
+        r"""List agent versions
+
+        List saved versions of an agent, newest first. Requires permission to edit the agent.
+
+
+        :param agent_id: ID of the agent whose versions to list.
+        :param page_size: Maximum number of versions to return. Defaults to 20. Maximum is 50.
+        :param cursor: Opaque pagination cursor returned as next_cursor by the previous page.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.PlatformAgentsListVersionsRequest(
+            agent_id=agent_id,
+            page_size=page_size,
+            cursor=cursor,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/agents/{agent_id}/versions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="platform-agents-list-versions",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Agents"],
+                extensions={
+                    "x-glean-release": {"stage": "ga"},
+                    "x-glean-scopes": {
+                        "legacy": ["AGENTS"],
+                        "platform": ["agents:read"],
+                    },
+                    "x-visibility": "Public",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.PlatformAgentVersionsListResponse, http_res
+            )
+        if utils.match_response(
+            http_res,
+            ["400", "401", "403", "404", "408", "429"],
+            "application/problem+json",
+        ):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+
+        raise errors.GleanError("Unexpected response received", http_res)
+
+    async def list_versions_async(
+        self,
+        *,
+        agent_id: str,
+        page_size: Optional[int] = 20,
+        cursor: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.PlatformAgentVersionsListResponse:
+        r"""List agent versions
+
+        List saved versions of an agent, newest first. Requires permission to edit the agent.
+
+
+        :param agent_id: ID of the agent whose versions to list.
+        :param page_size: Maximum number of versions to return. Defaults to 20. Maximum is 50.
+        :param cursor: Opaque pagination cursor returned as next_cursor by the previous page.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.PlatformAgentsListVersionsRequest(
+            agent_id=agent_id,
+            page_size=page_size,
+            cursor=cursor,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/agents/{agent_id}/versions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="platform-agents-list-versions",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Agents"],
+                extensions={
+                    "x-glean-release": {"stage": "ga"},
+                    "x-glean-scopes": {
+                        "legacy": ["AGENTS"],
+                        "platform": ["agents:read"],
+                    },
+                    "x-visibility": "Public",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.PlatformAgentVersionsListResponse, http_res
+            )
+        if utils.match_response(
+            http_res,
+            ["400", "401", "403", "404", "408", "429"],
+            "application/problem+json",
+        ):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+
+        raise errors.GleanError("Unexpected response received", http_res)
+
+    def create_version(
+        self,
+        *,
+        agent_id: str,
+        display_name: str,
+        agent: Union[
+            models_platformagentcreaterequest.PlatformAgentCreateRequest,
+            models_platformagentcreaterequest.PlatformAgentCreateRequestTypedDict,
+        ],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.PlatformAgentVersionGetResponse:
+        r"""Create agent version
+
+        Save a complete agent as a named version without publishing it. The agent's published definition is unchanged. When the agent already has 50 saved versions, the oldest one is deleted. Requires permission to edit the agent.
+
+
+        :param agent_id: ID of the agent to save a version of.
+        :param display_name: Name of the version. Leading and trailing whitespace is removed.
+        :param agent: Complete agent definition.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.PlatformAgentsCreateVersionRequest(
+            agent_id=agent_id,
+            platform_agent_version_create_request=models.PlatformAgentVersionCreateRequest(
+                display_name=display_name,
+                agent=utils.get_pydantic_model(
+                    agent, models.PlatformAgentCreateRequest
+                ),
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/agents/{agent_id}/versions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.platform_agent_version_create_request,
+                False,
+                False,
+                "json",
+                models.PlatformAgentVersionCreateRequest,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="platform-agents-create-version",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Agents"],
+                extensions={
+                    "x-codegen-request-body-name": "payload",
+                    "x-glean-release": {"stage": "ga"},
+                    "x-glean-scopes": {
+                        "legacy": ["AGENTS"],
+                        "platform": ["agents:write"],
+                    },
+                    "x-visibility": "Public",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "201", "application/json"):
+            return unmarshal_json_response(
+                models.PlatformAgentVersionGetResponse, http_res
+            )
+        if utils.match_response(
+            http_res,
+            ["400", "401", "403", "404", "408", "413", "429"],
+            "application/problem+json",
+        ):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+
+        raise errors.GleanError("Unexpected response received", http_res)
+
+    async def create_version_async(
+        self,
+        *,
+        agent_id: str,
+        display_name: str,
+        agent: Union[
+            models_platformagentcreaterequest.PlatformAgentCreateRequest,
+            models_platformagentcreaterequest.PlatformAgentCreateRequestTypedDict,
+        ],
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.PlatformAgentVersionGetResponse:
+        r"""Create agent version
+
+        Save a complete agent as a named version without publishing it. The agent's published definition is unchanged. When the agent already has 50 saved versions, the oldest one is deleted. Requires permission to edit the agent.
+
+
+        :param agent_id: ID of the agent to save a version of.
+        :param display_name: Name of the version. Leading and trailing whitespace is removed.
+        :param agent: Complete agent definition.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.PlatformAgentsCreateVersionRequest(
+            agent_id=agent_id,
+            platform_agent_version_create_request=models.PlatformAgentVersionCreateRequest(
+                display_name=display_name,
+                agent=utils.get_pydantic_model(
+                    agent, models.PlatformAgentCreateRequest
+                ),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/agents/{agent_id}/versions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.platform_agent_version_create_request,
+                False,
+                False,
+                "json",
+                models.PlatformAgentVersionCreateRequest,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="platform-agents-create-version",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Agents"],
+                extensions={
+                    "x-codegen-request-body-name": "payload",
+                    "x-glean-release": {"stage": "ga"},
+                    "x-glean-scopes": {
+                        "legacy": ["AGENTS"],
+                        "platform": ["agents:write"],
+                    },
+                    "x-visibility": "Public",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "201", "application/json"):
+            return unmarshal_json_response(
+                models.PlatformAgentVersionGetResponse, http_res
+            )
+        if utils.match_response(
+            http_res,
+            ["400", "401", "403", "404", "408", "413", "429"],
+            "application/problem+json",
+        ):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+
+        raise errors.GleanError("Unexpected response received", http_res)
+
+    def get_version(
+        self,
+        *,
+        agent_id: str,
+        version_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.PlatformAgentVersionGetResponse:
+        r"""Get agent version
+
+        Retrieve a saved version of an agent, including the complete agent it saved.
+
+
+        :param agent_id: ID of the agent.
+        :param version_id: Opaque ID of the agent version to retrieve, as returned by List agent versions.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.PlatformAgentsGetVersionRequest(
+            agent_id=agent_id,
+            version_id=version_id,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/agents/{agent_id}/versions/{version_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="platform-agents-get-version",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Agents"],
+                extensions={
+                    "x-glean-release": {"stage": "ga"},
+                    "x-glean-scopes": {
+                        "legacy": ["AGENTS"],
+                        "platform": ["agents:read"],
+                    },
+                    "x-visibility": "Public",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.PlatformAgentVersionGetResponse, http_res
+            )
+        if utils.match_response(
+            http_res,
+            ["400", "401", "403", "404", "408", "429"],
+            "application/problem+json",
+        ):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+
+        raise errors.GleanError("Unexpected response received", http_res)
+
+    async def get_version_async(
+        self,
+        *,
+        agent_id: str,
+        version_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.PlatformAgentVersionGetResponse:
+        r"""Get agent version
+
+        Retrieve a saved version of an agent, including the complete agent it saved.
+
+
+        :param agent_id: ID of the agent.
+        :param version_id: Opaque ID of the agent version to retrieve, as returned by List agent versions.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.PlatformAgentsGetVersionRequest(
+            agent_id=agent_id,
+            version_id=version_id,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/agents/{agent_id}/versions/{version_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="platform-agents-get-version",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Agents"],
+                extensions={
+                    "x-glean-release": {"stage": "ga"},
+                    "x-glean-scopes": {
+                        "legacy": ["AGENTS"],
+                        "platform": ["agents:read"],
+                    },
+                    "x-visibility": "Public",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.PlatformAgentVersionGetResponse, http_res
+            )
+        if utils.match_response(
+            http_res,
+            ["400", "401", "403", "404", "408", "429"],
+            "application/problem+json",
+        ):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+
+        raise errors.GleanError("Unexpected response received", http_res)
+
+    def delete_version(
+        self,
+        *,
+        agent_id: str,
+        version_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ):
+        r"""Delete agent version
+
+        Delete a saved version of an agent. The agent itself is unchanged. Requires permission to edit the agent.
+
+
+        :param agent_id: ID of the agent.
+        :param version_id: Opaque ID of the agent version to delete, as returned by List agent versions.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.PlatformAgentsDeleteVersionRequest(
+            agent_id=agent_id,
+            version_id=version_id,
+        )
+
+        req = self._build_request(
+            method="DELETE",
+            path="/api/agents/{agent_id}/versions/{version_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/problem+json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="platform-agents-delete-version",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Agents"],
+                extensions={
+                    "x-glean-release": {"stage": "ga"},
+                    "x-glean-scopes": {
+                        "legacy": ["AGENTS"],
+                        "platform": ["agents:write"],
+                    },
+                    "x-visibility": "Public",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "204", "*"):
+            return
+        if utils.match_response(
+            http_res,
+            ["400", "401", "403", "404", "408", "429"],
+            "application/problem+json",
+        ):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+
+        raise errors.GleanError("Unexpected response received", http_res)
+
+    async def delete_version_async(
+        self,
+        *,
+        agent_id: str,
+        version_id: str,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ):
+        r"""Delete agent version
+
+        Delete a saved version of an agent. The agent itself is unchanged. Requires permission to edit the agent.
+
+
+        :param agent_id: ID of the agent.
+        :param version_id: Opaque ID of the agent version to delete, as returned by List agent versions.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.PlatformAgentsDeleteVersionRequest(
+            agent_id=agent_id,
+            version_id=version_id,
+        )
+
+        req = self._build_request_async(
+            method="DELETE",
+            path="/api/agents/{agent_id}/versions/{version_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/problem+json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="platform-agents-delete-version",
+                oauth2_scopes=None,
+                security_source=get_security_from_env(
+                    self.sdk_configuration.security, models.Security
+                ),
+                tags=["Agents"],
+                extensions={
+                    "x-glean-release": {"stage": "ga"},
+                    "x-glean-scopes": {
+                        "legacy": ["AGENTS"],
+                        "platform": ["agents:write"],
+                    },
+                    "x-visibility": "Public",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "204", "*"):
+            return
+        if utils.match_response(
+            http_res,
+            ["400", "401", "403", "404", "408", "429"],
+            "application/problem+json",
+        ):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, ["500", "503"], "application/problem+json"):
+            response_data = unmarshal_json_response(
+                errors.PlatformProblemDetailErrorData, http_res
+            )
+            raise errors.PlatformProblemDetailError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.GleanError("API error occurred", http_res, http_res_text)
+
+        raise errors.GleanError("Unexpected response received", http_res)
+
     def create_run_stream(
         self,
         *,
@@ -2897,9 +4129,10 @@ class Agents(BaseSDK):
 
         :param agent_id: ID of the agent to run.
         :param input: Input fields for an input-form triggered agent.
-        :param messages: Messages to pass to the agent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`.
+        :param messages: Messages to pass to the agent, ordered from oldest to newest, so the last message is the most recent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with `metadata.chat_session_id`. The most recent message should be a `USER` message.
 
-        :param metadata: Metadata to pass to the agent.
+        :param metadata: Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in DURABLE mode.
+
         :param execution_mode: REQUEST_BOUND preserves the existing wait/stream behavior. DURABLE starts a fresh, persisted execution with a 30-minute execution timeout and returns immediately. DURABLE requires stream to be false or omitted and does not accept metadata.chat_session_id. It does not bypass tool approval requirements or provide automatic QE-crash resumption. Expiry is read-triggered: the next GET of the run marks an active turn FAILED if more than 40 minutes have passed since the turn was accepted. There is no periodic sweep, so the stored run can remain RUNNING until it is read. Expiry never replays execution or expires approval-paused runs, and failure does not prove that external tool work has stopped.
 
         :param retries: Override the default retry configuration for this method
@@ -3063,9 +4296,10 @@ class Agents(BaseSDK):
 
         :param agent_id: ID of the agent to run.
         :param input: Input fields for an input-form triggered agent.
-        :param messages: Messages to pass to the agent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`.
+        :param messages: Messages to pass to the agent, ordered from oldest to newest, so the last message is the most recent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with `metadata.chat_session_id`. The most recent message should be a `USER` message.
 
-        :param metadata: Metadata to pass to the agent.
+        :param metadata: Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in DURABLE mode.
+
         :param execution_mode: REQUEST_BOUND preserves the existing wait/stream behavior. DURABLE starts a fresh, persisted execution with a 30-minute execution timeout and returns immediately. DURABLE requires stream to be false or omitted and does not accept metadata.chat_session_id. It does not bypass tool approval requirements or provide automatic QE-crash resumption. Expiry is read-triggered: the next GET of the run marks an active turn FAILED if more than 40 minutes have passed since the turn was accepted. There is no periodic sweep, so the stored run can remain RUNNING until it is read. Expiry never replays execution or expires approval-paused runs, and failure does not prove that external tool work has stopped.
 
         :param retries: Override the default retry configuration for this method

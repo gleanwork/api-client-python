@@ -55,6 +55,7 @@ const (
 	FeedResultCategoryProjectFocusBlock            FeedResultCategory = "PROJECT_FOCUS_BLOCK"
 	FeedResultCategoryProjectNextStep              FeedResultCategory = "PROJECT_NEXT_STEP"
 	FeedResultCategoryDemoCard                     FeedResultCategory = "DEMO_CARD"
+	FeedResultCategoryLookback                     FeedResultCategory = "LOOKBACK"
 	FeedResultCategoryPersonalAgentNux             FeedResultCategory = "PERSONAL_AGENT_NUX"
 	FeedResultCategoryResolveMeetingConflict       FeedResultCategory = "RESOLVE_MEETING_CONFLICT"
 	FeedResultCategoryFindingMeetingRoom           FeedResultCategory = "FINDING_MEETING_ROOM"
@@ -167,6 +168,8 @@ func (e *FeedResultCategory) UnmarshalJSON(data []byte) error {
 	case "PROJECT_NEXT_STEP":
 		fallthrough
 	case "DEMO_CARD":
+		fallthrough
+	case "LOOKBACK":
 		fallthrough
 	case "PERSONAL_AGENT_NUX":
 		fallthrough

@@ -45,11 +45,13 @@ class PlatformAgentsCreateRunRequestBodyTypedDict(TypedDict):
     input: NotRequired[Dict[str, Any]]
     r"""Input fields for an input-form triggered agent."""
     messages: NotRequired[List[PlatformMessageInputTypedDict]]
-    r"""Messages to pass to the agent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`.
+    r"""Messages to pass to the agent, ordered from oldest to newest, so the last message is the most recent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with `metadata.chat_session_id`. The most recent message should be a `USER` message.
 
     """
     metadata: NotRequired[Dict[str, Any]]
-    r"""Metadata to pass to the agent."""
+    r"""Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in DURABLE mode.
+
+    """
     stream: Literal[False]
     execution_mode: NotRequired[PlatformAgentsCreateRunExecutionMode]
     r"""REQUEST_BOUND preserves the existing wait/stream behavior. DURABLE starts a fresh, persisted execution with a 30-minute execution timeout and returns immediately. DURABLE requires stream to be false or omitted and does not accept metadata.chat_session_id. It does not bypass tool approval requirements or provide automatic QE-crash resumption. Expiry is read-triggered: the next GET of the run marks an active turn FAILED if more than 40 minutes have passed since the turn was accepted. There is no periodic sweep, so the stored run can remain RUNNING until it is read. Expiry never replays execution or expires approval-paused runs, and failure does not prove that external tool work has stopped.
@@ -64,12 +66,14 @@ class PlatformAgentsCreateRunRequestBody(BaseModel):
     r"""Input fields for an input-form triggered agent."""
 
     messages: Optional[List[PlatformMessageInput]] = None
-    r"""Messages to pass to the agent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`.
+    r"""Messages to pass to the agent, ordered from oldest to newest, so the last message is the most recent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with `metadata.chat_session_id`. The most recent message should be a `USER` message.
 
     """
 
     metadata: Optional[Dict[str, Any]] = None
-    r"""Metadata to pass to the agent."""
+    r"""Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in DURABLE mode.
+
+    """
 
     STREAM: Annotated[
         Annotated[Optional[Literal[False]], AfterValidator(validate_const(False))],
