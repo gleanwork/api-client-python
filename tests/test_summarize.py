@@ -23,7 +23,8 @@ def test_summarize_summarize():
                     "ugc_id": "<id>",
                 },
                 {
-                    "url": "https://heavy-castanet.name",
+                    "ugc_type": models.DocumentSpecUgcType1.ANSWERS,
+                    "content_id": 206423,
                 },
             ]
         )

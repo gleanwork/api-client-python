@@ -5,7 +5,7 @@ package components
 
 type PlatformAgentRunWaitResponse struct {
 	Run *PlatformAgentRun `json:"run,omitempty"`
-	// Messages returned by the completed run.
+	// Messages returned by the run.
 	Messages []PlatformMessage `json:"messages,omitempty"`
 	// Platform-generated request ID for support correlation.
 	RequestID string `json:"request_id"`
