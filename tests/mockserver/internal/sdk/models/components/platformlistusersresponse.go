@@ -9,7 +9,8 @@ import (
 
 // PlatformListUsersResponse - One page of users.
 type PlatformListUsersResponse struct {
-	// The users on this page, ordered by display_name and then by user_id.
+	// The users on this page, ordered by display_name and then by user_id. Only about the first 2 KB of a name is compared, less when user_id is long, so names that share that leading part are ordered by user_id.
+	//
 	Results []PlatformUser `json:"results"`
 	// Whether more users are available after this page.
 	HasMore bool `json:"has_more"`

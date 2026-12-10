@@ -7,7 +7,8 @@ from glean.api_client import utils
 
 
 class PlatformAgentExecutionStatus(str, Enum, metaclass=utils.OpenEnumMeta):
-    r"""Status of the agent run."""
+    r"""Status of the agent run. `requires_input` means the run paused for user input; continue it by creating a run with `USER` messages and this run's `metadata.chat_session_id`. Tool approval pauses require DURABLE execution."""
 
     ERROR = "error"
     SUCCESS = "success"
+    REQUIRES_INPUT = "requires_input"

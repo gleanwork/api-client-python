@@ -2,8 +2,10 @@
 # @generated-id: 61b53ccd2b3b
 
 from .basesdk import BaseSDK
+from .sdkconfiguration import SDKConfiguration
 from glean.api_client import errors, models, utils
 from glean.api_client._hooks import HookContext
+from glean.api_client.guardrails import Guardrails
 from glean.api_client.models import (
     importagentrequest as models_importagentrequest,
     importagentsyncmode as models_importagentsyncmode,
@@ -17,6 +19,18 @@ from typing_extensions import deprecated
 
 
 class ClientAgents(BaseSDK):
+    guardrails: Guardrails
+
+    def __init__(
+        self, sdk_config: SDKConfiguration, parent_ref: Optional[object] = None
+    ) -> None:
+        BaseSDK.__init__(self, sdk_config, parent_ref=parent_ref)
+        self.sdk_configuration = sdk_config
+        self._init_sdks()
+
+    def _init_sdks(self):
+        self.guardrails = Guardrails(self.sdk_configuration, parent_ref=self.parent_ref)
+
     def create(
         self,
         *,

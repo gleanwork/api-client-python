@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 from .chatresult import ChatResult, ChatResultTypedDict
-from .getchatpagination import GetChatPagination, GetChatPaginationTypedDict
 from glean.api_client.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -19,8 +18,6 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class GetChatResponseTypedDict(TypedDict):
     chat_result: NotRequired[ChatResultTypedDict]
-    pagination: NotRequired[GetChatPaginationTypedDict]
-    r"""Pagination cursors and page flags for a getchat message page."""
 
 
 class GetChatResponse(BaseModel):
@@ -28,15 +25,12 @@ class GetChatResponse(BaseModel):
         None
     )
 
-    pagination: Optional[GetChatPagination] = None
-    r"""Pagination cursors and page flags for a getchat message page."""
-
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["chatResult", "pagination"])
+        optional_fields = set(["chatResult"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

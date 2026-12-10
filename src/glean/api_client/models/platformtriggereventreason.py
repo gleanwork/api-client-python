@@ -43,3 +43,7 @@ class PlatformTriggerEventReason(str, Enum, metaclass=utils.OpenEnumMeta):
     COMMENT_ADDED = "COMMENT_ADDED"
     # A comment thread on the item was resolved.
     COMMENT_RESOLVED = "COMMENT_RESOLVED"
+    # A guest was added to the calendar event.
+    CALENDAR_GUEST_ADDED = "CALENDAR_GUEST_ADDED"
+    # A guest was removed from the calendar event.
+    CALENDAR_GUEST_REMOVED = "CALENDAR_GUEST_REMOVED"

@@ -4,12 +4,56 @@
 package operations
 
 import (
+	"encoding/json"
+	"fmt"
 	"mockserver/internal/sdk/models/components"
+	"mockserver/internal/sdk/utils"
 )
+
+// State - Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary.
+type State string
+
+const (
+	StatePublished State = "PUBLISHED"
+	StateDraft     State = "DRAFT"
+)
+
+func (e State) ToPointer() *State {
+	return &e
+}
+func (e *State) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "PUBLISHED":
+		fallthrough
+	case "DRAFT":
+		*e = State(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for State: %v", v)
+	}
+}
 
 type PlatformAgentsGetRequest struct {
 	// ID of the agent to retrieve.
 	AgentID string `pathParam:"style=simple,explode=false,name=agent_id"`
+	// Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary.
+	//
+	State *State `default:"PUBLISHED" queryParam:"style=form,explode=true,name=state"`
+}
+
+func (p PlatformAgentsGetRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PlatformAgentsGetRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, []string{"agent_id"}); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (o *PlatformAgentsGetRequest) GetAgentID() string {
@@ -17,6 +61,13 @@ func (o *PlatformAgentsGetRequest) GetAgentID() string {
 		return ""
 	}
 	return o.AgentID
+}
+
+func (o *PlatformAgentsGetRequest) GetState() *State {
+	if o == nil {
+		return nil
+	}
+	return o.State
 }
 
 type PlatformAgentsGetResponse struct {

@@ -83,6 +83,10 @@ class PlatformAgentTypedDict(TypedDict):
     """
     trigger: NotRequired[PlatformAgentTriggerTypedDict]
     r"""How the agent is invoked. Applies to top-level agents only."""
+    is_draft: NotRequired[bool]
+    r"""Whether the agent is an unpublished draft that has never been published. Omitted for a published agent.
+
+    """
     created_by: NotRequired[PlatformPersonReferenceTypedDict]
     r"""A lightweight reference to a person, used where a payload merely points at someone."""
     updated_by: NotRequired[PlatformPersonReferenceTypedDict]
@@ -151,6 +155,11 @@ class PlatformAgent(BaseModel):
     trigger: Optional[PlatformAgentTrigger] = None
     r"""How the agent is invoked. Applies to top-level agents only."""
 
+    is_draft: Optional[bool] = None
+    r"""Whether the agent is an unpublished draft that has never been published. Omitted for a published agent.
+
+    """
+
     created_by: Optional[PlatformPersonReference] = None
     r"""A lightweight reference to a person, used where a payload merely points at someone."""
 
@@ -183,6 +192,7 @@ class PlatformAgent(BaseModel):
                 "channels",
                 "subagents",
                 "trigger",
+                "is_draft",
                 "created_by",
                 "updated_by",
                 "created_at",
