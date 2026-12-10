@@ -158729,12 +158729,13 @@ workflows:
             contentType: application/json
             payload:
                 name: HR Policy Agent
+                page_size: 100
           successCriteria:
             - condition: $statusCode == 200
             - condition: $response.header.Content-Type == application/json
             - context: $response.body
               condition: |
-                {"agents":[],"request_id":"<id>"}
+                {"results":[{"name":"HR Policy Agent","agent_id":"ef33aecf52c142a6873adf76037b642e","capabilities":{},"subagents":[{"name":"HR Policy Agent"}]}],"agents":[],"has_more":true,"request_id":"<id>"}
               type: simple
       x-speakeasy-test-group: agents
       x-speakeasy-test-rebuild: true
@@ -158746,6 +158747,9 @@ workflows:
             - name: agent_id
               in: path
               value: <id>
+            - name: state
+              in: query
+              value: PUBLISHED
           successCriteria:
             - condition: $statusCode == 200
             - condition: $response.header.Content-Type == application/json
@@ -159816,6 +159820,7 @@ workflows:
           requestBody:
             contentType: application/json
             payload:
+                draft: false
                 instructions: Answer employee questions about HR policies and benefits.
                 name: HR Policy Agent
           successCriteria:
@@ -159911,4 +159916,136 @@ workflows:
                 "x-file: example.file"
               type: simple
       x-speakeasy-test-group: client_chat
+      x-speakeasy-test-rebuild: true
+    - workflowId: platform-agents-list-runs
+      steps:
+        - stepId: test
+          operationId: platform-agents-list-runs
+          parameters:
+            - name: agent_id
+              in: path
+              value: '{agent_id}'
+            - name: page_size
+              in: query
+              value: 50
+          successCriteria:
+            - condition: $statusCode == 200
+            - condition: $response.header.Content-Type == application/json
+            - context: $response.body
+              condition: |
+                {"results":[{"run_id":"<id>","agent_id":"<id>","state":"RUNNING","created_at":"2024-09-28T20:59:41.155Z"}],"has_more":false,"request_id":"<id>"}
+              type: simple
+      x-speakeasy-test-group: agents
+      x-speakeasy-test-rebuild: true
+    - workflowId: platform-agents-list-versions
+      steps:
+        - stepId: test
+          operationId: platform-agents-list-versions
+          parameters:
+            - name: agent_id
+              in: path
+              value: '{agent_id}'
+            - name: page_size
+              in: query
+              value: 20
+          successCriteria:
+            - condition: $statusCode == 200
+            - condition: $response.header.Content-Type == application/json
+            - context: $response.body
+              condition: |
+                {"results":[],"has_more":true,"request_id":"<id>"}
+              type: simple
+      x-speakeasy-test-group: agents
+      x-speakeasy-test-rebuild: true
+    - workflowId: platform-agents-create-version
+      steps:
+        - stepId: test
+          operationId: platform-agents-create-version
+          parameters:
+            - name: agent_id
+              in: path
+              value: '{agent_id}'
+          requestBody:
+            contentType: application/json
+            payload:
+                agent:
+                    draft: false
+                    instructions: Answer employee questions about HR policies and benefits.
+                    name: HR Policy Agent
+                display_name: Caterina.Walsh
+          successCriteria:
+            - condition: $statusCode == 201
+            - condition: $response.header.Content-Type == application/json
+            - context: $response.body
+              condition: |
+                {"version":{"version_id":"<id>","display_name":"Imani_Lebsack","created_at":"2025-05-23T00:57:48.585Z","agent":{"name":"HR Policy Agent","agent_id":"ef33aecf52c142a6873adf76037b642e","capabilities":{},"subagents":[{"name":"HR Policy Agent"}]}},"request_id":"<id>"}
+              type: simple
+      x-speakeasy-test-group: agents
+      x-speakeasy-test-rebuild: true
+    - workflowId: platform-agents-get-version
+      steps:
+        - stepId: test
+          operationId: platform-agents-get-version
+          parameters:
+            - name: agent_id
+              in: path
+              value: '{agent_id}'
+            - name: version_id
+              in: path
+              value: '{version_id}'
+          successCriteria:
+            - condition: $statusCode == 200
+            - condition: $response.header.Content-Type == application/json
+            - context: $response.body
+              condition: |
+                {"version":{"version_id":"<id>","display_name":"Mauricio.Pouros72","created_at":"2025-04-07T11:45:00.644Z","agent":{"name":"HR Policy Agent","agent_id":"ef33aecf52c142a6873adf76037b642e","capabilities":{},"subagents":[{"name":"HR Policy Agent"}]}},"request_id":"<id>"}
+              type: simple
+      x-speakeasy-test-group: agents
+      x-speakeasy-test-rebuild: true
+    - workflowId: listguardrailsviolationsexports
+      steps:
+        - stepId: test
+          operationId: listguardrailsviolationsexports
+          successCriteria:
+            - condition: $statusCode == 200
+            - condition: $response.header.Content-Type == application/json
+            - context: $response.body
+              condition: |
+                {"exports":[{"createdBy":{"name":"George Clooney","obfuscatedId":"abc123"}}]}
+              type: simple
+      x-speakeasy-test-group: violations
+      x-speakeasy-test-rebuild: true
+    - workflowId: getguardrailsviolationsexport
+      steps:
+        - stepId: test
+          operationId: getguardrailsviolationsexport
+          parameters:
+            - name: id
+              in: path
+              value: <id>
+          successCriteria:
+            - condition: $statusCode == 200
+            - condition: $response.header.Content-Type == application/json
+            - context: $response.body
+              condition: |
+                {"createdBy":{"name":"George Clooney","obfuscatedId":"abc123"}}
+              type: simple
+      x-speakeasy-test-group: violations
+      x-speakeasy-test-rebuild: true
+    - workflowId: downloadguardrailsviolationsexport
+      steps:
+        - stepId: test
+          operationId: downloadguardrailsviolationsexport
+          parameters:
+            - name: id
+              in: path
+              value: <id>
+          successCriteria:
+            - condition: $statusCode == 200
+            - condition: $response.header.Content-Type == application/x-ndjson
+            - context: $response.body
+              condition: |
+                "<value>"
+              type: simple
+      x-speakeasy-test-group: violations
       x-speakeasy-test-rebuild: true

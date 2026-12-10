@@ -36,7 +36,7 @@ from typing_extensions import NotRequired, TypedDict
 
 
 class PlatformAgentUpdateRequestTypedDict(TypedDict):
-    r"""Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed."""
+    r"""Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field where allowed, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed."""
 
     name: NotRequired[str]
     r"""Human-readable name."""
@@ -74,10 +74,14 @@ class PlatformAgentUpdateRequestTypedDict(TypedDict):
     """
     trigger: NotRequired[PlatformAgentTriggerTypedDict]
     r"""How the agent is invoked. Applies to top-level agents only."""
+    draft: NotRequired[bool]
+    r"""Set true to save the update as a draft or false to publish the update. If omitted, never-published agents stay in draft and previously published agents are published.
+
+    """
 
 
 class PlatformAgentUpdateRequest(BaseModel):
-    r"""Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed."""
+    r"""Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field where allowed, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed."""
 
     name: Optional[str] = None
     r"""Human-readable name."""
@@ -127,6 +131,11 @@ class PlatformAgentUpdateRequest(BaseModel):
     trigger: Optional[PlatformAgentTrigger] = None
     r"""How the agent is invoked. Applies to top-level agents only."""
 
+    draft: Optional[bool] = None
+    r"""Set true to save the update as a draft or false to publish the update. If omitted, never-published agents stay in draft and previously published agents are published.
+
+    """
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -146,6 +155,7 @@ class PlatformAgentUpdateRequest(BaseModel):
                 "channels",
                 "subagents",
                 "trigger",
+                "draft",
             ]
         )
         nullable_fields = set(["glean_search_config"])

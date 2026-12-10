@@ -22,8 +22,10 @@ const (
 	ManualFeedbackInfoSourceExpertDetection    ManualFeedbackInfoSource = "EXPERT_DETECTION"
 	ManualFeedbackInfoSourceFeed               ManualFeedbackInfoSource = "FEED"
 	ManualFeedbackInfoSourceGeneratedQAndA     ManualFeedbackInfoSource = "GENERATED_Q_AND_A"
+	ManualFeedbackInfoSourceGerald             ManualFeedbackInfoSource = "GERALD"
 	ManualFeedbackInfoSourceInlineMenu         ManualFeedbackInfoSource = "INLINE_MENU"
 	ManualFeedbackInfoSourceNativeResult       ManualFeedbackInfoSource = "NATIVE_RESULT"
+	ManualFeedbackInfoSourceNeedToKnow         ManualFeedbackInfoSource = "NEED_TO_KNOW"
 	ManualFeedbackInfoSourcePrism              ManualFeedbackInfoSource = "PRISM"
 	ManualFeedbackInfoSourceQAndA              ManualFeedbackInfoSource = "Q_AND_A"
 	ManualFeedbackInfoSourceRelatedQuestions   ManualFeedbackInfoSource = "RELATED_QUESTIONS"
@@ -65,9 +67,13 @@ func (e *ManualFeedbackInfoSource) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "GENERATED_Q_AND_A":
 		fallthrough
+	case "GERALD":
+		fallthrough
 	case "INLINE_MENU":
 		fallthrough
 	case "NATIVE_RESULT":
+		fallthrough
+	case "NEED_TO_KNOW":
 		fallthrough
 	case "PRISM":
 		fallthrough

@@ -7,7 +7,7 @@ import (
 	"mockserver/internal/sdk/optionalnullable"
 )
 
-// PlatformAgentUpdateRequest - Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed.
+// PlatformAgentUpdateRequest - Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field where allowed, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed.
 type PlatformAgentUpdateRequest struct {
 	// Human-readable name.
 	Name *string `json:"name,omitempty"`
@@ -39,6 +39,9 @@ type PlatformAgentUpdateRequest struct {
 	Subagents []PlatformSubagent `json:"subagents,omitempty"`
 	// How the agent is invoked. Applies to top-level agents only.
 	Trigger *PlatformAgentTrigger `json:"trigger,omitempty"`
+	// Set true to save the update as a draft or false to publish the update. If omitted, never-published agents stay in draft and previously published agents are published.
+	//
+	Draft *bool `json:"draft,omitempty"`
 }
 
 func (o *PlatformAgentUpdateRequest) GetName() *string {
@@ -123,4 +126,11 @@ func (o *PlatformAgentUpdateRequest) GetTrigger() *PlatformAgentTrigger {
 		return nil
 	}
 	return o.Trigger
+}
+
+func (o *PlatformAgentUpdateRequest) GetDraft() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.Draft
 }
