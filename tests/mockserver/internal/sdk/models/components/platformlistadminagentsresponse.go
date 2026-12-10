@@ -9,7 +9,8 @@ import (
 
 // PlatformListAdminAgentsResponse - One page of agents.
 type PlatformListAdminAgentsResponse struct {
-	// The agents on this page, ordered by name and then by agent_id.
+	// The agents on this page, ordered by name and then by agent_id. Only about the first 2 KB of a name is compared, less when agent_id is long, so names that share that leading part are ordered by agent_id.
+	//
 	Results []PlatformAgent `json:"results"`
 	// Whether more agents are available after this page.
 	HasMore bool `json:"has_more"`

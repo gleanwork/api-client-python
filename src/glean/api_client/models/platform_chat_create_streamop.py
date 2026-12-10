@@ -55,7 +55,7 @@ class PlatformChatCreateStreamRequestTypedDict(TypedDict):
 
     """
     model: NotRequired[str]
-    r"""Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model.
+    r"""Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model. With a `JSON_SCHEMA` text format, `model` is required, and the turn runs on this model or is rejected at `/text/format`.
 
     """
     reasoning_effort: NotRequired[PlatformReasoningEffort]
@@ -86,7 +86,7 @@ class PlatformChatCreateStreamRequest(BaseModel):
     """
 
     model: Optional[str] = None
-    r"""Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model.
+    r"""Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model. With a `JSON_SCHEMA` text format, `model` is required, and the turn runs on this model or is rejected at `/text/format`.
 
     """
 

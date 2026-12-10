@@ -4,15 +4,49 @@
 package components
 
 import (
+	"encoding/json"
+	"fmt"
 	"mockserver/internal/sdk/utils"
 )
 
-// TeamEmail - Information about a team's email
+type TeamEmailType string
+
+const (
+	TeamEmailTypePrimary   TeamEmailType = "PRIMARY"
+	TeamEmailTypeSecondary TeamEmailType = "SECONDARY"
+	TeamEmailTypeOncall    TeamEmailType = "ONCALL"
+	TeamEmailTypeOther     TeamEmailType = "OTHER"
+)
+
+func (e TeamEmailType) ToPointer() *TeamEmailType {
+	return &e
+}
+func (e *TeamEmailType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "PRIMARY":
+		fallthrough
+	case "SECONDARY":
+		fallthrough
+	case "ONCALL":
+		fallthrough
+	case "OTHER":
+		*e = TeamEmailType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TeamEmailType: %v", v)
+	}
+}
+
 type TeamEmail struct {
 	// An email address
-	Email string `json:"email"`
-	// An enum of `PRIMARY`, `SECONDARY`, `ONCALL`, `OTHER`
-	Type *string `default:"OTHER" json:"type"`
+	Email *string        `json:"email,omitempty"`
+	Type  *TeamEmailType `default:"OTHER" json:"type"`
+	// true iff the email was manually added by a user from within Glean (aka not from the original data source)
+	IsUserGenerated *bool `json:"isUserGenerated,omitempty"`
 }
 
 func (t TeamEmail) MarshalJSON() ([]byte, error) {
@@ -20,22 +54,29 @@ func (t TeamEmail) MarshalJSON() ([]byte, error) {
 }
 
 func (t *TeamEmail) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &t, "", false, []string{"email"}); err != nil {
+	if err := utils.UnmarshalJSON(data, &t, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (o *TeamEmail) GetEmail() string {
+func (o *TeamEmail) GetEmail() *string {
 	if o == nil {
-		return ""
+		return nil
 	}
 	return o.Email
 }
 
-func (o *TeamEmail) GetType() *string {
+func (o *TeamEmail) GetType() *TeamEmailType {
 	if o == nil {
 		return nil
 	}
 	return o.Type
+}
+
+func (o *TeamEmail) GetIsUserGenerated() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.IsUserGenerated
 }

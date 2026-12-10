@@ -34,3 +34,5 @@ value = PlatformTriggerEventReason.CREATED
 | `CLOSED`                 | CLOSED                   |
 | `COMMENT_ADDED`          | COMMENT_ADDED            |
 | `COMMENT_RESOLVED`       | COMMENT_RESOLVED         |
+| `CALENDAR_GUEST_ADDED`   | CALENDAR_GUEST_ADDED     |
+| `CALENDAR_GUEST_REMOVED` | CALENDAR_GUEST_REMOVED   |

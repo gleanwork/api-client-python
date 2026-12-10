@@ -276,7 +276,7 @@ with Glean(
         {
             "name": "HR Policy Agent",
         },
-    ])
+    ], draft=False)
 
     # Handle response
     print(res)
@@ -341,10 +341,15 @@ For more information on obtaining the appropriate token type, please contact you
 * [update](docs/sdks/agents/README.md#update) - Update agent
 * [delete](docs/sdks/agents/README.md#delete) - Delete agent
 * [get_schemas](docs/sdks/agents/README.md#get_schemas) - Get agent schemas
+* [list_runs](docs/sdks/agents/README.md#list_runs) - List agent runs
 * [create_run](docs/sdks/agents/README.md#create_run) - Create agent run
 * [get_run](docs/sdks/agents/README.md#get_run) - Get agent run
 * [cancel_run](docs/sdks/agents/README.md#cancel_run) - Cancel an agent run
 * [respond_to_run](docs/sdks/agents/README.md#respond_to_run) - Respond to agent run approvals
+* [list_versions](docs/sdks/agents/README.md#list_versions) - List agent versions
+* [create_version](docs/sdks/agents/README.md#create_version) - Create agent version
+* [get_version](docs/sdks/agents/README.md#get_version) - Get agent version
+* [delete_version](docs/sdks/agents/README.md#delete_version) - Delete agent version
 * [create_run_stream](docs/sdks/agents/README.md#create_run_stream) - Create a streaming agent run
 
 ### [Anonymousauthtokens](docs/sdks/anonymousauthtokens/README.md)
@@ -374,6 +379,13 @@ For more information on obtaining the appropriate token type, please contact you
 * [~~list~~](docs/sdks/clientagents/README.md#list) - Search agents :warning: **Deprecated**
 * [~~run_stream~~](docs/sdks/clientagents/README.md#run_stream) - Create an agent run and stream the response :warning: **Deprecated**
 * [~~run~~](docs/sdks/clientagents/README.md#run) - Create an agent run and wait for the response :warning: **Deprecated**
+
+#### [Client.Agents.Guardrails.Violations](docs/sdks/violations/README.md)
+
+* [create](docs/sdks/violations/README.md#create) - Creates guardrails violations export
+* [list](docs/sdks/violations/README.md#list) - Lists guardrails violations exports
+* [retrieve](docs/sdks/violations/README.md#retrieve) - Gets guardrails violations export
+* [download](docs/sdks/violations/README.md#download) - Downloads guardrails violations export
 
 ### [Client.Announcements](docs/sdks/announcements/README.md)
 
@@ -741,7 +753,7 @@ with Glean(
         {
             "name": "HR Policy Agent",
         },
-    ],
+    ], draft=False,
         RetryConfig("backoff", BackoffStrategy(1, 50, 1.1, 100), False))
 
     # Handle response
@@ -765,7 +777,7 @@ with Glean(
         {
             "name": "HR Policy Agent",
         },
-    ])
+    ], draft=False)
 
     # Handle response
     print(res)
@@ -885,7 +897,7 @@ with Glean(
         {
             "name": "HR Policy Agent",
         },
-    ])
+    ], draft=False)
 
     # Handle response
     print(res)
@@ -909,7 +921,7 @@ with Glean(
         {
             "name": "HR Policy Agent",
         },
-    ])
+    ], draft=False)
 
     # Handle response
     print(res)

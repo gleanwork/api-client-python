@@ -22,7 +22,7 @@ class PlatformModelEndpointsTypedDict(TypedDict):
     r"""The Platform endpoints that accept this model, one property per endpoint. A property is absent when that endpoint does not accept the model. For a caller that passes the access check, a model without `chat` is rejected at `/model` by `POST /api/chat`. Other request checks still apply. Clients must tolerate unknown properties."""
 
     chat: NotRequired[PlatformModelChatEndpointTypedDict]
-    r"""The model is usable with Platform chat, and `POST /api/chat` accepts it as `model`. When `chat` is present, `POST /api/chat` does not reject the model at `/model`, except across a deployment change. Other request checks still apply, and the access check runs before the model check. Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a different model, and agent routing and expert handoffs can delegate parts of a turn.
+    r"""The model is usable with Platform chat, and `POST /api/chat` accepts it as `model`. When `chat` is present, `POST /api/chat` does not reject the model at `/model`, except across a deployment change. Other request checks still apply, and the access check runs before the model check. Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a different model, and agent routing and expert handoffs can delegate parts of a turn. With a `JSON_SCHEMA` text format, the turn runs on the selected model or is rejected at `/text/format`, and experts are not used.
 
     """
 
@@ -31,7 +31,7 @@ class PlatformModelEndpoints(BaseModel):
     r"""The Platform endpoints that accept this model, one property per endpoint. A property is absent when that endpoint does not accept the model. For a caller that passes the access check, a model without `chat` is rejected at `/model` by `POST /api/chat`. Other request checks still apply. Clients must tolerate unknown properties."""
 
     chat: Optional[PlatformModelChatEndpoint] = None
-    r"""The model is usable with Platform chat, and `POST /api/chat` accepts it as `model`. When `chat` is present, `POST /api/chat` does not reject the model at `/model`, except across a deployment change. Other request checks still apply, and the access check runs before the model check. Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a different model, and agent routing and expert handoffs can delegate parts of a turn.
+    r"""The model is usable with Platform chat, and `POST /api/chat` accepts it as `model`. When `chat` is present, `POST /api/chat` does not reject the model at `/model`, except across a deployment change. Other request checks still apply, and the access check runs before the model check. Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a different model, and agent routing and expert handoffs can delegate parts of a turn. With a `JSON_SCHEMA` text format, the turn runs on the selected model or is rejected at `/text/format`, and experts are not used.
 
     """
 

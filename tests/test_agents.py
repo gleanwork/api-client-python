@@ -87,7 +87,7 @@ def test_agents_platform_agents_search():
     ) as glean:
         assert glean is not None
 
-        res = glean.agents.search(name="HR Policy Agent")
+        res = glean.agents.search(name="HR Policy Agent", page_size=100, cursor="")
         assert res is not None
 
 
@@ -101,7 +101,9 @@ def test_agents_platform_agents_get():
     ) as glean:
         assert glean is not None
 
-        res = glean.agents.get(agent_id="<id>")
+        res = glean.agents.get(
+            agent_id="<id>", state=models.PlatformAgentsGetState.PUBLISHED
+        )
         assert res is not None
 
 
@@ -216,6 +218,7 @@ def test_agents_platform_agents_create():
                     "name": "HR Policy Agent",
                 },
             ],
+            draft=False,
         )
         assert res is not None
 
@@ -239,4 +242,67 @@ def test_agents_platform_agents_update():
                 },
             ],
         )
+        assert res is not None
+
+
+def test_agents_platform_agents_list_runs():
+    test_http_client = create_test_http_client("platform-agents-list-runs")
+
+    with Glean(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        api_token=os.getenv("GLEAN_API_TOKEN", "value"),
+    ) as glean:
+        assert glean is not None
+
+        res = glean.agents.list_runs(agent_id="{agent_id}", page_size=50)
+        assert res is not None
+
+
+def test_agents_platform_agents_list_versions():
+    test_http_client = create_test_http_client("platform-agents-list-versions")
+
+    with Glean(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        api_token=os.getenv("GLEAN_API_TOKEN", "value"),
+    ) as glean:
+        assert glean is not None
+
+        res = glean.agents.list_versions(agent_id="{agent_id}", page_size=20)
+        assert res is not None
+
+
+def test_agents_platform_agents_create_version():
+    test_http_client = create_test_http_client("platform-agents-create-version")
+
+    with Glean(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        api_token=os.getenv("GLEAN_API_TOKEN", "value"),
+    ) as glean:
+        assert glean is not None
+
+        res = glean.agents.create_version(
+            agent_id="{agent_id}",
+            display_name="Caterina.Walsh",
+            agent={
+                "name": "HR Policy Agent",
+                "instructions": "Answer employee questions about HR policies and benefits.",
+            },
+        )
+        assert res is not None
+
+
+def test_agents_platform_agents_get_version():
+    test_http_client = create_test_http_client("platform-agents-get-version")
+
+    with Glean(
+        server_url=os.getenv("TEST_SERVER_URL", "http://localhost:18080"),
+        client=test_http_client,
+        api_token=os.getenv("GLEAN_API_TOKEN", "value"),
+    ) as glean:
+        assert glean is not None
+
+        res = glean.agents.get_version(agent_id="{agent_id}", version_id="{version_id}")
         assert res is not None

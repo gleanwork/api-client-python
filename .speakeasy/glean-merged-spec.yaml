@@ -2,8 +2,8 @@ openapi: 3.1.0
 info:
   version: "0.9.0"
   title: Glean API
-  x-source-commit-sha: 31ad03140234f66424854f64d0106442914e8fae
-  x-open-api-commit-sha: f55eff25e144e29e05f049264bcf2db6777b91d3
+  x-source-commit-sha: c98627332a734a861dfa15b5fbc4354a9e0408da
+  x-open-api-commit-sha: dcf61a965ab547ef4e222989efc80066193790e8
   description: |
     # Introduction
     In addition to the data sources that Glean has built-in support for, Glean also provides a REST API that enables customers to put arbitrary content in the search index. This is useful, for example, for doing permissions-aware search over content in internal tools that reside on-prem as well as for searching over applications that Glean does not currently support first class. In addition these APIs allow the customer to push organization data (people info, organization structure etc) into Glean.
@@ -37,7 +37,7 @@ paths:
         - Agents
       summary: Create agent
       description: |
-        Create and publish an agent from its complete definition.
+        Create an agent from its complete definition. The agent is published unless `draft` is true.
       operationId: platform-agents-create
       x-glean-scopes:
         legacy:
@@ -46,8 +46,7 @@ paths:
           - agents:write
       x-visibility: Public
       x-glean-release:
-        stage: beta
-        introduced: "2026-11-18"
+        stage: ga
       x-codegen-request-body-name: payload
       requestBody:
         required: true
@@ -60,7 +59,7 @@ paths:
               $ref: "#/components/schemas/PlatformAgentCreateRequest"
       responses:
         "201":
-          description: Agent created and published.
+          description: Agent created.
           content:
             application/json:
               schema:
@@ -97,7 +96,7 @@ paths:
         - Agents
       summary: Search agents
       description: |
-        Search agents available to the authenticated user by agent name.
+        Search agents available to the authenticated user by agent name. Results come one page at a time. When has_more is true, send next_cursor as cursor, with the same name, to get the next page.
       operationId: platform-agents-search
       x-glean-scopes:
         legacy:
@@ -168,6 +167,16 @@ paths:
           schema:
             type: string
             minLength: 1
+        - in: query
+          name: state
+          description: |
+            Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary.
+          schema:
+            type: string
+            enum:
+              - PUBLISHED
+              - DRAFT
+            default: PUBLISHED
       responses:
         "200":
           description: Successful response.
@@ -200,7 +209,7 @@ paths:
         - Agents
       summary: Update agent
       description: |
-        Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+        Update an agent. Draft saves use the working draft, or the published definition if no draft exists. Publishing uses the published definition, or the draft of a never-published agent, and replaces the working draft with the result. Omitted fields are kept from the selected version. Returns the saved definition.
       operationId: platform-agents-update
       x-glean-scopes:
         legacy:
@@ -209,8 +218,7 @@ paths:
           - agents:write
       x-visibility: Public
       x-glean-release:
-        stage: beta
-        introduced: "2026-11-18"
+        stage: ga
       x-codegen-request-body-name: payload
       parameters:
         - in: path
@@ -231,7 +239,7 @@ paths:
               $ref: "#/components/schemas/PlatformAgentUpdateRequest"
       responses:
         "200":
-          description: Agent updated and published.
+          description: Agent updated.
           content:
             application/json:
               schema:
@@ -276,8 +284,7 @@ paths:
           - agents:write
       x-visibility: Public
       x-glean-release:
-        stage: beta
-        introduced: "2026-11-18"
+        stage: ga
       parameters:
         - in: path
           name: agent_id
@@ -370,6 +377,75 @@ paths:
       security:
         - APIToken: []
   /api/agents/{agent_id}/runs:
+    get:
+      tags:
+        - Agents
+      summary: List agent runs
+      description: |
+        List the authenticated user's persisted runs of an agent, newest first. Each result holds run metadata only
+      operationId: platform-agents-list-runs
+      x-glean-scopes:
+        legacy:
+          - AGENTS
+        platform:
+          - agents:run
+      x-visibility: Public
+      x-glean-release:
+        stage: ga
+      parameters:
+        - in: path
+          name: agent_id
+          description: ID of the agent whose runs should be listed.
+          required: true
+          example: "{agent_id}"
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 256
+        - in: query
+          name: page_size
+          description: Maximum number of runs to return. Defaults to 50. Maximum is 100.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+        - in: query
+          name: cursor
+          description: |
+            Opaque pagination cursor from a previous response. Send it with the same agent_id that the previous request used.
+          required: false
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformListAgentRunsResponse"
+        "400":
+          $ref: "#/components/responses/PlatformBadRequest"
+        "401":
+          $ref: "#/components/responses/PlatformUnauthorized"
+        "403":
+          $ref: "#/components/responses/PlatformForbidden"
+        "404":
+          $ref: "#/components/responses/PlatformNotFound"
+        "408":
+          $ref: "#/components/responses/PlatformRequestTimeout"
+        "429":
+          $ref: "#/components/responses/PlatformTooManyRequests"
+        "500":
+          $ref: "#/components/responses/PlatformInternalServerError"
+        "503":
+          $ref: "#/components/responses/PlatformServiceUnavailable"
+      x-speakeasy-group: agents
+      x-speakeasy-name-override: listRuns
+      security:
+        - APIToken: []
     post:
       tags:
         - Agents
@@ -641,6 +717,254 @@ paths:
           $ref: "#/components/responses/PlatformServiceUnavailable"
       x-speakeasy-group: agents
       x-speakeasy-name-override: respondToRun
+      security:
+        - APIToken: []
+  /api/agents/{agent_id}/versions:
+    get:
+      tags:
+        - Agents
+      summary: List agent versions
+      description: |
+        List saved versions of an agent, newest first. Requires permission to edit the agent.
+      operationId: platform-agents-list-versions
+      x-glean-scopes:
+        legacy:
+          - AGENTS
+        platform:
+          - agents:read
+      x-visibility: Public
+      x-glean-release:
+        stage: ga
+      parameters:
+        - in: path
+          name: agent_id
+          description: ID of the agent whose versions to list.
+          required: true
+          example: "{agent_id}"
+          schema:
+            type: string
+            minLength: 1
+        - in: query
+          name: page_size
+          description: Maximum number of versions to return. Defaults to 20. Maximum is 50.
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+        - in: query
+          name: cursor
+          description: Opaque pagination cursor returned as next_cursor by the previous page.
+          required: false
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformAgentVersionsListResponse"
+        "400":
+          $ref: "#/components/responses/PlatformBadRequest"
+        "401":
+          $ref: "#/components/responses/PlatformUnauthorized"
+        "403":
+          $ref: "#/components/responses/PlatformForbidden"
+        "404":
+          $ref: "#/components/responses/PlatformNotFound"
+        "408":
+          $ref: "#/components/responses/PlatformRequestTimeout"
+        "429":
+          $ref: "#/components/responses/PlatformTooManyRequests"
+        "500":
+          $ref: "#/components/responses/PlatformInternalServerError"
+        "503":
+          $ref: "#/components/responses/PlatformServiceUnavailable"
+      x-speakeasy-group: agents
+      x-speakeasy-name-override: listVersions
+      security:
+        - APIToken: []
+    post:
+      tags:
+        - Agents
+      summary: Create agent version
+      description: |
+        Save a complete agent as a named version without publishing it. The agent's published definition is unchanged. When the agent already has 50 saved versions, the oldest one is deleted. Requires permission to edit the agent.
+      operationId: platform-agents-create-version
+      x-glean-scopes:
+        legacy:
+          - AGENTS
+        platform:
+          - agents:write
+      x-visibility: Public
+      x-glean-release:
+        stage: ga
+      x-codegen-request-body-name: payload
+      parameters:
+        - in: path
+          name: agent_id
+          description: ID of the agent to save a version of.
+          required: true
+          example: "{agent_id}"
+          schema:
+            type: string
+            minLength: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              display_name: Stricter HR policy wording
+              agent:
+                name: HR Policy Agent
+                instructions: Answer only from the 2026 HR policy handbook.
+            schema:
+              $ref: "#/components/schemas/PlatformAgentVersionCreateRequest"
+      responses:
+        "201":
+          description: Agent version created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformAgentVersionGetResponse"
+        "400":
+          $ref: "#/components/responses/PlatformBadRequest"
+        "401":
+          $ref: "#/components/responses/PlatformUnauthorized"
+        "403":
+          $ref: "#/components/responses/PlatformForbidden"
+        "404":
+          $ref: "#/components/responses/PlatformNotFound"
+        "408":
+          $ref: "#/components/responses/PlatformRequestTimeout"
+        "413":
+          $ref: "#/components/responses/PlatformRequestTooLarge"
+        "429":
+          $ref: "#/components/responses/PlatformTooManyRequests"
+        "500":
+          $ref: "#/components/responses/PlatformInternalServerError"
+        "503":
+          $ref: "#/components/responses/PlatformServiceUnavailable"
+      x-speakeasy-group: agents
+      x-speakeasy-name-override: createVersion
+      security:
+        - APIToken: []
+  /api/agents/{agent_id}/versions/{version_id}:
+    get:
+      tags:
+        - Agents
+      summary: Get agent version
+      description: |
+        Retrieve a saved version of an agent, including the complete agent it saved.
+      operationId: platform-agents-get-version
+      x-glean-scopes:
+        legacy:
+          - AGENTS
+        platform:
+          - agents:read
+      x-visibility: Public
+      x-glean-release:
+        stage: ga
+      parameters:
+        - in: path
+          name: agent_id
+          description: ID of the agent.
+          required: true
+          example: "{agent_id}"
+          schema:
+            type: string
+            minLength: 1
+        - in: path
+          name: version_id
+          description: Opaque ID of the agent version to retrieve, as returned by List agent versions.
+          required: true
+          example: "{version_id}"
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        "200":
+          description: Successful response.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformAgentVersionGetResponse"
+        "400":
+          $ref: "#/components/responses/PlatformBadRequest"
+        "401":
+          $ref: "#/components/responses/PlatformUnauthorized"
+        "403":
+          $ref: "#/components/responses/PlatformForbidden"
+        "404":
+          $ref: "#/components/responses/PlatformNotFound"
+        "408":
+          $ref: "#/components/responses/PlatformRequestTimeout"
+        "429":
+          $ref: "#/components/responses/PlatformTooManyRequests"
+        "500":
+          $ref: "#/components/responses/PlatformInternalServerError"
+        "503":
+          $ref: "#/components/responses/PlatformServiceUnavailable"
+      x-speakeasy-group: agents
+      x-speakeasy-name-override: getVersion
+      security:
+        - APIToken: []
+    delete:
+      tags:
+        - Agents
+      summary: Delete agent version
+      description: |
+        Delete a saved version of an agent. The agent itself is unchanged. Requires permission to edit the agent.
+      operationId: platform-agents-delete-version
+      x-glean-scopes:
+        legacy:
+          - AGENTS
+        platform:
+          - agents:write
+      x-visibility: Public
+      x-glean-release:
+        stage: ga
+      parameters:
+        - in: path
+          name: agent_id
+          description: ID of the agent.
+          required: true
+          example: "{agent_id}"
+          schema:
+            type: string
+            minLength: 1
+        - in: path
+          name: version_id
+          description: Opaque ID of the agent version to delete, as returned by List agent versions.
+          required: true
+          example: "{version_id}"
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        "204":
+          description: Agent version deleted.
+        "400":
+          $ref: "#/components/responses/PlatformBadRequest"
+        "401":
+          $ref: "#/components/responses/PlatformUnauthorized"
+        "403":
+          $ref: "#/components/responses/PlatformForbidden"
+        "404":
+          $ref: "#/components/responses/PlatformNotFound"
+        "408":
+          $ref: "#/components/responses/PlatformRequestTimeout"
+        "429":
+          $ref: "#/components/responses/PlatformTooManyRequests"
+        "500":
+          $ref: "#/components/responses/PlatformInternalServerError"
+        "503":
+          $ref: "#/components/responses/PlatformServiceUnavailable"
+      x-speakeasy-group: agents
+      x-speakeasy-name-override: deleteVersion
       security:
         - APIToken: []
   /api/chat:
@@ -2620,7 +2944,7 @@ paths:
         stage: beta
         introduced: "2026-09-25"
       description: |
-        Requires usage.limit_increase_requests:read. The collection is limited to the authenticated canonical user's requests, including resolved requests. Cursors bind the filters and current authorization context; a billing grant cannot widen results. Supported token issuance, experimental opt-in, and request-more enablement are required. Missing opt-in or a disabled flag returns 404.
+        Requires usage.limit_increase_requests:read. The collection is limited to the authenticated canonical user's requests, including resolved requests. Cursors bind the filters and current authorization context; a billing grant cannot widen results. Supported token issuance, experimental opt-in, and request-more enablement are required. Missing opt-in or a disabled flag returns 404. A page leaves out a stored request that this API cannot represent; reading that request by identifier returns 503.
       parameters:
         - $ref: "#/components/parameters/PageSize"
           description: Maximum page size; defaults to 20 and cannot exceed 100.
@@ -2800,7 +3124,7 @@ paths:
         stage: beta
         introduced: "2026-09-25"
       description: |
-        Requires admin.usage.limit_increase_requests:read and current workspace billing read permission. Agent ownership is not queue access. Cursors bind filters and current authorization context. Supported token issuance, experimental opt-in, and request-more enablement are required. Missing opt-in or a disabled flag returns 404, not a successful empty page.
+        Requires admin.usage.limit_increase_requests:read and current workspace billing read permission. Agent ownership is not queue access. Cursors bind filters and current authorization context. Supported token issuance, experimental opt-in, and request-more enablement are required. Missing opt-in or a disabled flag returns 404, not a successful empty page. A page leaves out a stored request that this API cannot represent; reading that request by identifier returns 503.
       parameters:
         - $ref: "#/components/parameters/PageSize"
           description: Maximum page size; defaults to 20 and cannot exceed 100.
@@ -2970,7 +3294,7 @@ paths:
         - OAuth clients
       summary: List OAuth clients
       description: |
-        List the static OAuth clients that admins created for this workspace, ordered by display_name and then by client_id. Dynamically registered clients and Glean's own clients, such as Glean Desktop, are not listed. Disabled clients are left out unless an is_enabled filter includes the value "false". Use filters to find clients by name, client_id, usage_client_id, LLM Gateway access, or supported app. To set a usage limit for a client, send its ai_gateway.usage_client_id, not its client_id, to the usage APIs. The caller needs admin read or billing read permission.
+        List the static OAuth clients that admins created for this workspace, ordered by display_name and then by client_id. Only about the first 2 KB of a name is compared, less when client_id is long, so names that share that leading part are ordered by client_id. Dynamically registered clients and Glean's own clients, such as Glean Desktop, are not listed. Disabled clients are left out unless an is_enabled filter includes the value "false". Use filters to find clients by name, client_id, usage_client_id, LLM Gateway access, or supported app. To set a usage limit for a client, send its ai_gateway.usage_client_id, not its client_id, to the usage APIs. The caller needs admin read or billing read permission.
       operationId: platform-admin-oauth-clients-list
       x-glean-scopes:
         legacy:
@@ -3096,7 +3420,7 @@ paths:
         - Departments
       summary: List departments
       description: |
-        List the departments in the Glean directory, ordered by display_name and then by department_id. The list includes every department that at least one user belongs to or that a usage limit names, so a caller can show the name of a department that a usage limit still names after its users leave it. Department names are exact, so names that differ only by case are different departments. Send a name filter to return only the departments whose display_name contains a value.
+        List the departments in the Glean directory, ordered by display_name and then by department_id. Only about the first 2 KB of a name is compared, less when department_id is long, so names that share that leading part are ordered by department_id. The list includes every department that at least one user belongs to or that a usage limit names, so a caller can show the name of a department that a usage limit still names after its users leave it. Department names are exact, so names that differ only by case are different departments. Send a name filter to return only the departments whose display_name contains a value.
       operationId: platform-departments-list
       x-glean-scopes:
         legacy:
@@ -3234,7 +3558,7 @@ paths:
         - IdP Groups
       summary: List IdP groups
       description: |
-        List the identity provider (IdP) groups that Glean loads from the directory, ordered by display_name and then by idp_group_id. Use idp_group_id to name a group in other Platform APIs, such as the usage limit evaluation and limit increase request APIs. Usage limits apply only to IdP groups from the datasource instance in usage_settings.user_grouping.idp_group_provider_instance of the get usage settings response, and this API always lists that instance's groups. To list only those groups, pass that value in a provider_instance filter of the filters parameter, for example `filters=[{"field":"provider_instance","operator":"EQUALS","values":["okta"]}]`, URL-encoded as `filters=%5B%7B%22field%22%3A%22provider_instance%22%2C%22operator%22%3A%22EQUALS%22%2C%22values%22%3A%5B%22okta%22%5D%7D%5D`. Send a provider filter to list only one provider's groups, and a name filter to list only the groups whose display_name contains a value. Internal O365 ownership groups and SharePoint groups are left out. The caller must be able to read the workspace configuration or the workspace billing.
+        List the identity provider (IdP) groups that Glean loads from the directory, ordered by display_name and then by idp_group_id. Only about the first 2 KB of a name is compared, less when idp_group_id is long, so names that share that leading part are ordered by idp_group_id. Use idp_group_id to name a group in other Platform APIs, such as the usage limit evaluation and limit increase request APIs. Usage limits apply only to IdP groups from the datasource instance in usage_settings.user_grouping.idp_group_provider_instance of the get usage settings response, and this API always lists that instance's groups. To list only those groups, pass that value in a provider_instance filter of the filters parameter, for example `filters=[{"field":"provider_instance","operator":"EQUALS","values":["okta"]}]`, URL-encoded as `filters=%5B%7B%22field%22%3A%22provider_instance%22%2C%22operator%22%3A%22EQUALS%22%2C%22values%22%3A%5B%22okta%22%5D%7D%5D`. Send a provider filter to list only one provider's groups, and a name filter to list only the groups whose display_name contains a value. Internal O365 ownership groups and SharePoint groups are left out. The caller must be able to read the workspace configuration or the workspace billing.
       operationId: platform-admin-idp-groups-list
       x-glean-scopes:
         legacy:
@@ -3421,7 +3745,7 @@ paths:
         - Users
       summary: List users
       description: |
-        List the users in the Glean directory, ordered by display_name and then by user_id. The list includes the same people as the Glean People directory. Filter by name, email, manager_id, or department_id to find specific users. Use the returned user_id values with other Platform APIs, for example as usage limit targets.
+        List the users in the Glean directory, ordered by display_name and then by user_id. Only about the first 2 KB of a name is compared, less when user_id is long, so names that share that leading part are ordered by user_id. The list includes the same people as the Glean People directory. Filter by name, email, manager_id, or department_id to find specific users. Use the returned user_id values with other Platform APIs, for example as usage limit targets.
       operationId: platform-users-list
       x-glean-scopes:
         legacy:
@@ -3598,7 +3922,7 @@ paths:
         - Admin Agents
       summary: List all agents
       description: |
-        List every agent in the workspace, ordered by name and then by agent_id. Each agent has the same shape that Get agent returns. Unlike agent search, the list does not depend on who an agent is shared with, so it includes private and disabled agents. Deleted agents are left out. Use the agent_id with other Platform APIs, for example as a usage limit target. The caller must be able to read all agents, administer agents, or read workspace billing.
+        List every agent in the workspace, ordered by name and then by agent_id. Only about the first 2 KB of a name is compared, less when agent_id is long, so names that share that leading part are ordered by agent_id. Each agent has the same shape that Get agent returns. Unlike agent search, the list does not depend on who an agent is shared with, so it includes private and disabled agents. Deleted agents are left out. Use the agent_id with other Platform APIs, for example as a usage limit target. The caller must be able to read all agents, administer agents, or read workspace billing.
       operationId: platform-admin-agents-list
       x-glean-scopes:
         legacy:
@@ -5320,7 +5644,7 @@ paths:
     post:
       operationId: getchat
       summary: Retrieves a Chat
-      description: Retrieves the chat history between Glean Assistant and the user for a given Chat. Omit pagination fields to return the full message history (existing behavior). Use last alone for the latest page, last with before for older messages, or first with after for newer messages. Each page is chronological and includes pagination cursors and page flags.
+      description: Retrieves the chat history between Glean Assistant and the user for a given Chat.
       tags:
         - Chat
       security:
@@ -5343,7 +5667,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/GetChatResponse'
         "400":
-          description: Invalid request, page size, or cursor
+          description: Invalid request
         "401":
           description: Not Authorized
         "403":
@@ -9627,6 +9951,140 @@ paths:
         stage: ga
       x-speakeasy-group: client.governance.data.findings
       x-speakeasy-name-override: delete
+  /rest/api/v1/agents/guardrails/violations/exports:
+    post:
+      operationId: createguardrailsviolationsexport
+      summary: Creates guardrails violations export
+      description: |
+        Creates a new guardrails violations export job. Returns immediately with status PENDING; poll GET /agents/guardrails/violations/exports/{id} until the job reaches a terminal state, then download the file.
+      tags:
+        - Governance
+      security:
+        - APIToken: []
+      requestBody:
+        content:
+          application/json; charset=UTF-8:
+            schema:
+              $ref: '#/components/schemas/ExportGuardrailsViolationsRequest'
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GuardrailsViolationsExport'
+        "400":
+          description: Invalid request (e.g. unknown filter field, invalid date range, missing file name).
+        "403":
+          description: Permissions error
+        "409":
+          description: |
+            Another export is already PENDING or IN_PROGRESS. Run one export at a time and wait for the active export to complete before creating a new one. The check is best-effort, so near-simultaneous create requests may both be accepted.
+        "500":
+          description: Internal error
+      x-visibility: Public
+      x-glean-release:
+        stage: ga
+      x-speakeasy-group: client.agents.guardrails.violations
+      x-speakeasy-name-override: create
+    get:
+      operationId: listguardrailsviolationsexports
+      summary: Lists guardrails violations exports
+      description: Lists all guardrails violations exports ordered by start time descending.
+      tags:
+        - Governance
+      security:
+        - APIToken: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListGuardrailsViolationsExportsResponse'
+        "403":
+          description: Permissions error
+        "500":
+          description: Internal error
+      x-visibility: Public
+      x-glean-release:
+        stage: ga
+      x-speakeasy-group: client.agents.guardrails.violations
+      x-speakeasy-name-override: list
+  /rest/api/v1/agents/guardrails/violations/exports/{id}:
+    get:
+      operationId: getguardrailsviolationsexport
+      summary: Gets guardrails violations export
+      description: Gets export metadata and polls the job status.
+      tags:
+        - Governance
+      security:
+        - APIToken: []
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the export to fetch.
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GuardrailsViolationsExport'
+        "403":
+          description: Permissions error
+        "404":
+          description: Export not found
+        "500":
+          description: Internal error
+      x-visibility: Public
+      x-glean-release:
+        stage: ga
+      x-speakeasy-group: client.agents.guardrails.violations
+      x-speakeasy-name-override: retrieve
+  /rest/api/v1/agents/guardrails/violations/exports/{id}/download:
+    get:
+      operationId: downloadguardrailsviolationsexport
+      summary: Downloads guardrails violations export
+      description: Downloads the completed export file as an NDJSON stream (one violation per line).
+      tags:
+        - Governance
+      security:
+        - APIToken: []
+      parameters:
+        - name: id
+          in: path
+          description: The ID of the export to download.
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: NDJSON export file.
+          content:
+            application/x-ndjson:
+              schema:
+                type: string
+                description: NDJSON stream of exported guardrails violations, one JSON object per line.
+        "403":
+          description: Permissions error
+        "404":
+          description: Export not found
+        "409":
+          description: Export job is in a terminal FAILED state — no file was generated.
+        "412":
+          description: Export not ready for download (status is PENDING or IN_PROGRESS).
+        "500":
+          description: Internal error
+      x-visibility: Public
+      x-glean-release:
+        stage: ga
+      x-speakeasy-group: client.agents.guardrails.violations
+      x-speakeasy-name-override: download
   /rest/api/v1/configure/datasources/{datasourceId}/instances/{instanceId}:
     get:
       operationId: getDatasourceInstanceConfiguration
@@ -10440,6 +10898,11 @@ components:
                 $ref: "#/components/schemas/PlatformSubagent"
             trigger:
               $ref: "#/components/schemas/PlatformAgentTrigger"
+            draft:
+              type: boolean
+              default: false
+              description: |
+                Whether to save the agent as an unpublished draft instead of publishing it.
     PlatformAgentCapabilities:
       type: object
       additionalProperties: true
@@ -10495,6 +10958,10 @@ components:
                 $ref: "#/components/schemas/PlatformSubagent"
             trigger:
               $ref: "#/components/schemas/PlatformAgentTrigger"
+            is_draft:
+              type: boolean
+              description: |
+                Whether the agent is an unpublished draft that has never been published. Omitted for a published agent.
             created_by:
               $ref: "#/components/schemas/PlatformPersonReference"
               description: Person who created the agent. Omitted when the agent hides attribution.
@@ -10696,17 +11163,51 @@ components:
           type: string
           description: Case-insensitive substring to match against agent names. If omitted or empty, no name filter is applied.
           example: HR Policy Agent
+        page_size:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 100
+          description: Maximum number of agents to return. Defaults to 100. Maximum is 100.
+        cursor:
+          type: string
+          minLength: 1
+          description: |
+            Opaque pagination cursor from a previous response. Send the same name that the previous request used.
+          example: ""
     PlatformAgentsSearchResponse:
       type: object
       required:
         - agents
+        - has_more
         - request_id
       properties:
-        agents:
+        results:
           type: array
-          description: Agents matching the search request.
+          description: Agents on this page that match the search request, ordered by created_at, oldest first, and then by agent_id. Servers that predate this field send only agents, so read agents when results is absent. Becomes required when agents is removed.
           items:
             $ref: "#/components/schemas/PlatformAgent"
+        agents:
+          type: array
+          description: Deprecated. Use results, which has the same contents.
+          items:
+            $ref: "#/components/schemas/PlatformAgent"
+          deprecated: true
+          x-glean-release:
+            stage: deprecated
+            deprecation:
+              introduced: "2026-11-30"
+              message: Use results instead, which returns the same agents. results is the standard field for the items in Platform API list and search responses.
+              removal: "2027-07-15"
+          x-speakeasy-deprecation-message: "Deprecated on 2026-11-30, removal scheduled for 2027-07-15: Use results instead, which returns the same agents. results is the standard field for the items in Platform API list and search responses."
+        has_more:
+          type: boolean
+          description: Whether more matching agents are available after this page.
+        next_cursor:
+          type:
+            - string
+            - "null"
+          description: Opaque cursor for the next page; null or absent when has_more is false.
         request_id:
           type: string
           description: Platform-generated request ID for support correlation.
@@ -10714,12 +11215,13 @@ components:
       type: object
       additionalProperties: false
       description: |
-        Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed.
+        Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field where allowed, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed.
       example:
         instructions: Answer questions using the latest HR policies.
       properties:
         name:
           type: string
+          minLength: 1
           description: Human-readable name.
         description:
           type: string
@@ -10776,6 +11278,10 @@ components:
           $ref: "#/components/schemas/PlatformAgentTrigger"
           description: |
             How the agent is invoked. Applies to top-level agents only. The supplied object replaces the entire saved trigger, including its input fields, prompts, and content filters, so omitted fields are removed.
+        draft:
+          type: boolean
+          description: |
+            Set true to save the update as a draft or false to publish the update. If omitted, never-published agents stay in draft and previously published agents are published.
     PlatformActionSummary:
       type: object
       required:
@@ -10833,6 +11339,82 @@ components:
         request_id:
           type: string
           description: Platform-generated request ID for support correlation.
+    PlatformAgentRunState:
+      type: string
+      enum:
+        - QUEUED
+        - RUNNING
+        - REQUIRES_INPUT
+        - SUCCEEDED
+        - FAILED
+        - CANCELLING
+        - CANCELLED
+        - EXPIRED
+      description: State of the persisted workflow execution. REQUIRES_INPUT is nonterminal.
+    PlatformAgentRunTrigger:
+      type: string
+      enum:
+        - MANUAL
+        - SCHEDULE
+        - CONTENT_CHANGE
+        - CONTENT_SCHEDULE
+      description: |
+        What started an agent run. MANUAL is a user or API request, SCHEDULE is a recurring schedule, CONTENT_CHANGE is a change to indexed content, and CONTENT_SCHEDULE is a time relative to a content event such as a meeting.
+    PlatformAgentRunSummary:
+      type: object
+      description: Metadata of a persisted agent run, without its output or pending approvals.
+      additionalProperties: false
+      required:
+        - run_id
+        - agent_id
+        - state
+        - created_at
+      properties:
+        run_id:
+          type: string
+          description: ID of the run. Use it with the agent-scoped GET run endpoint.
+        agent_id:
+          type: string
+          description: ID of the agent that owns the run.
+        state:
+          $ref: "#/components/schemas/PlatformAgentRunState"
+          description: Stored lifecycle state of the run.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the run was first persisted.
+        ended_at:
+          type: string
+          format: date-time
+          description: Timestamp when the run reached SUCCEEDED, FAILED, or CANCELLED. Omitted in other states.
+        triggered_by:
+          $ref: "#/components/schemas/PlatformAgentRunTrigger"
+          description: What started the run. Omitted when the run did not record it.
+    PlatformListAgentRunsResponse:
+      type: object
+      description: One page of the authenticated user's runs of an agent.
+      additionalProperties: false
+      required:
+        - results
+        - has_more
+        - request_id
+      properties:
+        results:
+          type: array
+          description: The runs on this page, newest first, ordered by created_at and then by run_id.
+          items:
+            $ref: "#/components/schemas/PlatformAgentRunSummary"
+        has_more:
+          type: boolean
+          description: Whether more runs are available after this page.
+        next_cursor:
+          type:
+            - string
+            - "null"
+          description: Opaque cursor for the next page; null or absent when has_more is false.
+        request_id:
+          type: string
+          description: Request identifier for correlating this response.
     PlatformMessageRole:
       type: string
       description: Role of the message author.
@@ -11051,12 +11633,13 @@ components:
           type: array
           minItems: 1
           description: |
-            Messages to pass to the agent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`.
+            Messages to pass to the agent, ordered from oldest to newest, so the last message is the most recent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with `metadata.chat_session_id`. The most recent message should be a `USER` message.
           items:
             $ref: "#/components/schemas/PlatformMessage"
         metadata:
           type: object
-          description: Metadata to pass to the agent.
+          description: |
+            Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in DURABLE mode.
           additionalProperties: true
         stream:
           type: boolean
@@ -11089,14 +11672,17 @@ components:
             $ref: "#/components/schemas/PlatformMessage"
         metadata:
           type: object
-          description: Metadata passed to the agent.
+          description: |
+            Metadata passed to the agent. Successful or paused runs started without conversation history return `chat_session_id`, which a later run can pass in its metadata to continue the conversation.
           additionalProperties: true
     PlatformAgentExecutionStatus:
       type: string
-      description: Status of the agent run.
+      description: |
+        Status of the agent run. `requires_input` means the run paused for user input; continue it by creating a run with `USER` messages and this run's `metadata.chat_session_id`. Tool approval pauses require DURABLE execution.
       enum:
         - error
         - success
+        - requires_input
     PlatformAgentRun:
       allOf:
         - $ref: "#/components/schemas/PlatformAgentRunCreate"
@@ -11115,7 +11701,7 @@ components:
           $ref: "#/components/schemas/PlatformAgentRun"
         messages:
           type: array
-          description: Messages returned by the completed run.
+          description: Messages returned by the run.
           items:
             $ref: "#/components/schemas/PlatformMessage"
         request_id:
@@ -11218,18 +11804,6 @@ components:
         mapping:
           message: "#/components/schemas/PlatformAgentRunMessageEvent"
           run.failed: "#/components/schemas/PlatformAgentRunFailedEvent"
-    PlatformAgentRunState:
-      type: string
-      enum:
-        - QUEUED
-        - RUNNING
-        - REQUIRES_INPUT
-        - SUCCEEDED
-        - FAILED
-        - CANCELLING
-        - CANCELLED
-        - EXPIRED
-      description: State of the persisted workflow execution. REQUIRES_INPUT is nonterminal.
     PlatformAgentRunToolApproval:
       type: object
       description: Pending approval for a specific persisted tool invocation and its arguments.
@@ -11419,6 +11993,93 @@ components:
           description: One decision per pending interaction. Interaction IDs must be unique.
           items:
             $ref: "#/components/schemas/PlatformAgentRunApprovalDecision"
+    PlatformAgentVersion:
+      type: object
+      description: A named, immutable snapshot of an agent.
+      required:
+        - version_id
+        - display_name
+        - created_at
+      properties:
+        version_id:
+          type: string
+          description: |
+            Opaque ID of the version, unique within the agent. It is not an ordinal; do not sort or compare IDs.
+        display_name:
+          type: string
+          description: Name given to the version when it was created.
+        created_at:
+          type: string
+          format: date-time
+          description: Time the version was created.
+    PlatformAgentVersionsListResponse:
+      type: object
+      description: One page of saved versions of an agent.
+      additionalProperties: false
+      required:
+        - results
+        - has_more
+        - request_id
+      properties:
+        results:
+          type: array
+          description: Versions of the agent, newest first.
+          items:
+            $ref: "#/components/schemas/PlatformAgentVersion"
+        has_more:
+          type: boolean
+          description: Whether more versions are available after this page.
+        next_cursor:
+          type:
+            - string
+            - "null"
+          description: Opaque cursor for the next page; null or absent when has_more is false.
+        request_id:
+          type: string
+          description: Platform-generated request ID for support correlation.
+    PlatformAgentVersionCreateRequest:
+      type: object
+      description: Complete agent to save and the name of the version.
+      additionalProperties: false
+      required:
+        - display_name
+        - agent
+      properties:
+        display_name:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: Name of the version. Leading and trailing whitespace is removed.
+        agent:
+          $ref: "#/components/schemas/PlatformAgentCreateRequest"
+          description: |
+            Complete agent to save in the version, in the same shape as Create agent. Send every field, not only the changed ones; omitted fields are not copied from the agent. For example, omitting `glean_search_config` saves the version with Glean Search off, and omitting `model.auto_upgrade` applies its default. The version keeps the agent's `use_agent_identity`. Sending `true` for an agent that does not use its own identity returns 400.
+    PlatformAgentVersionWithDefinition:
+      description: A saved version of an agent and the complete agent it saved.
+      allOf:
+        - $ref: "#/components/schemas/PlatformAgentVersion"
+        - type: object
+          required:
+            - agent
+          properties:
+            agent:
+              $ref: "#/components/schemas/PlatformAgent"
+              description: |
+                The agent as saved in this version. Audit fields are omitted; the version's creation time is on the version.
+    PlatformAgentVersionGetResponse:
+      type: object
+      description: A saved version of an agent.
+      additionalProperties: false
+      required:
+        - version
+        - request_id
+      properties:
+        version:
+          $ref: "#/components/schemas/PlatformAgentVersionWithDefinition"
+          description: The saved version.
+        request_id:
+          type: string
+          description: Platform-generated request ID for support correlation.
     PlatformChatInputMessage:
       type: object
       additionalProperties: false
@@ -11487,7 +12148,7 @@ components:
             Continue an existing stored conversation. Incompatible with message-array `input` and with `store: false`.
         model:
           description: |
-            Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model.
+            Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model. With a `JSON_SCHEMA` text format, `model` is required, and the turn runs on this model or is rejected at `/text/format`.
           x-glean-release:
             stage: beta
             introduced: "2026-10-07"
@@ -11848,7 +12509,7 @@ components:
       type: object
       additionalProperties: false
       description: |
-        The model is usable with Platform chat, and `POST /api/chat` accepts it as `model`. When `chat` is present, `POST /api/chat` does not reject the model at `/model`, except across a deployment change. Other request checks still apply, and the access check runs before the model check. Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a different model, and agent routing and expert handoffs can delegate parts of a turn.
+        The model is usable with Platform chat, and `POST /api/chat` accepts it as `model`. When `chat` is present, `POST /api/chat` does not reject the model at `/model`, except across a deployment change. Other request checks still apply, and the access check runs before the model check. Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a different model, and agent routing and expert handoffs can delegate parts of a turn. With a `JSON_SCHEMA` text format, the turn runs on the selected model or is rejected at `/text/format`, and experts are not used.
       required:
         - reasoning_efforts
       properties:
@@ -13696,7 +14357,7 @@ components:
             - string
             - "null"
           description: |
-            Server-owned feature taxonomy: ARTIFACT_AUDIO, ARTIFACT_VIDEO, ASSISTANT, DEEP_RESEARCH, DICTATION, ENGRAM_MEMORY, GLEAN_CODE, GLEAN_IN_SLACK, GLEAN_IN_TEAMS, IMAGE_GENERATION, INDEPENDENT_AGENT_MEMORY, MEETING_NOTES (from AUDIO_TRANSCRIPTION), PRESENTATION_GENERATION, PRISM_PAID, REALTIME_VOICE (from VOICE_TRANSCRIPTION), SKILL_SCAN, API, SEARCH, or OTHER for unknown nonempty subtypes. API uses the recorded entity when subtype is absent. Values can be added.
+            Server-owned feature taxonomy: ARTIFACT_AUDIO, ARTIFACT_VIDEO, ASSISTANT, DEEP_RESEARCH, DICTATION, ENGRAM_MEMORY, GLEAN_CODE, GLEAN_IN_SLACK, GLEAN_IN_TEAMS, IMAGE_GENERATION, INDEPENDENT_AGENT_MEMORY, MEETING_NOTES (from AUDIO_TRANSCRIPTION), PRESENTATION_GENERATION, PRISM_PAID, REALTIME_VOICE (from VOICE_TRANSCRIPTION), SKILL_SCAN, AGENT_SCAN, API, SEARCH, or OTHER for unknown nonempty subtypes. API uses the recorded entity when subtype is absent. Values can be added.
         model_id:
           type:
             - string
@@ -15003,7 +15664,7 @@ components:
         resolution_target:
           $ref: "#/components/schemas/PlatformRequestResolutionTarget"
           description: |
-            Stored approval breadth, only on approvals; older PERIOD approvals may omit it.
+            Stored approval breadth, only on approvals; older PERIOD approvals may omit it. AGENT ONGOING approvals, which raise the agent's own limit, always omit it.
         resolution_target_id:
           type: string
           description: |
@@ -15020,8 +15681,31 @@ components:
           format: date-time
           description: Last stored update time; this is the resolution time for resolved requests.
       allOf:
-        - $ref: "#/components/schemas/PlatformRequestResolutionFields"
-          description: Shared resolution target and identifier pairings.
+        - description: Shared resolution pairings, or a stored AGENT ONGOING approval without a target.
+          oneOf:
+            - $ref: "#/components/schemas/PlatformRequestResolutionFields"
+              description: Shared resolution target and identifier pairings.
+            - description: A stored AGENT ONGOING approval raises the agent's own limit without a breadth.
+              required:
+                - entity_type
+                - scope
+              properties:
+                entity_type:
+                  description: Agent request.
+                  enum:
+                    - AGENT
+                scope:
+                  description: Ongoing approval.
+                  enum:
+                    - ONGOING
+              not:
+                anyOf:
+                  - required:
+                      - resolution_target
+                    description: Detect a resolution target.
+                  - required:
+                      - resolution_target_id
+                    description: Detect a resolution target identifier.
         - description: Status determines which approval fields are present.
           oneOf:
             - description: An approval always records its amount and scope.
@@ -15435,7 +16119,8 @@ components:
       properties:
         results:
           type: array
-          description: The clients on this page, ordered by display_name and then by client_id.
+          description: |
+            The clients on this page, ordered by display_name and then by client_id. Only about the first 2 KB of a name is compared, less when client_id is long, so names that share that leading part are ordered by client_id.
           items:
             $ref: "#/components/schemas/PlatformOAuthClient"
         has_more:
@@ -15523,7 +16208,7 @@ components:
         results:
           type: array
           description: |
-            The departments on this page, ordered by display_name and then by department_id.
+            The departments on this page, ordered by display_name and then by department_id. Only about the first 2 KB of a name is compared, less when department_id is long, so names that share that leading part are ordered by department_id.
           items:
             $ref: "#/components/schemas/PlatformDepartment"
         has_more:
@@ -15632,7 +16317,7 @@ components:
         results:
           type: array
           description: |
-            The IdP groups on this page, ordered by display_name and then by idp_group_id.
+            The IdP groups on this page, ordered by display_name and then by idp_group_id. Only about the first 2 KB of a name is compared, less when idp_group_id is long, so names that share that leading part are ordered by idp_group_id.
           items:
             $ref: "#/components/schemas/PlatformIdpGroup"
         has_more:
@@ -15842,7 +16527,8 @@ components:
       properties:
         results:
           type: array
-          description: The users on this page, ordered by display_name and then by user_id.
+          description: |
+            The users on this page, ordered by display_name and then by user_id. Only about the first 2 KB of a name is compared, less when user_id is long, so names that share that leading part are ordered by user_id.
           items:
             $ref: "#/components/schemas/PlatformUser"
         has_more:
@@ -15924,7 +16610,8 @@ components:
       properties:
         results:
           type: array
-          description: The agents on this page, ordered by name and then by agent_id.
+          description: |
+            The agents on this page, ordered by name and then by agent_id. Only about the first 2 KB of a name is compared, less when agent_id is long, so names that share that leading part are ordered by agent_id.
           items:
             $ref: "#/components/schemas/PlatformAgent"
         has_more:
@@ -16509,6 +17196,8 @@ components:
         - CLOSED
         - COMMENT_ADDED
         - COMMENT_RESOLVED
+        - CALENDAR_GUEST_ADDED
+        - CALENDAR_GUEST_REMOVED
       x-enumDescriptions:
         CREATED: The document was created.
         UPDATED: The document was updated.
@@ -16527,6 +17216,8 @@ components:
         CLOSED: The item was closed.
         COMMENT_ADDED: A comment was added to the item.
         COMMENT_RESOLVED: A comment thread on the item was resolved.
+        CALENDAR_GUEST_ADDED: A guest was added to the calendar event.
+        CALENDAR_GUEST_REMOVED: A guest was removed from the calendar event.
       x-speakeasy-enum-descriptions:
         CREATED: The document was created.
         UPDATED: The document was updated.
@@ -16545,6 +17236,8 @@ components:
         CLOSED: The item was closed.
         COMMENT_ADDED: A comment was added to the item.
         COMMENT_RESOLVED: A comment thread on the item was resolved.
+        CALENDAR_GUEST_ADDED: A guest was added to the calendar event.
+        CALENDAR_GUEST_REMOVED: A guest was removed from the calendar event.
     PlatformTriggerEvent:
       type: object
       required:
@@ -17111,8 +17804,10 @@ components:
             - EXPERT_DETECTION
             - FEED
             - GENERATED_Q_AND_A
+            - GERALD
             - INLINE_MENU
             - NATIVE_RESULT
+            - NEED_TO_KNOW
             - PRISM
             - Q_AND_A
             - RELATED_QUESTIONS
@@ -17312,6 +18007,7 @@ components:
             - SUMMARY
             - GENERAL
             - PRISM
+            - GERALD
             - PROMPTS
           description: The feature category to which the feedback applies. These should be broad product areas such as Announcements, Answers, Search, etc. rather than specific components or UI treatments within those areas.
         trackingTokens:
@@ -18132,7 +18828,6 @@ components:
         - person
       description: Metadata about the relationship of a person to a team.
     TeamEmail:
-      type: object
       properties:
         email:
           type: string
@@ -18140,12 +18835,15 @@ components:
           description: An email address
         type:
           type: string
-          description: An enum of `PRIMARY`, `SECONDARY`, `ONCALL`, `OTHER`
+          enum:
+            - PRIMARY
+            - SECONDARY
+            - ONCALL
+            - OTHER
           default: OTHER
-      required:
-        - email
-        - type
-      description: Information about a team's email
+        isUserGenerated:
+          type: boolean
+          description: true iff the email was manually added by a user from within Glean (aka not from the original data source)
     CustomFieldValueStr:
       properties:
         strText:
@@ -20269,9 +20967,11 @@ components:
         createTime:
           type: string
           format: date-time
+          x-go-omit-zero: true
         updateTime:
           type: string
           format: date-time
+          x-go-omit-zero: true
         author:
           $ref: '#/components/schemas/Person'
         owner:
@@ -21303,57 +22003,8 @@ components:
           type: string
           description: Opaque tracking token generated server-side.
         messageType:
-          type: string
-          enum:
-            - UPDATE
-            - CONTENT
-            - CONTEXT
-            - CONTROL
-            - CONTROL_START
-            - CONTROL_FINISH
-            - CONTROL_CANCEL
-            - CONTROL_RETRY
-            - CONTROL_UNKNOWN
-            - DEBUG
-            - DEBUG_EXTERNAL
-            - ERROR
-            - HEADING
-            - WARNING
-            - SERVER_TOOL
+          $ref: '#/components/schemas/MessageType'
           description: Semantically groups content of a certain type. It can be used for purposes such as differential UI treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
-          default: CONTENT
-          x-enumDescriptions:
-            UPDATE: An intermediate state message for progress updates.
-            CONTENT: A user query or response message.
-            CONTEXT: A message providing context in addition to the user query.
-            CONTROL: Control signal for message streaming.
-            CONTROL_START: Control signal indicating the start of a message stream.
-            CONTROL_FINISH: Control signal indicating the end of a message stream.
-            CONTROL_CANCEL: Control signal indicating the message stream was cancelled.
-            CONTROL_RETRY: Indicates the message streaming needed to be retried.
-            CONTROL_UNKNOWN: Fallback control signal for unrecognized control types.
-            DEBUG: A debug message. Strictly used internally.
-            DEBUG_EXTERNAL: A debug message to be used while debugging Action creation.
-            ERROR: A message that describes an error while processing the request.
-            HEADING: A heading message used to distinguish different sections of the holistic response.
-            WARNING: A warning message to be shown to the user.
-            SERVER_TOOL: A message used to for server-side tool auth/use, for request and response.
-          x-speakeasy-enum-descriptions:
-            UPDATE: An intermediate state message for progress updates.
-            CONTENT: A user query or response message.
-            CONTEXT: A message providing context in addition to the user query.
-            CONTROL: Control signal for message streaming.
-            CONTROL_START: Control signal indicating the start of a message stream.
-            CONTROL_FINISH: Control signal indicating the end of a message stream.
-            CONTROL_CANCEL: Control signal indicating the message stream was cancelled.
-            CONTROL_RETRY: Indicates the message streaming needed to be retried.
-            CONTROL_UNKNOWN: Fallback control signal for unrecognized control types.
-            DEBUG: A debug message. Strictly used internally.
-            DEBUG_EXTERNAL: A debug message to be used while debugging Action creation.
-            ERROR: A message that describes an error while processing the request.
-            HEADING: A heading message used to distinguish different sections of the holistic response.
-            WARNING: A warning message to be shown to the user.
-            SERVER_TOOL: A message used to for server-side tool auth/use, for request and response.
         hasMoreFragments:
           type: boolean
           description: Signals there are additional response fragments incoming.
@@ -21457,23 +22108,8 @@ components:
         id:
           type: string
           description: The id of the Chat to be retrieved.
-        first:
-          type: integer
-          format: int32
-          description: Maximum number of messages to return from the start of the chat, or after the cursor when after is set. Pair with after for newer messages; alone returns the earliest messages. Mutually exclusive with last and before.
-        after:
-          type: string
-          description: An opaque message cursor from this chat. Returns messages strictly newer than this cursor. Pair with first. Mutually exclusive with before; cannot be combined with last.
-        last:
-          type: integer
-          format: int32
-          description: Maximum number of messages to return from the end of the chat, or before the cursor when before is set. Alone returns the latest messages; pair with before for older messages. Mutually exclusive with first and after.
-        before:
-          type: string
-          description: An opaque message cursor from this chat. Returns messages strictly older than this cursor. Pair with last. Mutually exclusive with after; cannot be combined with first.
       required:
         - id
-      description: 'Retrieves a Chat. Omit pagination fields to return the full message history. When paginating, messages are returned in chronological order. Allowed combinations: last alone (latest page), last with before (older messages), first alone (earliest page), or first with after (newer messages). first and last are mutually exclusive; before and after are mutually exclusive; first cannot be combined with before; last cannot be combined with after.'
     Chat:
       allOf:
         - $ref: '#/components/schemas/ChatMetadata'
@@ -21497,31 +22133,10 @@ components:
         trackingToken:
           type: string
           description: An opaque token that represents this particular Chat. To be used for `/feedback` reporting.
-    GetChatPagination:
-      properties:
-        startCursor:
-          type: string
-          description: Cursor of the first (oldest) returned message. Omitted for an empty page.
-        endCursor:
-          type: string
-          description: Cursor of the last (newest) returned message. Omitted for an empty page.
-        hasNextPage:
-          type: boolean
-          description: Whether visible messages exist after endCursor in chronological order.
-        hasPreviousPage:
-          type: boolean
-          description: Whether visible messages exist before startCursor in chronological order.
-      required:
-        - hasNextPage
-        - hasPreviousPage
-      description: Pagination cursors and page flags for a getchat message page.
     GetChatResponse:
       properties:
         chatResult:
           $ref: '#/components/schemas/ChatResult'
-        pagination:
-          $ref: '#/components/schemas/GetChatPagination'
-          description: Always present. When the request omits pagination fields and the full message history is returned, hasNextPage and hasPreviousPage are both false and cursors may be omitted for an empty page.
     AccessRequestPermissionDeniedResponse:
       type: object
       properties:
@@ -24003,6 +24618,7 @@ components:
               - PROJECT_FOCUS_BLOCK
               - PROJECT_NEXT_STEP
               - DEMO_CARD
+              - LOOKBACK
               - PERSONAL_AGENT_NUX
               - RESOLVE_MEETING_CONFLICT
               - FINDING_MEETING_ROOM
@@ -24501,6 +25117,7 @@ components:
             - PROJECT_FOCUS_BLOCK
             - PROJECT_NEXT_STEP
             - DEMO_CARD
+            - LOOKBACK
             - PERSONAL_AGENT_NUX
             - RESOLVE_MEETING_CONFLICT
             - FINDING_MEETING_ROOM
@@ -24606,6 +25223,7 @@ components:
             - PROJECT_FOCUS_BLOCK
             - PROJECT_NEXT_STEP
             - DEMO_CARD
+            - LOOKBACK
             - PERSONAL_AGENT_NUX
             - RESOLVE_MEETING_CONFLICT
             - FINDING_MEETING_ROOM
@@ -27899,6 +28517,130 @@ components:
           items:
             type: string
           description: List of field names to exclude from the export
+    AgentGuardrailsViolationFilters:
+      type: object
+      properties:
+        agentFilters:
+          type: array
+          items:
+            type: string
+        policyFilters:
+          type: array
+          items:
+            type: string
+        actionFilters:
+          type: array
+          items:
+            type: string
+        sourceFilters:
+          type: array
+          items:
+            type: string
+        userFilters:
+          type: array
+          items:
+            type: string
+        statusFilters:
+          type: array
+          items:
+            type: string
+        severityFilters:
+          type: array
+          items:
+            type: string
+        assigneeFilters:
+          type: array
+          items:
+            type: string
+        fabricOauthClientFilters:
+          type: array
+          items:
+            type: string
+          description: |
+            OAuth client IDs of the LLM Fabric callers to filter on. Matches on the stable `client_id`; the corresponding `client_name` is display-only. Include the `Others` option id to also match violations with no OAuth client, such as requests authenticated with a personal or API token.
+        fabricClientAppFilters:
+          type: array
+          items:
+            type: string
+          description: |
+            LLM Fabric client apps (e.g. Cursor, Claude Code) to filter on. Include the `Others` option id to also match violations with no detected app.
+        timeFilter:
+          type: object
+          properties:
+            from:
+              type: string
+              format: date-time
+              description: Start timestamp
+            to:
+              type: string
+              format: date-time
+              description: End timestamp
+      description: |
+        Filter criteria for guardrails violations. Each category accepts a list of string IDs. Unknown filter fields are rejected with HTTP 400.
+    GuardrailsViolationsExport:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the export job.
+        fileName:
+          type: string
+          description: |
+            Name of the export, as supplied at creation, without any extension. The `.jsonl` extension is appended only to the download file name, not to this stored value.
+        status:
+          type: string
+          enum:
+            - PENDING
+            - IN_PROGRESS
+            - COMPLETED
+            - FAILED
+          description: Current lifecycle state of the export job.
+        startTime:
+          type: string
+          format: date-time
+          description: Timestamp when the export job was created.
+        endTime:
+          type: string
+          format: date-time
+          description: |
+            Timestamp when the export reached a terminal state (COMPLETED or FAILED). Null while the job is still PENDING or IN_PROGRESS.
+        sizeBytes:
+          type: integer
+          format: int64
+          description: Size of the exported file in bytes. Populated only after a successful upload.
+        createdBy:
+          $ref: '#/components/schemas/Person'
+          description: Sparse person object for the caller who initiated the export.
+        filters:
+          $ref: '#/components/schemas/AgentGuardrailsViolationFilters'
+    ListGuardrailsViolationsExportsResponse:
+      type: object
+      properties:
+        exports:
+          type: array
+          items:
+            $ref: '#/components/schemas/GuardrailsViolationsExport'
+          description: List of export jobs ordered by startTime descending.
+    ExportGuardrailsViolationsRequest:
+      type: object
+      properties:
+        filters:
+          $ref: '#/components/schemas/AgentGuardrailsViolationFilters'
+        fileName:
+          type: string
+          description: |
+            Name for the export, without the `.jsonl` extension. Stored as-is; the `.jsonl` extension is appended only to the download file name at download time.
+        includeFields:
+          type: array
+          items:
+            type: string
+          minItems: 1
+          description: |
+            Names of fields to write to each NDJSON row. Omit to export every available field; pass an explicit list to narrow the output. An empty list is rejected with HTTP 400.
+      required:
+        - fileName
+      description: |
+        Request body to initiate a guardrails violations export. Uses the same filter criteria as the guardrails violations list. Omit filters to export all violations.
     ConfigurationValue:
       type: object
       properties:
@@ -28025,6 +28767,59 @@ components:
           description: >-
             If set, response lines will be streamed one-by-one as they become available. Each will be a ChatResponse, formatted as JSON, and separated by a new line. If false, the entire response will be returned at once. Note that if this is set and the model being used does not support streaming, the model's response will not be streamed, but other messages from the endpoint still will be.
           default: true
+    MessageType:
+      type: string
+      enum:
+        - UPDATE
+        - CONTENT
+        - CONTEXT
+        - CONTROL
+        - CONTROL_START
+        - CONTROL_FINISH
+        - CONTROL_CANCEL
+        - CONTROL_RETRY
+        - CONTROL_UNKNOWN
+        - DEBUG
+        - DEBUG_EXTERNAL
+        - ERROR
+        - HEADING
+        - WARNING
+        - SERVER_TOOL
+      description: Semantic type of a chat message.
+      default: CONTENT
+      x-include-enum-class-prefix: true
+      x-enumDescriptions:
+        UPDATE: An intermediate state message for progress updates.
+        CONTENT: A user query or response message.
+        CONTEXT: A message providing context in addition to the user query.
+        CONTROL: Control signal for message streaming.
+        CONTROL_START: Control signal indicating the start of a message stream.
+        CONTROL_FINISH: Control signal indicating the end of a message stream.
+        CONTROL_CANCEL: Control signal indicating the message stream was cancelled.
+        CONTROL_RETRY: Indicates the message streaming needed to be retried.
+        CONTROL_UNKNOWN: Fallback control signal for unrecognized control types.
+        DEBUG: A debug message. Strictly used internally.
+        DEBUG_EXTERNAL: A debug message to be used while debugging Action creation.
+        ERROR: A message that describes an error while processing the request.
+        HEADING: A heading message used to distinguish different sections of the holistic response.
+        WARNING: A warning message to be shown to the user.
+        SERVER_TOOL: A message used to for server-side tool auth/use, for request and response.
+      x-speakeasy-enum-descriptions:
+        UPDATE: An intermediate state message for progress updates.
+        CONTENT: A user query or response message.
+        CONTEXT: A message providing context in addition to the user query.
+        CONTROL: Control signal for message streaming.
+        CONTROL_START: Control signal indicating the start of a message stream.
+        CONTROL_FINISH: Control signal indicating the end of a message stream.
+        CONTROL_CANCEL: Control signal indicating the message stream was cancelled.
+        CONTROL_RETRY: Indicates the message streaming needed to be retried.
+        CONTROL_UNKNOWN: Fallback control signal for unrecognized control types.
+        DEBUG: A debug message. Strictly used internally.
+        DEBUG_EXTERNAL: A debug message to be used while debugging Action creation.
+        ERROR: A message that describes an error while processing the request.
+        HEADING: A heading message used to distinguish different sections of the holistic response.
+        WARNING: A warning message to be shown to the user.
+        SERVER_TOOL: A message used to for server-side tool auth/use, for request and response.
     CustomMetadataPropertyDefinition:
       type: object
       description: The definition for a key within a Custom Metadata schema. Only the fields applicable to Custom Metadata are exposed.

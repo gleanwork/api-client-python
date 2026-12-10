@@ -190,6 +190,7 @@ good-names=i,
            e,
            ds,
            id,
+           to,
            ts
 
 # Good variable names regexes, separated by a comma. If names match any regex,

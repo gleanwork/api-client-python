@@ -43,10 +43,11 @@ func (e *PlatformAgentsCreateRunStreamExecutionMode) UnmarshalJSON(data []byte) 
 type PlatformAgentsCreateRunStreamRequestBody struct {
 	// Input fields for an input-form triggered agent.
 	Input map[string]any `json:"input,omitempty"`
-	// Messages to pass to the agent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`.
+	// Messages to pass to the agent, ordered from oldest to newest, so the last message is the most recent. When provided, the array MUST contain at least one message and each message MUST specify a valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with `metadata.chat_session_id`. The most recent message should be a `USER` message.
 	//
 	Messages []components.PlatformMessageInput `json:"messages,omitempty"`
-	// Metadata to pass to the agent.
+	// Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in DURABLE mode.
+	//
 	Metadata map[string]any `json:"metadata,omitempty"`
 	stream   *bool          `const:"true" json:"stream"`
 	// REQUEST_BOUND preserves the existing wait/stream behavior. DURABLE starts a fresh, persisted execution with a 30-minute execution timeout and returns immediately. DURABLE requires stream to be false or omitted and does not accept metadata.chat_session_id. It does not bypass tool approval requirements or provide automatic QE-crash resumption. Expiry is read-triggered: the next GET of the run marks an active turn FAILED if more than 40 minutes have passed since the turn was accepted. There is no periodic sweep, so the stored run can remain RUNNING until it is read. Expiry never replays execution or expires approval-paused runs, and failure does not prove that external tool work has stopped.
