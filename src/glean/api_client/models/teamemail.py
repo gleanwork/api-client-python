@@ -2,6 +2,8 @@
 # @generated-id: e0dd0042405b
 
 from __future__ import annotations
+from enum import Enum
+from glean.api_client import models, utils
 from glean.api_client.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -9,35 +11,53 @@ from glean.api_client.types import (
     serialize_with_info,
 )
 from glean.api_client.types.basemodel import current_filtered_dump
-from pydantic import model_serializer
+import pydantic
+from pydantic import field_serializer, model_serializer
 from typing import Optional
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict
+
+
+class TeamEmailType(str, Enum, metaclass=utils.OpenEnumMeta):
+    PRIMARY = "PRIMARY"
+    SECONDARY = "SECONDARY"
+    ONCALL = "ONCALL"
+    OTHER = "OTHER"
 
 
 class TeamEmailTypedDict(TypedDict):
-    r"""Information about a team's email"""
-
-    email: str
+    email: NotRequired[str]
     r"""An email address"""
-    type: NotRequired[str]
-    r"""An enum of `PRIMARY`, `SECONDARY`, `ONCALL`, `OTHER`"""
+    type: NotRequired[TeamEmailType]
+    is_user_generated: NotRequired[bool]
+    r"""true iff the email was manually added by a user from within Glean (aka not from the original data source)"""
 
 
 class TeamEmail(BaseModel):
-    r"""Information about a team's email"""
-
-    email: str
+    email: Optional[str] = None
     r"""An email address"""
 
-    type: Optional[str] = "OTHER"
-    r"""An enum of `PRIMARY`, `SECONDARY`, `ONCALL`, `OTHER`"""
+    type: Optional[TeamEmailType] = TeamEmailType.OTHER
+
+    is_user_generated: Annotated[
+        Optional[bool], pydantic.Field(alias="isUserGenerated")
+    ] = None
+    r"""true iff the email was manually added by a user from within Glean (aka not from the original data source)"""
+
+    @field_serializer("type")
+    def serialize_type(self, value):
+        if isinstance(value, str):
+            try:
+                return models.TeamEmailType(value)
+            except ValueError:
+                return value
+        return value
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["type"])
+        optional_fields = set(["email", "type", "isUserGenerated"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -54,3 +74,9 @@ class TeamEmail(BaseModel):
                     m[k] = val
 
         return m
+
+
+try:
+    TeamEmail.model_rebuild()
+except NameError:
+    pass

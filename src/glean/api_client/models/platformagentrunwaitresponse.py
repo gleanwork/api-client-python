@@ -21,7 +21,7 @@ class PlatformAgentRunWaitResponseTypedDict(TypedDict):
     r"""Platform-generated request ID for support correlation."""
     run: NotRequired[PlatformAgentRunTypedDict]
     messages: NotRequired[List[PlatformMessageTypedDict]]
-    r"""Messages returned by the completed run."""
+    r"""Messages returned by the run."""
 
 
 class PlatformAgentRunWaitResponse(BaseModel):
@@ -31,7 +31,7 @@ class PlatformAgentRunWaitResponse(BaseModel):
     run: Optional[PlatformAgentRun] = None
 
     messages: Optional[List[PlatformMessage]] = None
-    r"""Messages returned by the completed run."""
+    r"""Messages returned by the run."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

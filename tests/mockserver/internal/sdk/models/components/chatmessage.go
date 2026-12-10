@@ -35,72 +35,6 @@ func (e *Author) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// MessageType - Semantically groups content of a certain type. It can be used for purposes such as differential UI treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
-type MessageType string
-
-const (
-	MessageTypeUpdate         MessageType = "UPDATE"
-	MessageTypeContent        MessageType = "CONTENT"
-	MessageTypeContext        MessageType = "CONTEXT"
-	MessageTypeControl        MessageType = "CONTROL"
-	MessageTypeControlStart   MessageType = "CONTROL_START"
-	MessageTypeControlFinish  MessageType = "CONTROL_FINISH"
-	MessageTypeControlCancel  MessageType = "CONTROL_CANCEL"
-	MessageTypeControlRetry   MessageType = "CONTROL_RETRY"
-	MessageTypeControlUnknown MessageType = "CONTROL_UNKNOWN"
-	MessageTypeDebug          MessageType = "DEBUG"
-	MessageTypeDebugExternal  MessageType = "DEBUG_EXTERNAL"
-	MessageTypeError          MessageType = "ERROR"
-	MessageTypeHeading        MessageType = "HEADING"
-	MessageTypeWarning        MessageType = "WARNING"
-	MessageTypeServerTool     MessageType = "SERVER_TOOL"
-)
-
-func (e MessageType) ToPointer() *MessageType {
-	return &e
-}
-func (e *MessageType) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "UPDATE":
-		fallthrough
-	case "CONTENT":
-		fallthrough
-	case "CONTEXT":
-		fallthrough
-	case "CONTROL":
-		fallthrough
-	case "CONTROL_START":
-		fallthrough
-	case "CONTROL_FINISH":
-		fallthrough
-	case "CONTROL_CANCEL":
-		fallthrough
-	case "CONTROL_RETRY":
-		fallthrough
-	case "CONTROL_UNKNOWN":
-		fallthrough
-	case "DEBUG":
-		fallthrough
-	case "DEBUG_EXTERNAL":
-		fallthrough
-	case "ERROR":
-		fallthrough
-	case "HEADING":
-		fallthrough
-	case "WARNING":
-		fallthrough
-	case "SERVER_TOOL":
-		*e = MessageType(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for MessageType: %v", v)
-	}
-}
-
 // ChatMessage - A message that is rendered as one coherent unit with one given sender.
 type ChatMessage struct {
 	// Describes the agent that executes the request.
@@ -120,7 +54,7 @@ type ChatMessage struct {
 	MessageID *string `json:"messageId,omitempty"`
 	// Opaque tracking token generated server-side.
 	MessageTrackingToken *string `json:"messageTrackingToken,omitempty"`
-	// Semantically groups content of a certain type. It can be used for purposes such as differential UI treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
+	// Semantic type of a chat message.
 	MessageType *MessageType `default:"CONTENT" json:"messageType"`
 	// Signals there are additional response fragments incoming.
 	//

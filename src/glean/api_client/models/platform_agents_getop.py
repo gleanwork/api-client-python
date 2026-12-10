@@ -2,14 +2,34 @@
 # @generated-id: 606568a4c8fc
 
 from __future__ import annotations
-from glean.api_client.types import BaseModel
-from glean.api_client.utils import FieldMetadata, PathParamMetadata
-from typing_extensions import Annotated, TypedDict
+from enum import Enum
+from glean.api_client.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from glean.api_client.types.basemodel import current_filtered_dump
+from glean.api_client.utils import FieldMetadata, PathParamMetadata, QueryParamMetadata
+from pydantic import model_serializer
+from typing import Optional
+from typing_extensions import Annotated, NotRequired, TypedDict
+
+
+class PlatformAgentsGetState(str, Enum):
+    r"""Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary."""
+
+    PUBLISHED = "PUBLISHED"
+    DRAFT = "DRAFT"
 
 
 class PlatformAgentsGetRequestTypedDict(TypedDict):
     agent_id: str
     r"""ID of the agent to retrieve."""
+    state: NotRequired[PlatformAgentsGetState]
+    r"""Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary.
+
+    """
 
 
 class PlatformAgentsGetRequest(BaseModel):
@@ -17,3 +37,34 @@ class PlatformAgentsGetRequest(BaseModel):
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
     r"""ID of the agent to retrieve."""
+
+    state: Annotated[
+        Optional[PlatformAgentsGetState],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = PlatformAgentsGetState.PUBLISHED
+    r"""Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it exists and the caller can edit it, and otherwise the published version. Editors get a never-published agent's draft with either value. Has no effect when the response includes only the agent summary.
+
+    """
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["state"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
