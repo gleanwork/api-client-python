@@ -8,7 +8,7 @@ type ReminderRequest struct {
 	DocumentID string `json:"documentId"`
 	// The obfuscated id of the person this verification is assigned to.
 	Assignee *string `json:"assignee,omitempty"`
-	// Reminder for the next verifications in terms of days. For deletion, this will be omitted.
+	// Number of days from now until the reminder is due. When omitted or 0, the reminder is due immediately. Each request adds a new reminder and leaves existing reminders in place.
 	RemindInDays *int64 `json:"remindInDays,omitempty"`
 	// An optional free-text reason for the reminder. This is particularly useful when a reminder is used to ask for verification from another user (for example, "Duplicate", "Incomplete", "Incorrect").
 	Reason *string `json:"reason,omitempty"`

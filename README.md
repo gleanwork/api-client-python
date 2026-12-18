@@ -333,6 +333,11 @@ For more information on obtaining the appropriate token type, please contact you
 * [list](docs/sdks/clients/README.md#list) - List OAuth clients
 * [get](docs/sdks/clients/README.md#get) - Get an OAuth client
 
+### [Admin.Usage](docs/sdks/usage/README.md)
+
+* [get_pools](docs/sdks/usage/README.md#get_pools) - Get pooled budget settings and capacity
+* [update_pools](docs/sdks/usage/README.md#update_pools) - Update pooled budget modes, dedicated rankings, and default alerts
+
 ### [Agents](docs/sdks/agents/README.md)
 
 * [create](docs/sdks/agents/README.md#create) - Create agent

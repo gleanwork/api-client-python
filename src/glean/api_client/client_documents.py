@@ -110,7 +110,9 @@ class ClientDocuments(BaseSDK):
 
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.GetDocPermissionsResponse, http_res)
-        if utils.match_response(http_res, ["400", "401", "403", "429", "4XX"], "*"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "429", "4XX"], "*"
+        ):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.GleanError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -212,7 +214,9 @@ class ClientDocuments(BaseSDK):
 
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.GetDocPermissionsResponse, http_res)
-        if utils.match_response(http_res, ["400", "401", "403", "429", "4XX"], "*"):
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "429", "4XX"], "*"
+        ):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.GleanError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -452,7 +456,7 @@ class ClientDocuments(BaseSDK):
     ) -> models.GetDocumentsByFacetsResponse:
         r"""Read documents by facets
 
-        Read the documents including metadata (does not include enhanced metadata via `/documentmetadata`) macthing the given facet conditions.
+        Read documents matching the given facet conditions, including metadata but not the enhanced metadata available through `/documentmetadata`. Reading documents by facets must be enabled for your deployment.
 
         :param locale: The client's preferred locale in rfc5646 format (e.g. `en`, `ja`, `pt-BR`). If omitted, the `Accept-Language` will be used. If not present or not supported, defaults to the closest match or `en`.
         :param get_documents_by_facets_request: Information about facet conditions for documents to be retrieved.
@@ -564,7 +568,7 @@ class ClientDocuments(BaseSDK):
     ) -> models.GetDocumentsByFacetsResponse:
         r"""Read documents by facets
 
-        Read the documents including metadata (does not include enhanced metadata via `/documentmetadata`) macthing the given facet conditions.
+        Read documents matching the given facet conditions, including metadata but not the enhanced metadata available through `/documentmetadata`. Reading documents by facets must be enabled for your deployment.
 
         :param locale: The client's preferred locale in rfc5646 format (e.g. `en`, `ja`, `pt-BR`). If omitted, the `Accept-Language` will be used. If not present or not supported, defaults to the closest match or `en`.
         :param get_documents_by_facets_request: Information about facet conditions for documents to be retrieved.
@@ -765,7 +769,7 @@ class ClientDocuments(BaseSDK):
 
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.SummarizeResponse, http_res)
-        if utils.match_response(http_res, ["400", "401", "429", "4XX"], "*"):
+        if utils.match_response(http_res, ["400", "401", "404", "429", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.GleanError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -880,7 +884,7 @@ class ClientDocuments(BaseSDK):
 
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.SummarizeResponse, http_res)
-        if utils.match_response(http_res, ["400", "401", "429", "4XX"], "*"):
+        if utils.match_response(http_res, ["400", "401", "404", "429", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.GleanError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):

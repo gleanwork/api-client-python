@@ -17,7 +17,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class VerifyRequestAction(str, Enum):
-    r"""The verification action requested."""
+    r"""The verification action is case-insensitive and defaults to VERIFY when omitted."""
 
     VERIFY = "VERIFY"
     DEPRECATE = "DEPRECATE"
@@ -28,7 +28,7 @@ class VerifyRequestTypedDict(TypedDict):
     document_id: str
     r"""The document which is verified."""
     action: NotRequired[VerifyRequestAction]
-    r"""The verification action requested."""
+    r"""The verification action is case-insensitive and defaults to VERIFY when omitted."""
 
 
 class VerifyRequest(BaseModel):
@@ -36,7 +36,7 @@ class VerifyRequest(BaseModel):
     r"""The document which is verified."""
 
     action: Optional[VerifyRequestAction] = None
-    r"""The verification action requested."""
+    r"""The verification action is case-insensitive and defaults to VERIFY when omitted."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

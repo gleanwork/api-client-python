@@ -17,7 +17,7 @@ def test_triggers_platform_triggers_create():
         assert glean is not None
 
         res = glean.triggers.create(
-            preset_id="GITHUB_1",
+            preset_id="github.pull_request.review_requested",
             delivery={
                 "webhook_url": "https://example.com/webhook",
             },

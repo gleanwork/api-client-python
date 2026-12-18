@@ -2,8 +2,8 @@ openapi: 3.1.0
 info:
   version: "0.9.0"
   title: Glean API
-  x-source-commit-sha: c98627332a734a861dfa15b5fbc4354a9e0408da
-  x-open-api-commit-sha: dcf61a965ab547ef4e222989efc80066193790e8
+  x-source-commit-sha: 932271c6ae97ec7a37cf0b68a5a2d5095d055c30
+  x-open-api-commit-sha: c4488a97da9113583ea0915427a5e15a076d2952
   description: |
     # Introduction
     In addition to the data sources that Glean has built-in support for, Glean also provides a REST API that enables customers to put arbitrary content in the search index. This is useful, for example, for doing permissions-aware search over content in internal tools that reside on-prem as well as for searching over applications that Glean does not currently support first class. In addition these APIs allow the customer to push organization data (people info, organization structure etc) into Glean.
@@ -2313,6 +2313,112 @@ paths:
       x-speakeasy-name-override: updateSettings
       security:
         - APIToken: []
+  /api/admin/usage/pools:
+    get:
+      tags:
+        - Admin Usage
+      summary: Get pooled budget settings and capacity
+      description: |
+        Retrieve pooled-budget configuration, 100-pool cap usage, configured IdP group modes and dedicated priority rankings, pooled departments, and workspace-wide POOLED_BUDGET_DEFAULT alert thresholds. Requires admin.usage.limits:read and permission to read workspace billing; pooled budgets must be enabled for the workspace.
+      operationId: platform-admin-usage-pools-get
+      x-visibility: Public
+      x-glean-scopes:
+        legacy:
+          - ADMIN_USAGE
+        platform:
+          - admin.usage.limits:read
+      x-glean-release:
+        stage: beta
+        introduced: "2026-12-10"
+      responses:
+        "200":
+          description: Pooled budget settings and capacity.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformUsagePoolsResponse"
+        "400":
+          $ref: "#/components/responses/PlatformBadRequest"
+        "401":
+          $ref: "#/components/responses/PlatformUnauthorized"
+        "403":
+          $ref: "#/components/responses/PlatformForbidden"
+        "404":
+          $ref: "#/components/responses/PlatformNotFound"
+        "408":
+          $ref: "#/components/responses/PlatformRequestTimeout"
+        "429":
+          $ref: "#/components/responses/PlatformTooManyRequests"
+        "500":
+          $ref: "#/components/responses/PlatformInternalServerError"
+        "503":
+          $ref: "#/components/responses/PlatformServiceUnavailable"
+      x-speakeasy-group: admin.usage
+      x-speakeasy-name-override: getPools
+      security:
+        - APIToken: []
+    patch:
+      tags:
+        - Admin Usage
+      summary: Update pooled budget modes, dedicated rankings, and default alerts
+      description: |
+        Update pooled IdP group modes (VISIBILITY_ONLY, STANDARD, or DEDICATED), dedicated pool priority ordering, and workspace-wide POOLED_BUDGET_DEFAULT notification thresholds. When both idp_group_updates and dedicated_rankings are supplied, mode updates are applied before priority ranking updates. Adding STANDARD or DEDICATED IdP groups beyond the 100-pool cap returns 409 Conflict. Requires admin.usage.limits:write and permission to edit workspace billing; pooled budgets must be enabled for the workspace.
+      operationId: platform-admin-usage-pools-update
+      x-visibility: Public
+      x-glean-scopes:
+        legacy:
+          - ADMIN_USAGE
+        platform:
+          - admin.usage.limits:write
+      x-glean-release:
+        stage: beta
+        introduced: "2026-12-10"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlatformUpdateUsagePoolsRequest"
+            example:
+              idp_group_updates:
+                - idp_group_id: g1.T0tUQTplbmdpbmVlcmluZw
+                  mode: DEDICATED
+              dedicated_rankings:
+                - g1.T0tUQTplbmdpbmVlcmluZw
+              pooled_budget_default_actions:
+                - type: NOTIFY
+                  at_percent: 80
+      responses:
+        "200":
+          description: Updated pooled budget settings and capacity.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformUsagePoolsResponse"
+        "400":
+          $ref: "#/components/responses/PlatformBadRequest"
+        "401":
+          $ref: "#/components/responses/PlatformUnauthorized"
+        "403":
+          $ref: "#/components/responses/PlatformForbidden"
+        "404":
+          $ref: "#/components/responses/PlatformNotFound"
+        "408":
+          $ref: "#/components/responses/PlatformRequestTimeout"
+        "409":
+          $ref: "#/components/responses/PlatformConflict"
+        "413":
+          $ref: "#/components/responses/PlatformRequestTooLarge"
+        "429":
+          $ref: "#/components/responses/PlatformTooManyRequests"
+        "500":
+          $ref: "#/components/responses/PlatformInternalServerError"
+        "503":
+          $ref: "#/components/responses/PlatformServiceUnavailable"
+      x-speakeasy-group: admin.usage
+      x-speakeasy-name-override: updatePools
+      security:
+        - APIToken: []
   /api/admin/usage/limits:
     get:
       tags:
@@ -2349,7 +2455,7 @@ paths:
         - name: filters
           in: query
           description: |
-            JSON-encoded array of filters. Supported fields are client_id and target_type; only EQUALS is supported and is the default operator. Values within a filter are OR'd; filters are AND'd, including repeated fields. Client IDs are opaque, case-sensitive strings, matched exactly without trimming; whitespace-only values are invalid. Client filters include organization, default-user, and user policies, but exclude aggregate agent policies without a client_id. target_type values are ORGANIZATION, DEFAULT_USER, USER, DEFAULT_AGENT, and AGENT. URL-encode the JSON array as one filters query value.
+            JSON-encoded array of filters. Supported fields are client_id, target_type, allocation_mode, department_id, and idp_group_id; only EQUALS is supported and is the default operator. Values within a filter are OR'd; filters are AND'd, including repeated fields, except department_id and idp_group_id cannot be combined in one list request. Client IDs are opaque, case-sensitive strings, matched exactly without trimming; whitespace-only values are invalid. Client filters include organization, default-user, user, department, and IdP-group policies, but exclude aggregate agent policies without a client_id. target_type values are ORGANIZATION, DEFAULT_USER, USER, DEFAULT_AGENT, AGENT, DEPARTMENT, and IDP_GROUP. allocation_mode values are SHARED_POOL and PER_MEMBER. New shared pools (DEPARTMENT and IDP_GROUP with allocation_mode SHARED_POOL) are subject to a 100-pool admission cap in the workspace's active grouping mode (existing workspaces above 100 may still return all saved pools), and may be enumerated with filters or narrowed by department_id or idp_group_id. URL-encode the JSON array as one filters query value.
           content:
             application/json:
               schema:
@@ -2364,7 +2470,8 @@ paths:
                   properties:
                     field:
                       type: string
-                      description: Field to match; client_id or target_type.
+                      description: |
+                        Field to match; client_id, target_type, allocation_mode, department_id, or idp_group_id.
                     values:
                       type: array
                       minItems: 1
@@ -2418,7 +2525,7 @@ paths:
         - Admin Usage
       summary: Upsert a usage limit
       description: |
-        Create or replace a single usage limit by its natural key. Always returns 200 with the normalized limit. A USER target may be identified by user_id or email; an unknown user returns 404. Requires admin.usage.limits:write and permission to edit workspace billing. Personal usage grants do not allow limit changes.
+        Create or replace a single usage limit by its natural key. Always returns 200 with the normalized limit. A USER target may be identified by user_id or email; an unknown user returns 404. DEPARTMENT (department_id) and IDP_GROUP (idp_group_id) targets accept FINITE SHARED_POOL limits for a concrete client_id matching the workspace's active user grouping mode. New shared pools are subject to a 100-pool admission cap in the active grouping mode (saved department pools in department mode, or Standard and Dedicated IdP groups in IdP-group mode; multiple clients on the same group count as one pool). Updating or adding a client to an already pooled group is allowed even when a workspace already exceeds 100 saved pools; introducing a new pool beyond 100 or targeting an inactive grouping mode returns 409 conflict. Upserting an IDP_GROUP SHARED_POOL limit activates the group in STANDARD pool mode when it is not already pooled. Requires admin.usage.limits:write and permission to edit workspace billing. Personal usage grants do not allow limit changes.
       operationId: platform-admin-usage-limits-upsert
       x-visibility: Public
       x-glean-scopes:
@@ -2464,6 +2571,8 @@ paths:
           $ref: "#/components/responses/PlatformNotFound"
         "408":
           $ref: "#/components/responses/PlatformRequestTimeout"
+        "409":
+          $ref: "#/components/responses/PlatformConflict"
         "413":
           $ref: "#/components/responses/PlatformRequestTooLarge"
         "429":
@@ -2482,7 +2591,7 @@ paths:
         - Admin Usage
       summary: Reset a usage limit
       description: |
-        Remove a configured usage limit matching (target, period) without clearing measured usage. A USER target may be identified by user_id or email, including a user no longer in the directory. Requires admin.usage.limits:write and permission to edit workspace billing.
+        Remove a configured usage limit matching (target, period) without clearing measured usage. A USER target may be identified by user_id or email, including a user no longer in the directory.         DEPARTMENT and IDP_GROUP targets require allocation_mode (SHARED_POOL) and may target groups no longer present in the directory or active grouping mode. Removing a SHARED_POOL limit on an IdP group removes only the limit rule without auto-clearing STANDARD billing-group mode; pool slots are managed via /api/admin/usage/pools. Requires admin.usage.limits:write and permission to edit workspace billing.
       operationId: platform-admin-usage-limits-reset
       x-visibility: Public
       x-glean-scopes:
@@ -2541,7 +2650,7 @@ paths:
         - Admin Usage
       summary: Apply usage limit policies
       description: |
-        Apply one or more usage limit policy changes atomically. This action sets policy by natural key; it does not create addressable resources or return resource locations. Every change succeeds or none are applied. USER targets may be identified by user_id or email; each resolves to the canonical user_id before duplicate natural keys are checked. Requires admin.usage.limits:write and permission to edit workspace billing.
+        Apply one or more usage limit policy changes atomically. This action sets policy by natural key; it does not create addressable resources or return resource locations. Every change succeeds or none are applied. USER targets may be identified by user_id or email; each resolves to the canonical user_id before duplicate natural keys are checked. DEPARTMENT and IDP_GROUP SHARED_POOL entries are subject to the active grouping mode's 100-pool admission cap (saved department pools in department mode, or Standard and Dedicated IdP groups in IdP-group mode); distinct pooled groups are deduplicated across the batch, existing pooled groups may still be updated or given additional clients even when a workspace already exceeds 100 saved pools, and introducing a new pool beyond 100 or targeting an inactive grouping mode rejects the entire batch with 409 conflict. Requires admin.usage.limits:write and permission to edit workspace billing.
       operationId: platform-admin-usage-limits-batch
       x-visibility: Public
       x-glean-scopes:
@@ -2603,6 +2712,8 @@ paths:
           $ref: "#/components/responses/PlatformNotFound"
         "408":
           $ref: "#/components/responses/PlatformRequestTimeout"
+        "409":
+          $ref: "#/components/responses/PlatformConflict"
         "413":
           $ref: "#/components/responses/PlatformRequestTooLarge"
         "429":
@@ -2621,7 +2732,7 @@ paths:
         - Usage
       summary: Search measured usage
       description: |
-        Search delayed measured spend, not live enforcement counters or invoices. Principal filters select the scope; there is no target. With no user_id or agent_id filter, the scope is the authenticated user. A single-value EQUALS user_id filter must name the caller. A single-value EQUALS agent_id filter, with no user_id filter, must name a top-level agent the caller can currently edit, including disabled agents, and measures that agent. Any other principal filter needs an organization read, so like other-user, subagent, and principal-dimension requests it is accepted structurally but returns 403 insufficient_permissions. Unknown product and feature values remain in OTHER; absent attribution remains null. Results, totals, and cursor pages share one pinned read snapshot. Totals cover observed stored rows, not certified exports or verified absent usage. AGENT uses app-compatible best-effort recorded top-agent/root attribution and same-run AGENT/LLM_CALL events, not complete run lineage. Source freshness and earliest historical coverage are null when unsupported. Usage billed in GCU on full-consumption plans isn't reported yet and is excluded from results and totals. A month whose source rows exceed 200,000 at the day and user detail the query needs, or whose source read exceeds its size, billed-byte or 30-second limit, returns 422 unprocessable_query; use a coarser granularity, fewer dimensions, or a shorter range.
+        Search delayed measured spend, not live enforcement counters or invoices. Principal filters select the scope; there is no target. With no user_id or agent_id filter, the scope is the authenticated user. A single-value EQUALS user_id filter must name the caller. A single-value EQUALS agent_id filter, with no user_id filter, must name a top-level agent the caller can currently edit, including disabled agents, and measures that agent. Any other principal filter needs an organization read, so like other-user, subagent, and principal-dimension requests it is accepted structurally but returns 403 insufficient_permissions. Unknown product and feature values remain in OTHER; absent attribution remains null. Results, totals, and cursor pages share one read time. Each month is read once and reused across pages, so months read at different times can differ by rows exported late with a timestamp before the read time. Totals cover observed stored rows, not certified exports or verified absent usage. AGENT uses app-compatible best-effort recorded top-agent/root attribution and same-run AGENT/LLM_CALL events, not complete run lineage. Source freshness and earliest historical coverage are null when unsupported. Usage billed in GCU on full-consumption plans isn't reported yet and is excluded from results and totals. A month whose source rows exceed 200,000 at the day and user detail the query needs, or whose source read exceeds its size, billed-byte or 30-second limit, returns 422 unprocessable_query; use a coarser granularity, fewer dimensions, or a shorter range.
       operationId: platform-usage-search
       x-visibility: Public
       x-glean-scopes:
@@ -5456,7 +5567,7 @@ paths:
         x-exportParamName: Request
       responses:
         "200":
-          description: OK
+          description: OK. A non-streaming request returns a single `application/json` ChatResponse. A streaming request returns `text/plain` with one ChatResponse JSON object per line.
           content:
             application/json:
               schema:
@@ -5465,6 +5576,14 @@ paths:
                 defaultExample:
                   value:
                     messages:
+                      - author: GLEAN_AI
+                        messageType: CONTENT
+                        hasMoreFragments: false
+                        agentConfig:
+                          agent: DEFAULT
+                          mode: DEFAULT
+                        fragments:
+                          - text: There are no holidays!
                       - author: GLEAN_AI
                         messageType: CONTENT
                         hasMoreFragments: false
@@ -5719,7 +5838,7 @@ paths:
     post:
       operationId: getchatapplication
       summary: Gets the metadata for a custom Chat application
-      description: Gets the Chat application details for the specified application ID.
+      description: Gets the Chat application details for the specified application ID. After migration to agents, this endpoint returns 404. Use the Agents API to look up agents instead.
       tags:
         - Chat
       security:
@@ -5747,6 +5866,8 @@ paths:
           description: Not Authorized
         "403":
           description: Forbidden
+        "404":
+          description: The Chat application was not found or Chat applications have been migrated to agents.
       x-visibility: Public
       x-glean-release:
         stage: ga
@@ -6019,12 +6140,14 @@ paths:
                 $ref: '#/components/schemas/Agent'
         "400":
           description: Bad request
+        "401":
+          description: Not Authorized
         "403":
           description: Forbidden
         "404":
           description: Not Found
           content:
-            application/json:
+            text/plain:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         "500":
@@ -6117,12 +6240,14 @@ paths:
                 $ref: '#/components/schemas/AgentSchemas'
         "400":
           description: Bad request
+        "401":
+          description: Not Authorized
         "403":
           description: Forbidden
         "404":
           description: Not Found
           content:
-            application/json:
+            text/plain:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         "422":
@@ -6221,6 +6346,8 @@ paths:
                 $ref: '#/components/schemas/SearchAgentsResponse'
         "400":
           description: Bad request
+        "401":
+          description: Not Authorized
         "403":
           description: Forbidden
         "404":
@@ -6290,12 +6417,14 @@ paths:
                   data: {"messages":[{"role":"GLEAN_AI","content":[{"text":" your","type":"text"}]}]}
         "400":
           description: Bad request
+        "401":
+          description: Not Authorized
         "403":
           description: Forbidden
         "404":
           description: Not Found
           content:
-            application/json:
+            text/plain:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         "409":
@@ -6348,6 +6477,8 @@ paths:
                 $ref: '#/components/schemas/AgentRunWaitResponse'
         "400":
           description: Bad request
+        "401":
+          description: Not Authorized
         "403":
           description: Forbidden
         "404":
@@ -6726,6 +6857,8 @@ paths:
           description: Not Authorized
         "403":
           description: Forbidden
+        "404":
+          description: Not Found
         "429":
           description: Too Many Requests
       x-visibility: Public
@@ -6776,7 +6909,7 @@ paths:
     post:
       operationId: getdocumentsbyfacets
       summary: Read documents by facets
-      description: Read the documents including metadata (does not include enhanced metadata via `/documentmetadata`) macthing the given facet conditions.
+      description: Read documents matching the given facet conditions, including metadata but not the enhanced metadata available through `/documentmetadata`. Reading documents by facets must be enabled for your deployment.
       tags:
         - Documents
       security:
@@ -6797,7 +6930,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/GetDocumentsByFacetsResponse'
         "400":
-          description: Invalid request
+          description: Invalid request or reading documents by facets is not enabled for this deployment.
         "401":
           description: Not Authorized
         "404":
@@ -6916,6 +7049,8 @@ paths:
           description: Invalid request
         "401":
           description: Not Authorized
+        "403":
+          description: Forbidden
         "429":
           description: Too Many Requests
       x-visibility: Public
@@ -6954,6 +7089,10 @@ paths:
           description: Invalid request
         "401":
           description: Not Authorized
+        "403":
+          description: Forbidden
+        "404":
+          description: Not Found
         "429":
           description: Too Many Requests
       x-visibility: Public
@@ -7494,6 +7633,8 @@ paths:
           description: Invalid request
         "401":
           description: Not Authorized
+        "403":
+          description: Forbidden
         "429":
           description: Too Many Requests
       x-visibility: Public
@@ -7608,6 +7749,8 @@ paths:
           description: Invalid request
         "401":
           description: Not Authorized
+        "403":
+          description: Forbidden
         "429":
           description: Too Many Requests
       x-visibility: Public
@@ -7646,6 +7789,8 @@ paths:
           description: Invalid request
         "401":
           description: Not Authorized
+        "404":
+          description: Not Found
         "429":
           description: Too Many Requests
       x-visibility: Public
@@ -7772,6 +7917,7 @@ paths:
       x-speakeasy-group: client.verification
   /rest/api/v1/tools/list:
     get:
+      operationId: get_/rest/api/v1/tools/list
       summary: List available tools
       description: Returns a filtered set of available tools based on optional tool name parameters. If no filters are provided, all available tools are returned.
       tags:
@@ -7812,6 +7958,7 @@ paths:
       x-speakeasy-group: client.tools
   /rest/api/v1/tools/call:
     post:
+      operationId: post_/rest/api/v1/tools/call
       summary: Execute the specified tool
       description: Execute the specified tool with provided parameters
       tags:
@@ -11011,8 +11158,10 @@ components:
         - token_limit_exceeded
         - conflict
         - gone
+        - precondition_failed
         - unprocessable_query
         - tools_unauthorized
+        - precondition_required
         - rate_limit_exceeded
         - internal_error
         - service_unavailable
@@ -11074,12 +11223,18 @@ components:
         gone:
           status: 410
           title: Gone
+        precondition_failed:
+          status: 412
+          title: Precondition Failed
         unprocessable_query:
           status: 422
           title: Unprocessable Query
         tools_unauthorized:
           status: 422
           title: Tools Unauthorized
+        precondition_required:
+          status: 428
+          title: Precondition Required
         rate_limit_exceeded:
           status: 429
           title: Rate Limit Exceeded
@@ -12113,6 +12268,54 @@ components:
         - HIGH
         - XHIGH
         - MAX
+    PlatformChatTextFormat:
+      type: object
+      additionalProperties: false
+      description: Unconstrained plain-text assistant output.
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          description: Discriminator. Must be TEXT.
+          enum:
+            - TEXT
+    PlatformChatJsonSchemaFormat:
+      type: object
+      additionalProperties: false
+      description: |
+        Constrains the assistant response to a caller-supplied JSON Schema. Glean validates every answer against the schema and returns 422 at `/text/format` when the answer does not match or the turn ends without one. That 422 does not return a conversation ID. The schema must have root `type: object` and be at most 64 KB when serialized, with schema objects nested at most 8 levels deep. Supported keywords: `type`, `properties`, `required`, `description`, `title`, `enum`, `const`, `items`, `additionalProperties`, `anyOf`, `oneOf`, `allOf`, `minimum`, `maximum`, `minLength`, `maxLength`, `minItems`, `maxItems`, `pattern`, `uniqueItems`, `default`, `nullable`. `nullable` follows OpenAPI 3.0: `nullable: true` lets a schema with a `type` also accept `null`, it must be false on the root schema, and an `enum` or `const` must list `null` itself to accept it. Numbers keep their text in the answer, every keyword compares them as exact decimals, and an answer with a number outside the 64-bit float range does not match. Models read schema numbers as 64-bit floats, so a schema number must keep its value as one: `0.1` is accepted, while `0.1000000000000000001`, which becomes `0.1`, is rejected with 400 at `/text/format/schema`. Some models can only return the properties a schema declares. For those models: `additionalProperties` must be false or unset; an object must declare `properties`; every `required` name and every key of an object `const` or `enum` must be declared; each value must be described by one object schema and one `items` schema, so merge `allOf` copies and do not put properties on both a schema and its `anyOf` or `oneOf` entries; a union must sit in a property, not on a schema that sets `type: object`; and an array with `uniqueItems` and `minItems` of 2 or more must not have `items` of `type: object` (not nullable) whose properties are all required and each fixed to one `const` or one-value `enum`, since such items can only take one value. Otherwise the request is rejected with 400 at the offending location under `/text/format/schema`. `uniqueItems` is otherwise checked on the answer and is not enforced during generation. For a `oneOf`, make its alternatives disjoint by `type` or by a required property with a distinct `const` or `enum` value (or use `anyOf`) so generated answers do not match multiple branches and fail validation with 422. A schema outside this dialect is rejected with 400 at `/text/format/schema`.
+      required:
+        - type
+        - name
+        - schema
+      properties:
+        type:
+          type: string
+          description: Discriminator. Must be JSON_SCHEMA.
+          enum:
+            - JSON_SCHEMA
+        name:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: ^[a-zA-Z0-9_-]+$
+          description: A stable identifier for the schema.
+        description:
+          type: string
+          maxLength: 1024
+          description: An optional human-readable description of the schema.
+        schema:
+          type: object
+          additionalProperties: true
+          description: |
+            A JSON Schema object describing the desired output shape. Object properties are sent to the model in alphabetical order, so callers who need a field generated first (such as reasoning before an answer) should name the fields to match.
+          x-go-type: json.RawMessage
+        strict:
+          type: boolean
+          default: true
+          description: |
+            A hint that asks the provider to constrain generation strictly to the schema, where the provider supports it. It does not change Glean's validation of the answer.
     PlatformChatCreateRequest:
       type: object
       additionalProperties: false
@@ -12162,6 +12365,21 @@ components:
             introduced: "2026-10-07"
           allOf:
             - $ref: "#/components/schemas/PlatformReasoningEffort"
+        text:
+          type: object
+          additionalProperties: false
+          description: |
+            Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the response is constrained to the supplied JSON schema and returned in `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected at `/text/format`. Structured output is not supported when `stream` is true.
+          x-glean-release:
+            stage: beta
+            introduced: "2026-11-06"
+          properties:
+            format:
+              description: |
+                Output format for the assistant text. TEXT is unconstrained. JSON_SCHEMA constrains the response to the supplied schema.
+              oneOf:
+                - $ref: "#/components/schemas/PlatformChatTextFormat"
+                - $ref: "#/components/schemas/PlatformChatJsonSchemaFormat"
     PlatformChatStreamResponseId:
       type: string
       minLength: 1
@@ -12181,6 +12399,17 @@ components:
             - OUTPUT_TEXT
         text:
           type: string
+        structured_output:
+          type:
+            - object
+            - "null"
+          description: |
+            Parsed and validated JSON object when structured output was requested. Present only when the request included `text.format.type: JSON_SCHEMA`. `text` holds the same answer with the model's whitespace, and annotation offsets index into `text`.
+          x-go-type: json.RawMessage
+          x-go-type-skip-optional-pointer: true
+          x-glean-release:
+            stage: beta
+            introduced: "2026-11-06"
         annotations:
           type: array
           items:
@@ -12513,6 +12742,13 @@ components:
       required:
         - reasoning_efforts
       properties:
+        structured_output:
+          type: boolean
+          description: |
+            Present and true when `POST /api/chat` accepts a `JSON_SCHEMA` text format with this model for the caller; omitted otherwise. It carries no schema limits. A deployment change, or an experiment that changes the model, provider, or route for a turn, can still reject a schema at `/text/format`.
+          x-glean-release:
+            stage: beta
+            introduced: "2026-11-06"
         reasoning_efforts:
           type: array
           description: |
@@ -13575,6 +13811,209 @@ components:
         limit_increase_requests:
           $ref: "#/components/schemas/PlatformLimitIncreaseRequestSettings"
           description: Settings that govern usage limit increase requests.
+    PlatformUsagePoolGroupingMode:
+      type: string
+      enum:
+        - DEPARTMENT
+        - IDP_GROUP
+      x-enum-varnames:
+        - UsagePoolGroupingModeDepartment
+        - UsagePoolGroupingModeIdpGroup
+      description: Active workspace user-grouping mode for pooled budgets.
+    PlatformUsagePoolCapacity:
+      type: object
+      additionalProperties: false
+      description: Shared-pool capacity usage against the workspace cap.
+      required:
+        - used_count
+        - max_count
+      properties:
+        used_count:
+          type: integer
+          minimum: 0
+          description: |
+            Number of pools currently counting toward the workspace cap (STANDARD and DEDICATED IdP groups in IDP_GROUP mode, or distinct pooled departments in DEPARTMENT mode).
+        max_count:
+          type: integer
+          minimum: 1
+          description: Maximum number of shared pools allowed for new pool creation (100).
+    PlatformIdpGroupId:
+      type: string
+      minLength: 1
+      description: |
+        Opaque IdP group ID. The same group always gets the same ID. Callers must not parse or build it.
+    PlatformUsagePoolMode:
+      type: string
+      enum:
+        - VISIBILITY_ONLY
+        - STANDARD
+        - DEDICATED
+      x-enum-varnames:
+        - UsagePoolModeVisibilityOnly
+        - UsagePoolModeStandard
+        - UsagePoolModeDedicated
+      description: |
+        Pooled-budget mode of a configured IdP billing group. VISIBILITY_ONLY lists the group without enforcing a pooled limit or consuming a 100-pool cap slot. STANDARD and DEDICATED count toward the workspace 100-pool cap.
+    PlatformUsageIdpGroupPool:
+      type: object
+      additionalProperties: false
+      description: A configured IdP billing group and its pooled-budget mode.
+      required:
+        - idp_group_id
+        - mode
+      properties:
+        idp_group_id:
+          $ref: "#/components/schemas/PlatformIdpGroupId"
+          description: Opaque IdP group identifier.
+        mode:
+          $ref: "#/components/schemas/PlatformUsagePoolMode"
+          description: Pooled-budget mode of this IdP group.
+        dedicated_rank:
+          type: integer
+          minimum: 1
+          description: |
+            1-based priority rank among DEDICATED groups (lower values have higher priority). Present only when mode is DEDICATED.
+    PlatformDepartmentId:
+      type: string
+      minLength: 1
+      description: |
+        Opaque department ID. The users and departments APIs return the same ID for the same department. A renamed department gets a new ID.
+    PlatformUsageDepartmentPool:
+      type: object
+      additionalProperties: false
+      description: A department with at least one configured pooled budget rule.
+      required:
+        - department_id
+      properties:
+        department_id:
+          $ref: "#/components/schemas/PlatformDepartmentId"
+          description: Opaque department identifier.
+    PlatformUsagePoolNotifyActionType:
+      type: string
+      enum:
+        - NOTIFY
+      x-enum-varnames:
+        - UsagePoolNotifyActionTypeNotify
+      description: Notification action kind for workspace-wide pooled budget alerts.
+    PlatformUsagePoolNotifyAction:
+      type: object
+      additionalProperties: false
+      description: Workspace-wide pooled budget notification threshold.
+      required:
+        - type
+        - at_percent
+      properties:
+        type:
+          $ref: "#/components/schemas/PlatformUsagePoolNotifyActionType"
+          description: Action kind (NOTIFY).
+        at_percent:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 100
+          description: Integer usage percentage in (0, 100] that triggers admin alerts.
+    PlatformUsagePoolsResource:
+      type: object
+      additionalProperties: false
+      description: Pooled budget settings, capacity, and default alert thresholds.
+      required:
+        - grouping_mode
+        - capacity
+        - idp_groups
+        - departments
+      properties:
+        grouping_mode:
+          $ref: "#/components/schemas/PlatformUsagePoolGroupingMode"
+          description: Active workspace user-grouping mode.
+        capacity:
+          $ref: "#/components/schemas/PlatformUsagePoolCapacity"
+          description: Shared-pool usage against the workspace 100-pool cap.
+        idp_groups:
+          type: array
+          maxItems: 1000
+          description: |
+            Configured IdP billing groups for the workspace permission-groups datasource when grouping_mode is IDP_GROUP; empty otherwise. DEDICATED groups appear in priority rank order.
+          items:
+            $ref: "#/components/schemas/PlatformUsageIdpGroupPool"
+        departments:
+          type: array
+          maxItems: 1000
+          description: |
+            Departments with pooled budget rules when grouping_mode is DEPARTMENT; empty otherwise.
+          items:
+            $ref: "#/components/schemas/PlatformUsageDepartmentPool"
+        pooled_budget_default_actions:
+          type: array
+          maxItems: 20
+          description: |
+            Workspace-wide POOLED_BUDGET_DEFAULT notification thresholds applied to pooled budgets, sorted ascending by at_percent.
+          items:
+            $ref: "#/components/schemas/PlatformUsagePoolNotifyAction"
+    PlatformUsagePoolsResponse:
+      type: object
+      additionalProperties: false
+      description: Response envelope for pooled budget settings operations.
+      required:
+        - usage_pools
+        - request_id
+      properties:
+        usage_pools:
+          $ref: "#/components/schemas/PlatformUsagePoolsResource"
+          description: Current workspace pooled budget settings and capacity.
+        request_id:
+          type: string
+          maxLength: 256
+          description: Server-assigned request identifier.
+    PlatformUsageIdpGroupPoolUpdate:
+      type: object
+      additionalProperties: false
+      description: Desired pooled-budget mode for an IdP group.
+      required:
+        - idp_group_id
+        - mode
+      properties:
+        idp_group_id:
+          $ref: "#/components/schemas/PlatformIdpGroupId"
+          description: Opaque IdP group identifier.
+        mode:
+          $ref: "#/components/schemas/PlatformUsagePoolMode"
+          description: |
+            Target pooled-budget mode. Setting DEDICATED appends a newly dedicated group after existing dedicated rankings. Setting VISIBILITY_ONLY clears pooled mode and frees a 100-pool cap slot.
+    PlatformUpdateUsagePoolsRequest:
+      type: object
+      additionalProperties: false
+      description: |
+        Partial update for pooled budget settings. Supply at least one of idp_group_updates, dedicated_rankings, or pooled_budget_default_actions.
+      properties:
+        idp_group_updates:
+          type: array
+          minItems: 1
+          maxItems: 100
+          description: |
+            IdP group pooled-budget mode updates. Requires active IDP_GROUP grouping mode.
+          items:
+            $ref: "#/components/schemas/PlatformUsageIdpGroupPoolUpdate"
+        dedicated_rankings:
+          type: array
+          maxItems: 100
+          description: |
+            Complete ordered list of DEDICATED IdP group IDs from rank 1 (highest priority) to rank N. Must list every DEDICATED group in the current permission-groups datasource exactly once (after any idp_group_updates in this request). Requires active IDP_GROUP grouping mode.
+          items:
+            $ref: "#/components/schemas/PlatformIdpGroupId"
+        pooled_budget_default_actions:
+          type: array
+          maxItems: 20
+          description: |
+            Replaces the workspace-wide POOLED_BUDGET_DEFAULT alert thresholds. Pass an empty array to clear all pooled default alerts; omit to leave unchanged.
+          items:
+            $ref: "#/components/schemas/PlatformUsagePoolNotifyAction"
+      anyOf:
+        - required:
+            - idp_group_updates
+        - required:
+            - dedicated_rankings
+        - required:
+            - pooled_budget_default_actions
     PlatformUsageTargetType:
       type: string
       description: Kind of governed population or inherited policy source.
@@ -13592,20 +14031,20 @@ components:
         DEFAULT_AGENT: Default aggregate limit applied to agents without an agent-specific limit.
         USER: Limit for one user, identified by canonical user ID or email, and the selected spend client.
         AGENT: Aggregate limit for one canonical agent ID, independent of spend client.
-        IDP_GROUP: Response-only source of an inherited per-user IdP-group limit.
-        DEPARTMENT: Response-only source of an inherited per-user department limit.
+        IDP_GROUP: Shared pooled or inherited per-user IdP-group limit for the selected spend client.
+        DEPARTMENT: Shared pooled or inherited per-user department limit for the selected spend client.
       x-speakeasy-enum-descriptions:
         ORGANIZATION: Shared limit across the organization for the selected spend client.
         DEFAULT_USER: Default per-user limit for the selected spend client.
         DEFAULT_AGENT: Default aggregate limit applied to agents without an agent-specific limit.
         USER: Limit for one user, identified by canonical user ID or email, and the selected spend client.
         AGENT: Aggregate limit for one canonical agent ID, independent of spend client.
-        IDP_GROUP: Response-only source of an inherited per-user IdP-group limit.
-        DEPARTMENT: Response-only source of an inherited per-user department limit.
+        IDP_GROUP: Shared pooled or inherited per-user IdP-group limit for the selected spend client.
+        DEPARTMENT: Shared pooled or inherited per-user department limit for the selected spend client.
     PlatformUsageTarget:
       type: object
       description: |
-        Population governed by a usage limit. A target identifies policy, not access. Administrative operations require their dedicated scope and billing permissions. Non-admin evaluation accepts the authenticated USER or an AGENT the caller currently has permission to edit. Billing permission does not widen this route. Organization and user limits are scoped to a spend client; agent limits remain aggregate. Subagents cannot be configured or evaluated independently because nested spend can be attributed to the top-level agent. Reset can still remove existing subagent rules. A USER target is identified by user_id, email, or both; email is resolved to the canonical user_id, which responses always return.
+        Population governed by a usage limit. A target identifies policy, not access. Administrative operations require their dedicated scope and billing permissions. Non-admin evaluation accepts the authenticated USER or an AGENT the caller currently has permission to edit. Billing permission does not widen this route. Organization, user, department, and IdP-group limits are scoped to a spend client; agent limits remain aggregate. Subagents cannot be configured or evaluated independently because nested spend can be attributed to the top-level agent. Reset can still remove existing subagent rules. A USER target is identified by user_id, email, or both; email is resolved to the canonical user_id, which responses always return. DEPARTMENT requires department_id and IDP_GROUP requires idp_group_id, both with a concrete client_id.
       additionalProperties: false
       required:
         - type
@@ -13627,7 +14066,7 @@ components:
                   - __deleted_clients__
               - pattern: "^[ \\t-\\r\N   - \L\P  　]*$"
           description: |
-            Opaque, case-sensitive spend-client ID, such as glean or an external gateway spend-client ID. Case and leading or trailing padding are preserved exactly; this is not inferred from the authenticating OAuth application, prefixed, or normalized. Empty and whitespace-only IDs (including Unicode whitespace), synthetic UI aggregation IDs, and control characters are invalid. Unknown IDs are valid and can have no applicable configured policies. Required for ORGANIZATION, DEFAULT_USER, and USER configurations; forbidden for configured aggregate DEFAULT_AGENT and AGENT policies. Evaluation always requires a concrete client, including for agents. The reserved * client is valid only for the Phase 1 DEFAULT_USER actions-only premium policy, not a cross-client budget or evaluation client. Omission never selects Glean or acts as a wildcard.
+            Opaque, case-sensitive spend-client ID, such as glean or an external gateway spend-client ID. Case and leading or trailing padding are preserved exactly; this is not inferred from the authenticating OAuth application, prefixed, or normalized. Empty and whitespace-only IDs (including Unicode whitespace), synthetic UI aggregation IDs, and control characters are invalid. Unknown IDs are valid and can have no applicable configured policies. Required for ORGANIZATION, DEFAULT_USER, USER, DEPARTMENT, and IDP_GROUP configurations; forbidden for configured aggregate DEFAULT_AGENT and AGENT policies. Evaluation always requires a concrete client, including for agents. For DEPARTMENT and IDP_GROUP writes, client_id must contain no whitespace and be at most 256 characters. The reserved * client is valid only for the Phase 1 DEFAULT_USER actions-only premium policy, not a cross-client budget or evaluation client. Omission never selects Glean or acts as a wildcard.
         user_id:
           type: string
           minLength: 1
@@ -13649,8 +14088,72 @@ components:
           minLength: 1
           maxLength: 512
           description: Canonical agent ID; required only when type is AGENT.
+        department_id:
+          $ref: "#/components/schemas/PlatformDepartmentId"
+          x-glean-release:
+            stage: beta
+            introduced: "2026-12-10"
+          description: Opaque department ID; required only when type is DEPARTMENT.
+        idp_group_id:
+          $ref: "#/components/schemas/PlatformIdpGroupId"
+          x-glean-release:
+            stage: beta
+            introduced: "2026-12-10"
+          description: Opaque IdP group ID; required only when type is IDP_GROUP.
       allOf:
         - oneOf:
+            - not:
+                required:
+                  - department_id
+            - required:
+                - department_id
+              properties:
+                type:
+                  description: Department selector.
+                  enum:
+                    - DEPARTMENT
+        - oneOf:
+            - not:
+                required:
+                  - idp_group_id
+            - required:
+                - idp_group_id
+              properties:
+                type:
+                  description: IdP group selector.
+                  enum:
+                    - IDP_GROUP
+        - oneOf:
+            - required:
+                - department_id
+              properties:
+                type:
+                  description: Department target.
+                  enum:
+                    - DEPARTMENT
+              not:
+                anyOf:
+                  - required:
+                      - user_id
+                  - required:
+                      - email
+                  - required:
+                      - agent_id
+            - required:
+                - idp_group_id
+              properties:
+                type:
+                  description: IdP group target.
+                  enum:
+                    - IDP_GROUP
+              not:
+                anyOf:
+                  - required:
+                      - user_id
+                  - required:
+                      - email
+                  - required:
+                      - agent_id
             - anyOf:
                 - required:
                     - user_id
@@ -13862,7 +14365,7 @@ components:
     PlatformUsageLimit:
       type: object
       description: |
-        A configured usage limit. Ordinary limits require value and their existing allocation mode. Phase 1 exposes the workspace premium policy only at DEFAULT_USER with client_id *. That key forbids value and allocation_mode and requires actions, containing zero or one RESTRICT_MODELS action. Ordinary actions-only policies, per-rule model restrictions, model targets, usage filters, daily windows, and restricted continuation are not supported.
+        A configured usage limit. Ordinary limits require value and their existing allocation mode. DEPARTMENT and IDP_GROUP policies require a concrete client_id and allocation_mode (SHARED_POOL for pooled budgets; PER_MEMBER for per-member group policies). Phase 1 exposes the workspace premium policy only at DEFAULT_USER with client_id *. That key forbids value and allocation_mode and requires actions, containing zero or one RESTRICT_MODELS action. Ordinary actions-only policies, per-rule model restrictions, model targets, usage filters, daily windows, and restricted continuation are not supported.
       additionalProperties: false
       required:
         - target
@@ -13880,7 +14383,7 @@ components:
         allocation_mode:
           $ref: "#/components/schemas/PlatformAllocationMode"
           description: |
-            SHARED_POOL for ORGANIZATION and PER_MEMBER for ordinary DEFAULT_USER and DEFAULT_AGENT. Forbidden for USER, AGENT, and DEFAULT_USER/*.
+            SHARED_POOL for ORGANIZATION, PER_MEMBER for ordinary DEFAULT_USER and DEFAULT_AGENT, and SHARED_POOL or PER_MEMBER for DEPARTMENT and IDP_GROUP. Forbidden for USER, AGENT, and DEFAULT_USER/*.
         value:
           $ref: "#/components/schemas/PlatformUsageLimitValue"
           description: Required for ordinary limits; forbidden for DEFAULT_USER/*.
@@ -13996,6 +14499,22 @@ components:
               not:
                 required:
                   - allocation_mode
+            - required:
+                - allocation_mode
+              properties:
+                target:
+                  description: Department or IdP-group policy.
+                  properties:
+                    type:
+                      description: Department or IdP-group population.
+                      enum:
+                        - DEPARTMENT
+                        - IDP_GROUP
+                allocation_mode:
+                  description: Shared pooled or per-member group budget.
+                  enum:
+                    - SHARED_POOL
+                    - PER_MEMBER
         - oneOf:
             - properties:
                 target:
@@ -14009,6 +14528,8 @@ components:
                         - ORGANIZATION
                         - DEFAULT_USER
                         - USER
+                        - DEPARTMENT
+                        - IDP_GROUP
             - properties:
                 target:
                   description: Aggregate agent policy.
@@ -14051,9 +14572,59 @@ components:
       type: object
       x-go-type: UsageLimit
       description: |
-        Usage limit assignment with bounds for new actions and model allowlists. Responses preserve legacy policies accepted by earlier writers.
+        Usage limit assignment with bounds for new actions and model allowlists. DEPARTMENT and IDP_GROUP writes require allocation_mode SHARED_POOL, value.mode FINITE, and a client_id containing no whitespace and at most 256 characters, and forbid actions. Responses preserve legacy policies accepted by earlier writers.
       allOf:
         - $ref: "#/components/schemas/PlatformUsageLimit"
+        - oneOf:
+            - not:
+                required:
+                  - target
+                properties:
+                  target:
+                    description: Group target selector.
+                    required:
+                      - type
+                    properties:
+                      type:
+                        description: Department or IdP-group population.
+                        enum:
+                          - DEPARTMENT
+                          - IDP_GROUP
+            - required:
+                - target
+                - allocation_mode
+                - value
+              properties:
+                target:
+                  description: Group shared-pool writable population.
+                  required:
+                    - type
+                  properties:
+                    type:
+                      description: Department or IdP-group population.
+                      enum:
+                        - DEPARTMENT
+                        - IDP_GROUP
+                    client_id:
+                      type: string
+                      maxLength: 256
+                      pattern: "^[^ \\t-\\r\N   - \L\P  　\\x00-\\x1f\\x7f]+$"
+                      description: |
+                        Pooled writes require a client_id with no whitespace and at most 256 characters.
+                allocation_mode:
+                  description: Group writes support SHARED_POOL only.
+                  enum:
+                    - SHARED_POOL
+                value:
+                  description: Group shared pools require a finite cap.
+                  properties:
+                    mode:
+                      description: Finite cap mode.
+                      enum:
+                        - FINITE
+              not:
+                required:
+                  - actions
         - type: object
           properties:
             actions:
@@ -14096,7 +14667,8 @@ components:
           description: Request identifier for correlating this response.
     PlatformUsageLimitKey:
       type: object
-      description: Natural key (target, period) for one configured usage limit.
+      description: |
+        Natural key (target, period, and allocation_mode for group targets) for one configured usage limit.
       additionalProperties: false
       required:
         - target
@@ -14111,6 +14683,13 @@ components:
             stage: beta
             introduced: "2026-10-30"
           description: Reset cadence for counted usage.
+        allocation_mode:
+          $ref: "#/components/schemas/PlatformAllocationMode"
+          x-glean-release:
+            stage: beta
+            introduced: "2026-12-10"
+          description: |
+            Budget allocation mode for group targets. Required when target.type is DEPARTMENT or IDP_GROUP; forbidden for ORGANIZATION, DEFAULT_USER, DEFAULT_AGENT, USER, and AGENT.
       allOf:
         - oneOf:
             - properties:
@@ -14125,6 +14704,32 @@ components:
                         - ORGANIZATION
                         - DEFAULT_USER
                         - USER
+              not:
+                required:
+                  - allocation_mode
+            - required:
+                - allocation_mode
+              properties:
+                target:
+                  description: Client-scoped department or IdP-group policy.
+                  required:
+                    - client_id
+                  properties:
+                    type:
+                      description: Kind of group population.
+                      enum:
+                        - DEPARTMENT
+                        - IDP_GROUP
+                    client_id:
+                      description: Concrete spend client.
+                      not:
+                        type: string
+                        maxLength: 1
+                        pattern: ^\*$
+                allocation_mode:
+                  description: Group resets support SHARED_POOL only.
+                  enum:
+                    - SHARED_POOL
             - properties:
                 target:
                   description: Aggregate agent policy without a client partition.
@@ -14137,6 +14742,9 @@ components:
                   not:
                     required:
                       - client_id
+              not:
+                required:
+                  - allocation_mode
     PlatformResetUsageLimitsResponse:
       type: object
       description: Response body for resetting a usage limit.
@@ -14526,7 +15134,7 @@ components:
       type: object
       additionalProperties: false
       description: |
-        Measured spend observed in one pinned stored snapshot, not live counters, certified export completeness, verified absent usage or a final invoice. Source freshness and historical coverage are unknown when unsupported. Legacy rows without a unit use the app's current-plan fallback frozen at read selection; this is denomination inference, not certified historical denomination.
+        Measured spend timestamped before one read time, from one stored read per month, not live counters, one storage snapshot across months, certified export completeness, verified absent usage or a final invoice. Source freshness and historical coverage are unknown when unsupported. Legacy rows without a unit use the app's current-plan fallback frozen at read selection; this is denomination inference, not certified historical denomination.
       required:
         - target
         - results
@@ -14578,7 +15186,7 @@ components:
             With DISPLAY_NAMES, labels for grouped IDs on this page only, hydrated outside the shared measured-data cache.
         has_more:
           type: boolean
-          description: Whether another page exists in the pinned snapshot.
+          description: Whether another page exists at this read time.
         next_cursor:
           type:
             - string
@@ -14629,11 +15237,6 @@ components:
                     type: string
                     maxLength: 1
                     pattern: ^\*$
-    PlatformIdpGroupId:
-      type: string
-      minLength: 1
-      description: |
-        Opaque IdP group ID. The same group always gets the same ID. Callers must not parse or build it.
     PlatformUsagePolicySourceTarget:
       type: object
       description: |
@@ -14846,10 +15449,10 @@ components:
         - SHARED
       x-enumDescriptions:
         TARGET: "The evaluated target's own budget: the organization budget for an ORGANIZATION target, or a user's or agent's own allowance, including allowances inherited from default, department, or IdP-group per-member policies. It is listed in evaluated_limits and reflected in effective_limits."
-        SHARED: A budget pooled with other users or agents, such as the organization budget when evaluating a user or agent. Non-admin evaluation never lists it in evaluated_limits or effective_limits, so BLOCKED means usage is unavailable regardless of the target's remaining headroom.
+        SHARED: A budget pooled with other users or agents, such as the organization budget or a pooled department or IdP-group budget when evaluating a user or agent. Non-admin evaluation never lists it in evaluated_limits or effective_limits, so BLOCKED means usage is unavailable regardless of the target's remaining headroom.
       x-speakeasy-enum-descriptions:
         TARGET: "The evaluated target's own budget: the organization budget for an ORGANIZATION target, or a user's or agent's own allowance, including allowances inherited from default, department, or IdP-group per-member policies. It is listed in evaluated_limits and reflected in effective_limits."
-        SHARED: A budget pooled with other users or agents, such as the organization budget when evaluating a user or agent. Non-admin evaluation never lists it in evaluated_limits or effective_limits, so BLOCKED means usage is unavailable regardless of the target's remaining headroom.
+        SHARED: A budget pooled with other users or agents, such as the organization budget or a pooled department or IdP-group budget when evaluating a user or agent. Non-admin evaluation never lists it in evaluated_limits or effective_limits, so BLOCKED means usage is unavailable regardless of the target's remaining headroom.
     PlatformUsageDecisionCause:
       type: object
       additionalProperties: false
@@ -14969,7 +15572,14 @@ components:
         target:
           $ref: "#/components/schemas/PlatformUsagePolicySourceTarget"
           description: |
-            Configured source of this limit. Default and group policies retain their source population; used is the concrete evaluated user's or agent's counter. Non-admin evaluation withholds IdP-group identities but returns the limit value, counter, and decision of every policy it lists.
+            Configured source of this limit. Default and group policies retain their source population; used is the concrete evaluated target's counter for TARGET budgets, or the shared pool counter for SHARED budgets. Non-admin evaluation withholds IdP-group identities and omits shared budgets, returning the limit value, counter, and decision of every policy it lists.
+        budget_scope:
+          $ref: "#/components/schemas/PlatformUsageBudgetScope"
+          x-glean-release:
+            stage: beta
+            introduced: "2026-12-10"
+          description: |
+            Whether this limit measures the evaluated target's own counter (TARGET) or a budget pooled with other users or agents (SHARED), such as an organization, department, or IdP-group shared pool.
         period:
           $ref: "#/components/schemas/PlatformPeriod"
           x-glean-release:
@@ -15215,7 +15825,7 @@ components:
               - __deleted_clients__
           - pattern: "^[ \\t-\\r\N   - \L\P  　]*$"
       description: |
-        Opaque, case-sensitive spend-client ID, such as glean or an external gateway spend-client ID. Case and leading or trailing padding are preserved exactly; this is not inferred from the authenticating OAuth application, prefixed, or normalized. Empty and whitespace-only IDs (including Unicode whitespace), synthetic UI aggregation IDs, and control characters are invalid. Unknown IDs are valid and can have no applicable configured policies. Required for ORGANIZATION, DEFAULT_USER, and USER configurations; forbidden for configured aggregate DEFAULT_AGENT and AGENT policies. Evaluation always requires a concrete client, including for agents. The reserved * client is valid only for the Phase 1 DEFAULT_USER actions-only premium policy, not a cross-client budget or evaluation client. Omission never selects Glean or acts as a wildcard.
+        Opaque, case-sensitive spend-client ID, such as glean or an external gateway spend-client ID. Case and leading or trailing padding are preserved exactly; this is not inferred from the authenticating OAuth application, prefixed, or normalized. Empty and whitespace-only IDs (including Unicode whitespace), synthetic UI aggregation IDs, and control characters are invalid. Unknown IDs are valid and can have no applicable configured policies. Required for ORGANIZATION, DEFAULT_USER, USER, DEPARTMENT, and IDP_GROUP configurations; forbidden for configured aggregate DEFAULT_AGENT and AGENT policies. Evaluation always requires a concrete client, including for agents. For DEPARTMENT and IDP_GROUP writes, client_id must contain no whitespace and be at most 256 characters. The reserved * client is valid only for the Phase 1 DEFAULT_USER actions-only premium policy, not a cross-client budget or evaluation client. Omission never selects Glean or acts as a wildcard.
     Platformuser_id:
       type: string
       minLength: 1
@@ -15622,7 +16232,7 @@ components:
         - status
         - created_at
       description: |
-        A request as a billing reader sees it: every PersonalLimitIncreaseRequest field, plus who resolved it and the approval's scope and breadth.
+        A request as a billing reader sees it: every PersonalLimitIncreaseRequest field, plus who resolved it, the approval's scope and breadth, and optional current People-directory display names and emails for the requester and resolver.
       properties:
         desired_limit_amount:
           $ref: "#/components/schemas/PlatformDesiredLimitAmount"
@@ -15654,6 +16264,18 @@ components:
         resolved_by_user_id:
           type: string
           description: User who resolved the request, when recorded; older records may omit it.
+        requester_display_name:
+          type: string
+          description: Current People-directory display name for requester_user_id; omitted when unavailable, not a stored snapshot.
+        requester_email:
+          type: string
+          description: Current People-directory email for requester_user_id; omitted when unavailable, not a stored snapshot.
+        resolved_by_display_name:
+          type: string
+          description: Current People-directory display name for resolved_by_user_id; omitted when unavailable, not a stored snapshot.
+        resolved_by_email:
+          type: string
+          description: Current People-directory email for resolved_by_user_id; omitted when unavailable, not a stored snapshot.
         approved_increase_amount:
           $ref: "#/components/schemas/PlatformRecordedApprovedAmount"
           description: Stored additive approval amount; present exactly when status is APPROVED.
@@ -16186,9 +16808,7 @@ components:
         - display_name
       properties:
         department_id:
-          type: string
-          description: |
-            Opaque department ID. The users and departments APIs return the same ID for the same department. A renamed department gets a new ID.
+          $ref: "#/components/schemas/PlatformDepartmentId"
         display_name:
           type: string
           description: Department name, exactly as the directory stores it.
@@ -16895,7 +17515,7 @@ components:
         preset_id:
           type: string
           description: ID of the preset this trigger was created from.
-          example: GITHUB_1
+          example: github.pull_request.review_requested
         description:
           type: string
           description: Optional caller-supplied note describing this trigger.
@@ -16949,7 +17569,7 @@ components:
         - preset_id
         - delivery
       example:
-        preset_id: GITHUB_1
+        preset_id: github.pull_request.review_requested
         inputs:
           repository: "{repository}"
         delivery:
@@ -16958,7 +17578,7 @@ components:
         preset_id:
           type: string
           description: ID of the preset to instantiate.
-          example: GITHUB_1
+          example: github.pull_request.review_requested
         description:
           type: string
           description: Optional note describing this trigger.
@@ -17305,7 +17925,7 @@ components:
         preset_id:
           type: string
           description: ID of the preset. Pass this when creating a trigger.
-          example: GITHUB_1
+          example: github.pull_request.review_requested
         datasource:
           type: string
           description: Datasource the preset fires on.
@@ -17709,7 +18329,6 @@ components:
           description: The URL of the activity.
       required:
         - action
-        - source
         - timestamp
         - url
     Activity:
@@ -19260,8 +19879,6 @@ components:
           items:
             $ref: '#/components/schemas/Person'
           description: List of potential verifiers for the document e.g. old verifiers and/or users with view/edit permissions.
-      required:
-        - documentId
     Verification:
       properties:
         state:
@@ -21319,7 +21936,6 @@ components:
             $ref: '#/components/schemas/AnswerResult'
           description: List of answers with tracking tokens.
       required:
-        - answers
         - answerResults
     AuthStatus:
       type: string
@@ -22292,11 +22908,6 @@ components:
             showOrganizationAsAuthor:
               type: boolean
               description: When true, displays organization name instead of author name in agent card. Set via the dedicated admin settings endpoint, not by regular edits.
-              readOnly: true
-            webhookUrl:
-              type: string
-              description: |
-                For a CUSTOM_WEBHOOK-triggered agent, the full inbound webhook URL (.../webhooks/custom/<token>) minted for the agent. Empty for other trigger types.
               readOnly: true
     WorkflowResult:
       type: object
@@ -24488,7 +25099,6 @@ components:
           description: Subsections of the result string to which some special formatting should be applied (eg. bold)
       required:
         - result
-        - result_type
       example:
         result: sample result
         resultType: DOCUMENT
@@ -24644,8 +25254,6 @@ components:
           example: 5000
         sessionInfo:
           $ref: '#/components/schemas/SessionInfo'
-      required:
-        - refreshType
     DisplayableListFormat:
       properties:
         format:
@@ -25691,7 +26299,7 @@ components:
           description: The obfuscated id of the person this verification is assigned to.
         remindInDays:
           type: integer
-          description: Reminder for the next verifications in terms of days. For deletion, this will be omitted.
+          description: Number of days from now until the reminder is due. When omitted or 0, the reminder is due immediately. Each request adds a new reminder and leaves existing reminders in place.
         reason:
           type: string
           description: An optional free-text reason for the reminder. This is particularly useful when a reminder is used to ask for verification from another user (for example, "Duplicate", "Incomplete", "Incorrect").
@@ -25715,7 +26323,7 @@ components:
             - VERIFY
             - DEPRECATE
             - UNVERIFY
-          description: The verification action requested.
+          description: The verification action is case-insensitive and defaults to VERIFY when omitted.
       required:
         - documentId
     ToolParameter:

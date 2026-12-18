@@ -21,7 +21,7 @@ class ReminderRequestTypedDict(TypedDict):
     assignee: NotRequired[str]
     r"""The obfuscated id of the person this verification is assigned to."""
     remind_in_days: NotRequired[int]
-    r"""Reminder for the next verifications in terms of days. For deletion, this will be omitted."""
+    r"""Number of days from now until the reminder is due. When omitted or 0, the reminder is due immediately. Each request adds a new reminder and leaves existing reminders in place."""
     reason: NotRequired[str]
     r"""An optional free-text reason for the reminder. This is particularly useful when a reminder is used to ask for verification from another user (for example, \"Duplicate\", \"Incomplete\", \"Incorrect\")."""
 
@@ -36,7 +36,7 @@ class ReminderRequest(BaseModel):
     remind_in_days: Annotated[Optional[int], pydantic.Field(alias="remindInDays")] = (
         None
     )
-    r"""Reminder for the next verifications in terms of days. For deletion, this will be omitted."""
+    r"""Number of days from now until the reminder is due. When omitted or 0, the reminder is due immediately. Each request adds a new reminder and leaves existing reminders in place."""
 
     reason: Optional[str] = None
     r"""An optional free-text reason for the reminder. This is particularly useful when a reminder is used to ask for verification from another user (for example, \"Duplicate\", \"Incomplete\", \"Incorrect\")."""

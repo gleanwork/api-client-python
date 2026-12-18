@@ -29,6 +29,12 @@ class ChatSDK(BaseSDK):
         reasoning_effort: Optional[
             models_platformreasoningeffort.PlatformReasoningEffort
         ] = None,
+        text: Optional[
+            Union[
+                models_platform_chat_createop.PlatformChatCreateText,
+                models_platform_chat_createop.PlatformChatCreateTextTypedDict,
+            ]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -48,6 +54,8 @@ class ChatSDK(BaseSDK):
         :param model: Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model. With a `JSON_SCHEMA` text format, `model` is required, and the turn runs on this model or is rejected at `/text/format`.
 
         :param reasoning_effort: Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies. When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other request checks still apply.
+
+        :param text: Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the response is constrained to the supplied JSON schema and returned in `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected at `/text/format`. Structured output is not supported when `stream` is true.
 
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -70,6 +78,9 @@ class ChatSDK(BaseSDK):
             conversation_id=conversation_id,
             model=model,
             reasoning_effort=reasoning_effort,
+            text=utils.get_pydantic_model(
+                text, Optional[models.PlatformChatCreateText]
+            ),
         )
 
         req = self._build_request(
@@ -163,6 +174,12 @@ class ChatSDK(BaseSDK):
         reasoning_effort: Optional[
             models_platformreasoningeffort.PlatformReasoningEffort
         ] = None,
+        text: Optional[
+            Union[
+                models_platform_chat_createop.PlatformChatCreateText,
+                models_platform_chat_createop.PlatformChatCreateTextTypedDict,
+            ]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -182,6 +199,8 @@ class ChatSDK(BaseSDK):
         :param model: Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model. With a `JSON_SCHEMA` text format, `model` is required, and the turn runs on this model or is rejected at `/text/format`.
 
         :param reasoning_effort: Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies. When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other request checks still apply.
+
+        :param text: Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the response is constrained to the supplied JSON schema and returned in `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected at `/text/format`. Structured output is not supported when `stream` is true.
 
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -204,6 +223,9 @@ class ChatSDK(BaseSDK):
             conversation_id=conversation_id,
             model=model,
             reasoning_effort=reasoning_effort,
+            text=utils.get_pydantic_model(
+                text, Optional[models.PlatformChatCreateText]
+            ),
         )
 
         req = self._build_request_async(
@@ -985,6 +1007,12 @@ class ChatSDK(BaseSDK):
         reasoning_effort: Optional[
             models_platformreasoningeffort.PlatformReasoningEffort
         ] = None,
+        text: Optional[
+            Union[
+                models_platform_chat_create_streamop.PlatformChatCreateStreamText,
+                models_platform_chat_create_streamop.PlatformChatCreateStreamTextTypedDict,
+            ]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1004,6 +1032,8 @@ class ChatSDK(BaseSDK):
         :param model: Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model. With a `JSON_SCHEMA` text format, `model` is required, and the turn runs on this model or is rejected at `/text/format`.
 
         :param reasoning_effort: Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies. When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other request checks still apply.
+
+        :param text: Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the response is constrained to the supplied JSON schema and returned in `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected at `/text/format`. Structured output is not supported when `stream` is true.
 
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1026,6 +1056,9 @@ class ChatSDK(BaseSDK):
             conversation_id=conversation_id,
             model=model,
             reasoning_effort=reasoning_effort,
+            text=utils.get_pydantic_model(
+                text, Optional[models.PlatformChatCreateStreamText]
+            ),
         )
 
         req = self._build_request(
@@ -1131,6 +1164,12 @@ class ChatSDK(BaseSDK):
         reasoning_effort: Optional[
             models_platformreasoningeffort.PlatformReasoningEffort
         ] = None,
+        text: Optional[
+            Union[
+                models_platform_chat_create_streamop.PlatformChatCreateStreamText,
+                models_platform_chat_create_streamop.PlatformChatCreateStreamTextTypedDict,
+            ]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1150,6 +1189,8 @@ class ChatSDK(BaseSDK):
         :param model: Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except across a deployment change. Other request checks still apply. The model is requested, not guaranteed: deployment configuration can still run the turn on a different model. With a `JSON_SCHEMA` text format, `model` is required, and the turn runs on this model or is rejected at `/text/format`.
 
         :param reasoning_effort: Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies. When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other request checks still apply.
+
+        :param text: Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the response is constrained to the supplied JSON schema and returned in `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected at `/text/format`. Structured output is not supported when `stream` is true.
 
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1172,6 +1213,9 @@ class ChatSDK(BaseSDK):
             conversation_id=conversation_id,
             model=model,
             reasoning_effort=reasoning_effort,
+            text=utils.get_pydantic_model(
+                text, Optional[models.PlatformChatCreateStreamText]
+            ),
         )
 
         req = self._build_request_async(
