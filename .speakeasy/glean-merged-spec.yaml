@@ -2,8 +2,8 @@ openapi: 3.1.0
 info:
   version: "0.9.0"
   title: Glean API
-  x-source-commit-sha: c5f0836ed18db1c88ae2e6e17b7bdd1c56e073ca
-  x-open-api-commit-sha: 930ecb8978d6e729667ffedfe60395198b1eec30
+  x-source-commit-sha: 1b099ae402a1a852a2aec4638f260cad1208a0b9
+  x-open-api-commit-sha: 0160099131ffd910b4902f6a3f7ce14bc29e51d6
   description: |
     # Introduction
     In addition to the data sources that Glean has built-in support for, Glean also provides a REST API that enables customers to put arbitrary content in the search index. This is useful, for example, for doing permissions-aware search over content in internal tools that reside on-prem as well as for searching over applications that Glean does not currently support first class. In addition these APIs allow the customer to push organization data (people info, organization structure etc) into Glean.
@@ -2865,7 +2865,7 @@ paths:
         - Admin Usage
       summary: Evaluate administrative usage limit headroom
       description: |
-        Evaluate the effective usage limits for one ORGANIZATION, USER, or AGENT target and period and return the current decision (AVAILABLE, WARNING, or BLOCKED) based on accrued usage. Requires admin.usage:evaluate and permission to read workspace billing, not a global administrator role. An explicit target.client_id selects the Glean or external spend client; it is never inferred from the caller. Returns all applicable limit values and counters, with effective headroom separated by unit. Agent counters retain aggregate scope. Billing readers receive exact IdP-group source identities as idp_group_id values. A USER target may be identified by user_id or email. Evaluation reports configured-budget status even when runtime enforcement switches are off; it does not perform request admission, model eligibility, or agent-run preflight checks.
+        Evaluate the effective usage limits for one ORGANIZATION, USER, AGENT, DEPARTMENT, or IDP_GROUP target and period and return the current decision (AVAILABLE, WARNING, or BLOCKED) based on accrued usage. Requires admin.usage:evaluate and permission to read workspace billing, not a global administrator role. An explicit target.client_id selects the Glean or external spend client; it is never inferred from the caller. Returns all applicable limit values and counters, with effective headroom separated by unit. Agent counters retain aggregate scope. DEPARTMENT and IDP_GROUP targets evaluate only that group's own shared pooled budget (never mixing in unrelated ORGANIZATION rules) when pooled budgets are enabled and the target matches the workspace's active user-grouping mode (returning 400 when pooled budgets are disabled, 409 on user-grouping mode mismatch, and 404 when the group is unknown). For a group target, an unconfigured shared pool returns applicable_policy_count 0 with empty evaluated_limits and decision AVAILABLE, whereas a configured pool with zero spend returns applicable_policy_count 1 with a SHARED evaluated_limits entry carrying used "0" and full remaining headroom; top-level used_by_unit is omitted for group targets. Billing readers receive exact IdP-group source identities as idp_group_id values. A USER target may be identified by user_id or email. Evaluation reports configured-budget status even when runtime enforcement switches are off; it does not perform request admission, model eligibility, or agent-run preflight checks.
       operationId: platform-admin-usage-limits-evaluate
       x-visibility: Public
       x-glean-scopes:
@@ -2906,6 +2906,8 @@ paths:
           $ref: "#/components/responses/PlatformNotFound"
         "408":
           $ref: "#/components/responses/PlatformRequestTimeout"
+        "409":
+          $ref: "#/components/responses/PlatformConflict"
         "413":
           $ref: "#/components/responses/PlatformRequestTooLarge"
         "429":
@@ -15205,14 +15207,15 @@ components:
       type: object
       additionalProperties: false
       description: |
-        Administrative evaluation request. The concrete target and spend client are explicit, including client context for aggregate agent evaluation.
+        Administrative evaluation request. The concrete target and spend client are explicit, including client context for aggregate agent evaluation and direct DEPARTMENT or IDP_GROUP shared-pool evaluation.
       required:
         - target
         - period
       properties:
         target:
           $ref: "#/components/schemas/PlatformUsageTarget"
-          description: Concrete organization, user, or agent and spend client to evaluate.
+          description: |
+            Concrete organization, user, agent, department, or IdP group and spend client to evaluate.
         period:
           $ref: "#/components/schemas/PlatformPeriod"
           x-glean-release:
@@ -15232,6 +15235,8 @@ components:
                     - ORGANIZATION
                     - USER
                     - AGENT
+                    - DEPARTMENT
+                    - IDP_GROUP
                 client_id:
                   description: Concrete evaluation client, never the wildcard policy key.
                   not:
@@ -15241,7 +15246,7 @@ components:
     PlatformUsagePolicySourceTarget:
       type: object
       description: |
-        Population that supplied an evaluated policy. IdP groups and departments are response-only sources, not limit-management or direct evaluation targets.
+        Population that supplied an evaluated policy. For DEPARTMENT and IDP_GROUP sources, identifies the department by department_name or the IdP group by idp_group_id (with IdP-group identities withheld on non-admin evaluation).
       additionalProperties: false
       required:
         - type
@@ -15281,7 +15286,7 @@ components:
         department_name:
           type: string
           minLength: 1
-          description: Department whose per-user policy supplied the limit.
+          description: Department whose per-user or shared-pool policy supplied the limit.
         is_identity_restricted:
           type: boolean
           description: True when non-admin evaluation withholds an IdP-group source identity.
@@ -15450,10 +15455,10 @@ components:
         - SHARED
       x-enumDescriptions:
         TARGET: "The evaluated target's own budget: the organization budget for an ORGANIZATION target, or a user's or agent's own allowance, including allowances inherited from default, department, or IdP-group per-member policies. It is listed in evaluated_limits and reflected in effective_limits."
-        SHARED: A budget pooled with other users or agents, such as the organization budget or a pooled department or IdP-group budget when evaluating a user or agent. Non-admin evaluation never lists it in evaluated_limits or effective_limits, so BLOCKED means usage is unavailable regardless of the target's remaining headroom.
+        SHARED: "A budget pooled across users or agents: a pooled department or IdP-group budget (whether evaluated directly as a DEPARTMENT or IDP_GROUP target or inherited by a USER), or the organization budget when evaluating a USER or AGENT. Non-admin evaluation never lists it in evaluated_limits or effective_limits, so BLOCKED means usage is unavailable regardless of the target's remaining headroom."
       x-speakeasy-enum-descriptions:
         TARGET: "The evaluated target's own budget: the organization budget for an ORGANIZATION target, or a user's or agent's own allowance, including allowances inherited from default, department, or IdP-group per-member policies. It is listed in evaluated_limits and reflected in effective_limits."
-        SHARED: A budget pooled with other users or agents, such as the organization budget or a pooled department or IdP-group budget when evaluating a user or agent. Non-admin evaluation never lists it in evaluated_limits or effective_limits, so BLOCKED means usage is unavailable regardless of the target's remaining headroom.
+        SHARED: "A budget pooled across users or agents: a pooled department or IdP-group budget (whether evaluated directly as a DEPARTMENT or IDP_GROUP target or inherited by a USER), or the organization budget when evaluating a USER or AGENT. Non-admin evaluation never lists it in evaluated_limits or effective_limits, so BLOCKED means usage is unavailable regardless of the target's remaining headroom."
     PlatformUsageDecisionCause:
       type: object
       additionalProperties: false
@@ -15667,7 +15672,7 @@ components:
       type: object
       additionalProperties: false
       description: |
-        Configured-budget evaluation for a concrete target and period, not runtime admission, model eligibility, or agent-run preflight. AVAILABLE can mean that no configured policy applies; inspect applicable_policy_count and the normalized target and exact period echo. Optional used_by_unit reports exact subject and app usage for USER and ORGANIZATION, independent of policies; AGENT omits it and instead returns clientless aggregate_usage independent of configured policies. Both are omitted, as unknown, when their counters are unavailable; a counter failure returns 503 only when an applicable policy needs a counter. Non-admin evaluation omits shared budgets regardless of the caller's permissions. Hidden shared budgets can block the decision but never contribute counts or soft warnings. Configured caps are evaluated_limits[].value.amount, policy counter usage is evaluated_limits[].used, the cap enforced this period is evaluated_limits[].current_period_amount, per-rule headroom is evaluated_limits[].remaining, and tightest headroom is effective_limits[].remaining. Approved one-period grants raise the current-period amount and headroom without changing the configured cap. Units are never combined or converted. Non-admin evaluation omits shared budgets from applicable_policy_count, evaluated_limits, and effective_limits; decision can be BLOCKED by a shared budget even when the target's own limits show remaining headroom. decision_causes explains every non-AVAILABLE decision, including one caused by a budget that is not listed.
+        Configured-budget evaluation for a concrete target and period, not runtime admission, model eligibility, or agent-run preflight. AVAILABLE can mean that no configured policy applies; inspect applicable_policy_count and the normalized target and exact period echo. Optional used_by_unit reports exact subject and app usage for USER and ORGANIZATION, independent of policies; AGENT omits it and instead returns clientless aggregate_usage independent of configured policies; DEPARTMENT and IDP_GROUP omit both because pooled group counters accrue only when a shared pool is configured in the active plan denomination (read configured pool spend from evaluated_limits[].used). Both are omitted, as unknown, when their counters are unavailable; a counter failure returns 503 only when an applicable policy needs a counter. Non-admin evaluation omits shared budgets regardless of the caller's permissions. Hidden shared budgets can block the decision but never contribute counts or soft warnings. Configured caps are evaluated_limits[].value.amount, policy counter usage is evaluated_limits[].used, the cap enforced this period is evaluated_limits[].current_period_amount, per-rule headroom is evaluated_limits[].remaining, and tightest headroom is effective_limits[].remaining. Approved one-period grants raise the current-period amount and headroom without changing the configured cap. Units are never combined or converted. Non-admin evaluation omits shared budgets from applicable_policy_count, evaluated_limits, and effective_limits; decision can be BLOCKED by a shared budget even when the target's own limits show remaining headroom. decision_causes explains every non-AVAILABLE decision, including one caused by a budget that is not listed.
       example:
         target:
           type: USER
@@ -15746,7 +15751,7 @@ components:
         target:
           $ref: "#/components/schemas/PlatformUsageTarget"
           description: |
-            Normalized concrete ORGANIZATION, USER, or AGENT evaluated. USER targets contain the canonical user_id, not the supplied alias ID or email. Included even when no configured policies apply.
+            Normalized concrete ORGANIZATION, USER, AGENT, DEPARTMENT, or IDP_GROUP target evaluated. USER targets contain the canonical user_id, not the supplied alias ID or email. Included even when no configured policies apply.
         period:
           $ref: "#/components/schemas/PlatformPeriod"
           x-glean-release:
@@ -15781,7 +15786,7 @@ components:
           items:
             $ref: "#/components/schemas/PlatformUsageUsedValue"
           description: |
-            Live accrued usage for exactly the normalized USER or ORGANIZATION and selected app in the current UTC calendar month. When present, contains USD then CREDITS, including zero amounts and when no policy applies. AGENT omits this field until exact per-app counters are ready; existing agent policy evaluation, usage, headroom and decisions remain available. Also omitted when the counters are unavailable. Absence is unknown, not zero or relabeled aggregate usage. This field is not a sum of policy counters or workspace constraints.
+            Live accrued usage for exactly the normalized USER or ORGANIZATION and selected app in the current UTC calendar month. When present, contains USD then CREDITS, including zero amounts and when no policy applies. AGENT omits this field until exact per-app counters are ready; existing agent policy evaluation, usage, headroom and decisions remain available. DEPARTMENT and IDP_GROUP omit this field because pooled group counters are read per configured shared pool in evaluated_limits[].used. Also omitted when the counters are unavailable. Absence is unknown, not zero or relabeled aggregate usage. This field is not a sum of policy counters or workspace constraints.
         decision:
           $ref: "#/components/schemas/PlatformUsageLimitDecision"
           description: |

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3e3290ca-0ee8-4981-b1bc-14536048fa63
 management:
-  docChecksum: a464dbc1f68d74140ba82beaf94e37a8
+  docChecksum: a8449f596ca1261afddc3a71ae446647
   docVersion: 0.9.0
-  speakeasyVersion: 1.814.6
-  generationVersion: 2.973.6
-  releaseVersion: 0.19.2
-  configChecksum: e85820c2db61b947dbda776ab14548f0
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 0.19.3
+  configChecksum: f2bebf08741e2148c58d340591bb112b
   repoURL: https://github.com/gleanwork/api-client-python.git
   installationURL: https://github.com/gleanwork/api-client-python.git
   published: true
 persistentEdits:
-  generation_id: 21031595-4393-4e3e-b9f8-ece8963d7d16
-  pristine_commit_hash: 091fe4b773a1d057a17d30aef98f56284dd057bf
-  pristine_tree_hash: d7c5979c6102e7c0e505ede9c8d548413ea763d7
+  generation_id: a836db75-8665-47c5-b940-7d975705080d
+  pristine_commit_hash: 1070ef514616432df9f8e727f38489ec805e1fb9
+  pristine_tree_hash: af87f636c29b6632b303a1f47fcc8688fe605200
 features:
   python:
     acceptHeaders: 3.0.0
@@ -4714,8 +4714,8 @@ trackedFiles:
     pristine_git_object: add0438ae40ad7bd54647c04e63d99f4e3afae49
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:63638b094fb748d0cae61d7e3d301592d53c59c6
-    pristine_git_object: c60d5da808cf44fb7c579bd89da748c10b4a34fb
+    last_write_checksum: sha1:8141642d121c5fe43a76e0f2d3d8b95cc9fa7aaa
+    pristine_git_object: 3b5755034cf4febab7884eb6a14463e76e4abde9
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:1ad9251ca23c3f195fed36dfc0d83254a65bd895
@@ -4742,8 +4742,8 @@ trackedFiles:
     pristine_git_object: d7f9b51b5278bc431e9787d13e98d7199e08bed4
   src/glean/api_client/_version.py:
     id: 0ce22b26136b
-    last_write_checksum: sha1:367c0c0057fb175df36a0daa1ed36e1e26eda589
-    pristine_git_object: 689141157021281e1ce8d4703e82fc5b1444f6ad
+    last_write_checksum: sha1:87162e652aae2a667e0d184d9abf7aba666eb7f2
+    pristine_git_object: c2753f59dd85a81edf786c1f9d90cfb3d39c8065
   src/glean/api_client/admin.py:
     id: 583cfae82adf
     last_write_checksum: sha1:610333300def251e4ad3f443318ca209913e0b60
@@ -13386,8 +13386,8 @@ trackedFiles:
     pristine_git_object: 839a973d9a0c4243b453cba121087bb921380823
   tests/test_messages.py:
     id: be23089b1f8b
-    last_write_checksum: sha1:34f6d993311df6b97fc7d772fc92121adb3cd4cf
-    pristine_git_object: 667b5caa720e1ef399d321ea0df68e54977591c8
+    last_write_checksum: sha1:72654d46ceaea35240c99a5e9f47b0366787b634
+    pristine_git_object: d0955b9acc77476f0c26bd7cbda7c64e5a1936fc
   tests/test_models.py:
     id: 044905dfea3f
     last_write_checksum: sha1:da2e3fda84945955a1876c7f7337b743857859fe
@@ -13418,8 +13418,8 @@ trackedFiles:
     pristine_git_object: 526919dd9f43054d8d75711a293a78e098117a59
   tests/test_summarize.py:
     id: a255d8a6f627
-    last_write_checksum: sha1:120e1b6d932814ff6d111a2ed0e9e63905614f8d
-    pristine_git_object: 9a811d70cb143562eae27b7434870495ba88ad42
+    last_write_checksum: sha1:399c11defef6298ff354f924af921d3015856ec3
+    pristine_git_object: 9b420391f59fc6acc4a1fd8cf4cc905e45bf8750
   tests/test_tools.py:
     id: 70889bdf7321
     last_write_checksum: sha1:474f60fca9f3dbfa783d7f3b822c0f44748ad915
@@ -15534,11 +15534,6 @@ generatedTests:
   downloadguardrailsviolationsexport: "2026-12-10T21:56:55Z"
   platform-admin-usage-pools-get: "2026-12-18T18:08:21Z"
   platform-admin-usage-pools-update: "2026-12-18T18:08:21Z"
-releaseNotes: |
-  ## Python SDK Changes:
-  * `glean.chat.create()`:  `response.output[].content[].structured_output` **Changed** (Breaking ⚠️)
-  * `glean.chat.resume()`:  `response.[].union(RESPONSE_COMPLETED).data.response.output[].content[].structured_output` **Changed** (Breaking ⚠️)
-  * `glean.chat.create_stream()`:  `response.[].union(RESPONSE_COMPLETED).data.response.output[].content[].structured_output` **Changed** (Breaking ⚠️)
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json
