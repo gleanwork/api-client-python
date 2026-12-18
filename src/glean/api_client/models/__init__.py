@@ -1834,8 +1834,6 @@ if TYPE_CHECKING:
         PlatformChatOutputTextContent,
         PlatformChatOutputTextContentType,
         PlatformChatOutputTextContentTypedDict,
-        StructuredOutput,
-        StructuredOutputTypedDict,
     )
     from .platformchatpersonsource import (
         PlatformChatPersonSource,
@@ -4626,8 +4624,6 @@ __all__ = [
     "StructuredLinkTypedDict",
     "StructuredLocation",
     "StructuredLocationTypedDict",
-    "StructuredOutput",
-    "StructuredOutputTypedDict",
     "StructuredResult",
     "StructuredResultSource",
     "StructuredResultTypedDict",
@@ -6045,8 +6041,6 @@ _dynamic_imports: dict[str, str] = {
     "PlatformChatOutputTextContent": ".platformchatoutputtextcontent",
     "PlatformChatOutputTextContentType": ".platformchatoutputtextcontent",
     "PlatformChatOutputTextContentTypedDict": ".platformchatoutputtextcontent",
-    "StructuredOutput": ".platformchatoutputtextcontent",
-    "StructuredOutputTypedDict": ".platformchatoutputtextcontent",
     "PlatformChatPersonSource": ".platformchatpersonsource",
     "PlatformChatPersonSourceType": ".platformchatpersonsource",
     "PlatformChatPersonSourceTypedDict": ".platformchatpersonsource",
