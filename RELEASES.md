@@ -1159,3 +1159,13 @@ Based on:
 - [python v0.19.2] .
 ### Releases
 - [PyPI v0.19.2] https://pypi.org/project/glean-api-client/0.19.2 - .
+
+## 2026-12-18 22:49:24
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.7 (2.973.8) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v0.19.3] .
+### Releases
+- [PyPI v0.19.3] https://pypi.org/project/glean-api-client/0.19.3 - .
