@@ -19,11 +19,11 @@ def test_summarize_summarize():
         res = glean.client.documents.summarize(
             document_specs=[
                 {
-                    "id": "<id>",
+                    "ugc_type": models.DocumentSpecUgcType2.ARTIFACTS,
+                    "ugc_id": "<id>",
                 },
                 {
-                    "ugc_type": models.DocumentSpecUgcType1.CHATS,
-                    "content_id": 668664,
+                    "id": "<id>",
                 },
             ]
         )
