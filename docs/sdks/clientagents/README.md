@@ -97,10 +97,9 @@ with Glean(
 
 ### Errors
 
-| Error Type           | Status Code          | Content Type         |
-| -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 404                  | application/json     |
-| errors.GleanError    | 4XX, 5XX             | \*/\*                |
+| Error Type        | Status Code       | Content Type      |
+| ----------------- | ----------------- | ----------------- |
+| errors.GleanError | 4XX, 5XX          | \*/\*             |
 
 ## update
 
@@ -184,7 +183,7 @@ with Glean(
 
 | Error Type           | Status Code          | Content Type         |
 | -------------------- | -------------------- | -------------------- |
-| errors.ErrorResponse | 404, 422             | application/json     |
+| errors.ErrorResponse | 422                  | application/json     |
 | errors.GleanError    | 4XX, 5XX             | \*/\*                |
 
 ## import_
@@ -331,7 +330,7 @@ with Glean(
 
 | Error Type                         | Status Code                        | Content Type                       |
 | ---------------------------------- | ---------------------------------- | ---------------------------------- |
-| errors.ErrorResponse               | 404, 409                           | application/json                   |
+| errors.ErrorResponse               | 409                                | application/json                   |
 | errors.UnauthorizedAgentToolsError | 422                                | application/json                   |
 | errors.GleanError                  | 4XX, 5XX                           | \*/\*                              |
 

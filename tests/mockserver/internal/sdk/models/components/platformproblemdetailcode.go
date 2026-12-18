@@ -31,8 +31,10 @@ const (
 	PlatformProblemDetailCodeTokenLimitExceeded      PlatformProblemDetailCode = "token_limit_exceeded"
 	PlatformProblemDetailCodeConflict                PlatformProblemDetailCode = "conflict"
 	PlatformProblemDetailCodeGone                    PlatformProblemDetailCode = "gone"
+	PlatformProblemDetailCodePreconditionFailed      PlatformProblemDetailCode = "precondition_failed"
 	PlatformProblemDetailCodeUnprocessableQuery      PlatformProblemDetailCode = "unprocessable_query"
 	PlatformProblemDetailCodeToolsUnauthorized       PlatformProblemDetailCode = "tools_unauthorized"
+	PlatformProblemDetailCodePreconditionRequired    PlatformProblemDetailCode = "precondition_required"
 	PlatformProblemDetailCodeRateLimitExceeded       PlatformProblemDetailCode = "rate_limit_exceeded"
 	PlatformProblemDetailCodeInternalError           PlatformProblemDetailCode = "internal_error"
 	PlatformProblemDetailCodeServiceUnavailable      PlatformProblemDetailCode = "service_unavailable"
@@ -85,9 +87,13 @@ func (e *PlatformProblemDetailCode) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "gone":
 		fallthrough
+	case "precondition_failed":
+		fallthrough
 	case "unprocessable_query":
 		fallthrough
 	case "tools_unauthorized":
+		fallthrough
+	case "precondition_required":
 		fallthrough
 	case "rate_limit_exceeded":
 		fallthrough

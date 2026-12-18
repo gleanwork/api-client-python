@@ -159304,7 +159304,7 @@ workflows:
                     webhook_url: https://example.com/webhook
                 inputs:
                     repository: '{repository}'
-                preset_id: GITHUB_1
+                preset_id: github.pull_request.review_requested
           successCriteria:
             - condition: $statusCode == 201
             - condition: $response.header.Content-Type == application/json
@@ -160048,4 +160048,36 @@ workflows:
                 "<value>"
               type: simple
       x-speakeasy-test-group: violations
+      x-speakeasy-test-rebuild: true
+    - workflowId: platform-admin-usage-pools-get
+      steps:
+        - stepId: test
+          operationId: platform-admin-usage-pools-get
+          successCriteria:
+            - condition: $statusCode == 200
+            - condition: $response.header.Content-Type == application/json
+            - context: $response.body
+              condition: |
+                {"usage_pools":{"grouping_mode":"DEPARTMENT","capacity":{"used_count":373742,"max_count":980327},"idp_groups":[],"departments":[]},"request_id":"<id>"}
+              type: simple
+      x-speakeasy-test-group: usage
+      x-speakeasy-test-rebuild: true
+    - workflowId: platform-admin-usage-pools-update
+      steps:
+        - stepId: test
+          operationId: platform-admin-usage-pools-update
+          requestBody:
+            contentType: application/json
+            payload:
+                idp_group_updates:
+                    - idp_group_id: <id>
+                      mode: DEDICATED
+          successCriteria:
+            - condition: $statusCode == 200
+            - condition: $response.header.Content-Type == application/json
+            - context: $response.body
+              condition: |
+                {"usage_pools":{"grouping_mode":"IDP_GROUP","capacity":{"used_count":708508,"max_count":564029},"idp_groups":[],"departments":[]},"request_id":"<id>"}
+              type: simple
+      x-speakeasy-test-group: usage
       x-speakeasy-test-rebuild: true

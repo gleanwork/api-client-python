@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3e3290ca-0ee8-4981-b1bc-14536048fa63
 management:
-  docChecksum: 97dd1edc3fba56fa5ebb77e72df9e55a
+  docChecksum: 28d0dd64483dc9e13cd233dc290a65b4
   docVersion: 0.9.0
-  speakeasyVersion: 1.814.2
-  generationVersion: 2.970.2
-  releaseVersion: 0.19.0
-  configChecksum: c7d0e45da4c479a11804e642ab29f62c
+  speakeasyVersion: 1.814.6
+  generationVersion: 2.973.6
+  releaseVersion: 0.19.1
+  configChecksum: 4986a58807237fb045531df0046c6c61
   repoURL: https://github.com/gleanwork/api-client-python.git
   installationURL: https://github.com/gleanwork/api-client-python.git
   published: true
 persistentEdits:
-  generation_id: fff48ede-4207-470c-b1a6-eeb8ecaaffbc
-  pristine_commit_hash: afe6e8ce5275ecd97a6bd9ccb8c81ce721e997a2
-  pristine_tree_hash: 89bc700f6f2000d7ae9916b673137a48f7b69b68
+  generation_id: 7e688901-fdfa-4570-8f33-3e92938588de
+  pristine_commit_hash: 7fbf6735e9d3b567352bff218ee89346720e9a8b
+  pristine_tree_hash: 752bf585b62c3c3b5e1ae2ada28aec424e287cb4
 features:
   python:
     acceptHeaders: 3.0.0
@@ -2708,22 +2708,38 @@ trackedFiles:
     id: f52ac98c71f7
     last_write_checksum: sha1:08119b0731b552212f11f6f657a933cd06d9daec
     pristine_git_object: 8bed3e0696e7a1665d1fc1ef77e883aa51affcb1
+  docs/models/platformchatcreateformat.md:
+    id: 53f6779cbcc1
+    last_write_checksum: sha1:d2b68def8f3f46964b40e23908b228dae2655976
+    pristine_git_object: 25911073b669c1dd17a2c5eaf013ce2b4e5a658d
   docs/models/platformchatcreateinput.md:
     id: b5ef80519bcf
     last_write_checksum: sha1:923de319896bc8dbb4af15eae03baae730fd3042
     pristine_git_object: 9ee0df259532723cb625e145c48c0daf7d7a0d8e
   docs/models/platformchatcreaterequest.md:
     id: cd33a9dfda85
-    last_write_checksum: sha1:7e7f2abeb86efc000736457ab69f19118baaef1c
-    pristine_git_object: d17ecbc3b29069555e43451680011980ec3e8c66
+    last_write_checksum: sha1:1c134eac8133116fdf89f1ffe2b52fb1a115cf7a
+    pristine_git_object: 93784e1777442b89fdf8f1b1397b90afde90eec2
+  docs/models/platformchatcreatestreamformat.md:
+    id: ccb1551a8c8e
+    last_write_checksum: sha1:57dfe924da40ac64e9f79e0c71581f77d6df3928
+    pristine_git_object: cc3cd2a27c473e4f1cefd06b11d62422ff99a2ca
   docs/models/platformchatcreatestreaminput.md:
     id: 8db5acf6cc48
     last_write_checksum: sha1:26e70a3ce28592c6059c62370d882f66f28e1387
     pristine_git_object: 250ba3f9e5482057896cf121968d834590649a3f
   docs/models/platformchatcreatestreamrequest.md:
     id: 2f7f30973ec2
-    last_write_checksum: sha1:fdb0875e52750f4e4182a883f291377b1386c7de
-    pristine_git_object: 6037617ee83b128c2a9c27232f9ae5f455d5f3c2
+    last_write_checksum: sha1:6c148032ba48bedccf158bf186c453e0f369fddd
+    pristine_git_object: 458cb013dcbf096a096b086546953d6da911a9ef
+  docs/models/platformchatcreatestreamtext.md:
+    id: a52a018a9526
+    last_write_checksum: sha1:2eee189477420352a2a094a622d4c6e8d24c8efb
+    pristine_git_object: 56f0b5f1c7e3f5edd17de58f8ea77b85ed56edd6
+  docs/models/platformchatcreatetext.md:
+    id: 12feab50ab5f
+    last_write_checksum: sha1:0e32e77f25d696bd3e107ca099d610e64a717c86
+    pristine_git_object: 15766e4934a6f13d48883b4263cf14ae244a93e6
   docs/models/platformchatcustomentitysource.md:
     id: 6e12deaeb23d
     last_write_checksum: sha1:b8ef7e1c92d45a3a3329a88b57361ba9553f28b3
@@ -2780,6 +2796,14 @@ trackedFiles:
     id: 0b46bce28b93
     last_write_checksum: sha1:f48e66526e0a2167b36ca51042ccd0df50b1c59c
     pristine_git_object: cdf92876978850841d258d07db48586891089897
+  docs/models/platformchatjsonschemaformat.md:
+    id: 29557ecc1f88
+    last_write_checksum: sha1:2e5e991ea49d869f6901eb9aac672fc0eb472a32
+    pristine_git_object: 0daff50c7144a66320cf2c5af5a7d52d84eb2653
+  docs/models/platformchatjsonschemaformattype.md:
+    id: e4b29294992e
+    last_write_checksum: sha1:39db49a6c9769940dfedd5c91242023fc29d9f9c
+    pristine_git_object: 392a76942323c44d896f2234f90aa09765f265c5
   docs/models/platformchatoutputmessage.md:
     id: d236a3fe09a2
     last_write_checksum: sha1:be7029860368e4db9a914916e2e2617f233f24aa
@@ -2794,8 +2818,8 @@ trackedFiles:
     pristine_git_object: c14068505b05003de4e946a3418828950b15479a
   docs/models/platformchatoutputtextcontent.md:
     id: fd2f6a03da55
-    last_write_checksum: sha1:c72902588f7531a39f1783e29433709cfe157a7a
-    pristine_git_object: 1ea074b5e646042d60c921c8d3351e31bc0ccde2
+    last_write_checksum: sha1:8c2066b4cbf3cb2b12824dae2d812281e0063f2f
+    pristine_git_object: 970c5d350bce5550d1c5f488dca52cb953bde593
   docs/models/platformchatoutputtextcontenttype.md:
     id: 2eca715382a5
     last_write_checksum: sha1:89991c8d41e18cda29836b95477f9d6fc9919f58
@@ -2892,6 +2916,14 @@ trackedFiles:
     id: c6a5277b7a47
     last_write_checksum: sha1:71c8bed820b7b848be51e3bff787a8de38f69e5a
     pristine_git_object: d878152e2e4f6647625177367828b3089c1b7688
+  docs/models/platformchattextformat.md:
+    id: a4833ce90d4b
+    last_write_checksum: sha1:42528858a22ad1cca3768b7288f087a2537a7935
+    pristine_git_object: 12f678b7a178b7302a0b88a3def5841eeb36d950
+  docs/models/platformchattextformattype.md:
+    id: 9e6fcfac780d
+    last_write_checksum: sha1:2798b71f71f95463c94a66dd13fb46ed2c771030
+    pristine_git_object: 9dca496f3bd03eecee4196bf3bc511881540242f
   docs/models/platformchatupdaterequest.md:
     id: a5dae222a93b
     last_write_checksum: sha1:34245e45937fd8109b22e9f4e6ee68b17df00d59
@@ -3094,8 +3126,8 @@ trackedFiles:
     pristine_git_object: 4b01381d94c9d1ca9b6acda755fd7fa509544e70
   docs/models/platformmodelchatendpoint.md:
     id: a6c00eb20d29
-    last_write_checksum: sha1:a8391354693fc670ecb2be9a1200db94d82077c4
-    pristine_git_object: 76f866cb9c3c58fdf3cc9faecfbffbb8446a7e4b
+    last_write_checksum: sha1:9b246d39cd295dfff4663d1e547c5b78f92a8b88
+    pristine_git_object: c2cb310ae4ede9f15e06d1dff4b5fd58ce5cd7cb
   docs/models/platformmodelendpoints.md:
     id: e96a19720cc8
     last_write_checksum: sha1:efc0d4b1916476d1bfcdf886e17be0afe488eede
@@ -3158,8 +3190,8 @@ trackedFiles:
     pristine_git_object: 95a5121d13c926d7a7e17c39607778ec83bf0738
   docs/models/platformproblemdetailcode.md:
     id: fd61a3fb0333
-    last_write_checksum: sha1:07ddfb960cea5f48bb29a7d5dc4c9322bf084ecd
-    pristine_git_object: f05ce1092f71c04c364c92dae4eb763b165d9a51
+    last_write_checksum: sha1:db8b7619c36d6904e1fcc5b2b3eaf0035c957a30
+    pristine_git_object: 7de45684b16a6ae7d6b7d798de7b40da2cdb2ffd
   docs/models/platformproblemdetailerror.md:
     id: 2e752ca0f45d
     last_write_checksum: sha1:250c20189f7d3163d46e0036b2a7d8867f12f788
@@ -3450,8 +3482,8 @@ trackedFiles:
     pristine_git_object: ff19123b19a2dd81301974a38d793afff935e9aa
   docs/models/platformtrigger.md:
     id: 63c7d9d07b1e
-    last_write_checksum: sha1:18e23ba6d629d537791ae6298a996d4662c7755d
-    pristine_git_object: d4597f36d50c8e12101edb29f2e2b82af7dcecad
+    last_write_checksum: sha1:492a2c88c2d63ce189c2a566bcd678b2db5ff7cb
+    pristine_git_object: 776d040af3aa62124d1c6504c56d302fc6570f6b
   docs/models/platformtriggerauth.md:
     id: 1f1c930b21ad
     last_write_checksum: sha1:d5b83fa4dc803f60a923bfa4db5c7d42f570ea26
@@ -3466,8 +3498,8 @@ trackedFiles:
     pristine_git_object: 18bca2b77d8e18020179f4ee8fc95062981b9f33
   docs/models/platformtriggercreaterequest.md:
     id: ef6b7277f869
-    last_write_checksum: sha1:0c62b37bcfd6512f39899cc5addc3b5022aabae2
-    pristine_git_object: cad7c614683b2bc6989d06ff01907f25090863d9
+    last_write_checksum: sha1:7f40c541eb0d5d29874c8e30c31913f8387ceef7
+    pristine_git_object: 788c1726278db2eea078ade7f2fe503d0ba07c71
   docs/models/platformtriggercreateresponse.md:
     id: 5dafc492951e
     last_write_checksum: sha1:9cec8887a26a76a2330d3f2268761bf28f9b9611
@@ -3510,8 +3542,8 @@ trackedFiles:
     pristine_git_object: e4980bf508355f6bc7d593da278d5132f54255d2
   docs/models/platformtriggerpreset.md:
     id: 769ffcf2051b
-    last_write_checksum: sha1:5edd922dceb47dcf6cb099dddfdaef404d3a0625
-    pristine_git_object: 2dc6db1f0e974147e8c2ecc3e489615121884c2e
+    last_write_checksum: sha1:037338634ef89b9f06e0def86eebbd5d29a60f2c
+    pristine_git_object: 90ee76a5ebdbd9b67ded64aa401e2f75b509c40c
   docs/models/platformtriggerpreseteventsearchrequest.md:
     id: 1a8922142a34
     last_write_checksum: sha1:90fe81443a1c03519799365b8f6ae5688f3133a1
@@ -3558,8 +3590,8 @@ trackedFiles:
     pristine_git_object: 5a300603fb4f7b0936482c6ef35d8c180f532be8
   docs/models/platformtriggerpresetsummary.md:
     id: 49e61c3cb246
-    last_write_checksum: sha1:1dd894066b32655618a84df683c508e3c95e5f5b
-    pristine_git_object: 18f731cec9feffa5a98950af3d06d382d4a25235
+    last_write_checksum: sha1:3b414c7d004c0b901ff5528a0897bc17d9809f01
+    pristine_git_object: f32053e066fe3db4eb33883e76576f4987f5a5cb
   docs/models/platformtriggerscreatetriggerwebhookeventrequest.md:
     id: 51329437110b
     last_write_checksum: sha1:433e4f235014d616bd151298a67e8d7a00296448
@@ -3598,8 +3630,64 @@ trackedFiles:
     pristine_git_object: a7a76198cef7466cee17462cdeb5e8a6a24a37da
   docs/models/platformtriggerwithsecret.md:
     id: ba7807f1bd05
-    last_write_checksum: sha1:5c7268369788dbb8b7d4a573dceeada489dba02c
-    pristine_git_object: c79b1eab1799d245a50c04c3180fd8f73192459a
+    last_write_checksum: sha1:4b6de713e8d263f5758788e4f14c259478503ab3
+    pristine_git_object: 42992bdaf2a95532f1f9db3082a244d071e9415f
+  docs/models/platformupdateusagepoolsrequest1.md:
+    id: 993c169ecce7
+    last_write_checksum: sha1:4bcd5fb2b908abdb620786671e4924f2b03e164d
+    pristine_git_object: 147b120bfc178255605b777d7445e741dcdd1a48
+  docs/models/platformupdateusagepoolsrequest2.md:
+    id: 47d41e26ee38
+    last_write_checksum: sha1:c333384b699e11aa91cfbe4c530288397ece4d0b
+    pristine_git_object: 19fd036f13c26ea8d7d878c5ac4a9eb2e458f814
+  docs/models/platformupdateusagepoolsrequest3.md:
+    id: f2e2775121d6
+    last_write_checksum: sha1:2ecd08b053f3611624f7d8bb8a4164a4e5a95c58
+    pristine_git_object: 1665ef4729855cba5e9a4c0b0483ecd689a51578
+  docs/models/platformupdateusagepoolsrequestunion.md:
+    id: b613ca715b90
+    last_write_checksum: sha1:0ac1393d14183b7d33b2f60d98374d0dac647baf
+    pristine_git_object: 6c9bd3754ede5ce487a6fa3883b560c17041f2db
+  docs/models/platformusagedepartmentpool.md:
+    id: a8d8c088a217
+    last_write_checksum: sha1:1ff6996a6e7a26e36b21ae7e3819b061c6b21d8d
+    pristine_git_object: 8d563892ffc4f1380e539b54e314ba4bda988101
+  docs/models/platformusageidpgrouppool.md:
+    id: c326173538cb
+    last_write_checksum: sha1:e8f5f932ea1a7bc4f22db52108db271b15b0e37f
+    pristine_git_object: db32e1b99a46a3b9133ee99e6f7b54f6fbc1b402
+  docs/models/platformusageidpgrouppoolupdate.md:
+    id: e71ac45ee722
+    last_write_checksum: sha1:e02f596892a63b93af7673cc6c267dd6e52cb561
+    pristine_git_object: 7f7cbe353db77750bfe25e8a1423d4bb6c91620d
+  docs/models/platformusagepoolcapacity.md:
+    id: f722a90a57a6
+    last_write_checksum: sha1:154d7028dc3ff4ea5010a1d56a174e5108361b03
+    pristine_git_object: fd1ab2e18fea54bd56a8acb043051787866df298
+  docs/models/platformusagepoolgroupingmode.md:
+    id: c567e4e62311
+    last_write_checksum: sha1:4b6accf316eabc2028bec5f2e6290b1f48cfc94c
+    pristine_git_object: 5a91658f2bc3c417a51bd646961ad3e990f67051
+  docs/models/platformusagepoolmode.md:
+    id: 385832b2f518
+    last_write_checksum: sha1:2360f6cb5a6b05c19178a322d3ba422ab7c4194b
+    pristine_git_object: 70abba906bc93472a8d4c141528fe77fcc1c9e2b
+  docs/models/platformusagepoolnotifyaction.md:
+    id: 338877570e3f
+    last_write_checksum: sha1:3a88a0694ec5bb78701c31da61b73c75dc2f555b
+    pristine_git_object: 2049be14d5b53a38d0adefc6821b452af85d2edf
+  docs/models/platformusagepoolnotifyactiontype.md:
+    id: 0370269f1705
+    last_write_checksum: sha1:3973788fb58b08757f663aabde2ec6227fef1868
+    pristine_git_object: b3bc4d3137d7e263c69fb04ac496ffc8e0c7c5cb
+  docs/models/platformusagepoolsresource.md:
+    id: 1bc9e3e50135
+    last_write_checksum: sha1:e33f97d3e72e7275c319ee868ea3e1ea796d8c33
+    pristine_git_object: 10ef12413a2c594a5fb254230b357e80245f18f1
+  docs/models/platformusagepoolsresponse.md:
+    id: bdc21055c9a2
+    last_write_checksum: sha1:c7ab346eb61c25576bc7c1dd08dcc2ab9ba2adaf
+    pristine_git_object: 715dfa26d6104b35c98dc0487e60137c7b4e5205
   docs/models/platformuser.md:
     id: 7242aaf6c834
     last_write_checksum: sha1:25d4fbf1732b6d9026483895f714c7bee726deb4
@@ -3790,8 +3878,8 @@ trackedFiles:
     pristine_git_object: f38ee587a23b70ac7c8663f5b818a1f40c556cbd
   docs/models/reminderrequest.md:
     id: 8da6ff640d66
-    last_write_checksum: sha1:46814175724e454c2c3b76a315589dc44ca32813
-    pristine_git_object: 54457dc5b487e5d770f7b6e6ef4998a3c6f3455a
+    last_write_checksum: sha1:7dcdf808f0d74b7878e6125c73f356044731ced3
+    pristine_git_object: c23acc9b5bb4a88eacaa4e3329a50bf21198e57c
   docs/models/reportstatusresponse.md:
     id: b234bfad37da
     last_write_checksum: sha1:6659df9dc73b2333a48da7e256245f1672a99a9d
@@ -4016,6 +4104,10 @@ trackedFiles:
     id: 794ea7f6265f
     last_write_checksum: sha1:7bee77ab7e9a46141d09a5a5980d3136ae34ac10
     pristine_git_object: 9da32f0e7841e87099fbe94de2e2e025f62070c2
+  docs/models/structuredoutput.md:
+    id: f2e447188759
+    last_write_checksum: sha1:5c2bb54997898fed60450c71ba6000b8a2923ccf
+    pristine_git_object: e0e9b12acd465e9075073ddbfbc604d539d7c4b2
   docs/models/structuredresult.md:
     id: 64daefd6d356
     last_write_checksum: sha1:ae2a47158f5495406f756eabceab6bb523faabf3
@@ -4378,12 +4470,12 @@ trackedFiles:
     pristine_git_object: dc7eb46babf05127ecdc237a0eefcc334828a883
   docs/models/verifyrequest.md:
     id: 125ae557feeb
-    last_write_checksum: sha1:e453252bf1e6073db8b5b181c961bb160d768fdd
-    pristine_git_object: a6f11ec43188eb67372972dbb50aa5252021c4e5
+    last_write_checksum: sha1:5613ce0d9cd21cbd41a367b415d10343c5578566
+    pristine_git_object: 91c84176df707aaa11324fe34a172db587bc5bcb
   docs/models/verifyrequestaction.md:
     id: 27ae6bec5143
-    last_write_checksum: sha1:0857e0d94ea445b78fcc9490e4a911bde61f570c
-    pristine_git_object: e711cbe91d212255db8e32d3fcb0f3260b42ca3f
+    last_write_checksum: sha1:d7c1b347b564a71e98b85d225e3b3a56a6cba306
+    pristine_git_object: 8afae7f4cbbc32ae38a0f0c3c0e5f0de33314312
   docs/models/verifyrequestrequest.md:
     id: 881201e9e321
     last_write_checksum: sha1:4a0de4594e64cfeb0c141ca242c3f8c26e028883
@@ -4406,8 +4498,8 @@ trackedFiles:
     pristine_git_object: 2935dbc78cc448dca3501e7c8b7ab16a414752f1
   docs/models/workflow.md:
     id: a782201b7327
-    last_write_checksum: sha1:a810a1b21a8132d1dcf7080efdf81873df5b4e4f
-    pristine_git_object: ee0a9aa4d669d996b7232dd8ab5125c7920fb2c7
+    last_write_checksum: sha1:2e8276e9bb71060d32adfe8cdfb0531e24695561
+    pristine_git_object: 43bae12b66ac6f882ce7c52da816af9f57ceee33
   docs/models/workflowfeedbackinfo.md:
     id: 948da0823637
     last_write_checksum: sha1:990a1ec15bbf0af52f024a36e2538ded62bc2adb
@@ -4462,32 +4554,32 @@ trackedFiles:
     pristine_git_object: 7a32df2aaa86d449b50aa15dc7bd474076ca50c7
   docs/sdks/chatsdk/README.md:
     id: 83b4ee321663
-    last_write_checksum: sha1:3580ddabdd85a944a976a2fba36c71d9ec7f44a0
-    pristine_git_object: 8b3d1f989690f5bb7b5f386e9843ef94a3217b0f
+    last_write_checksum: sha1:3c45966b522c41c7109046609f9194ba756bad70
+    pristine_git_object: 11996ac8f7f2b01c19db0eb3c4fc6c79e69e208b
   docs/sdks/clientactivity/README.md:
     id: a309613986a5
     last_write_checksum: sha1:d5807da8dd2a67bc3b4fe60ed32c057e0e3969d1
     pristine_git_object: 34d00a051650781f7f9fda4acb1cc2bf1cb2faaf
   docs/sdks/clientagents/README.md:
     id: 8e00e6d6b64e
-    last_write_checksum: sha1:1afa954d47c77957c200643bfacada17e4871b0c
-    pristine_git_object: ec14863057bbf3d5539a44782bac484668383d92
+    last_write_checksum: sha1:3023d5f772d4c60fbf3580be67782aa251bc01f8
+    pristine_git_object: 84614eefa3f179344ad2fdac658fb45a15feae71
   docs/sdks/clientauthentication/README.md:
     id: 463bffe80b61
     last_write_checksum: sha1:e48d9ddcfe865ea75c3c1ef03da6b830af65af67
     pristine_git_object: c50cb20e9b2bcba77cfd67322430ad775c8df0b5
   docs/sdks/clientchat/README.md:
     id: baf998e3d238
-    last_write_checksum: sha1:5f1b090f46a93a79071c8bbab2721e761a4ec8c6
-    pristine_git_object: 76901b6238f17f044fd8ee316c01eaeae0ca9561
+    last_write_checksum: sha1:7f0b39aa723a9a7f8a9a14c30256785101e18e7b
+    pristine_git_object: 3e3d0d8bed34f31535e7a169b1d37b272382fafb
   docs/sdks/clientdatasources/README.md:
     id: 0d629dc3ac5b
     last_write_checksum: sha1:546f3aa46d203d85bf3808a17e1556d0f4949f51
     pristine_git_object: 59f4a92b50c18ea1b842ef98fcc1cec474543b94
   docs/sdks/clientdocuments/README.md:
     id: e0c074acef4e
-    last_write_checksum: sha1:b68757451528d3db776d89f8429cbfd3e6c2654d
-    pristine_git_object: fd4c69477d809e0eb57fb7583a0dac7202cb8db5
+    last_write_checksum: sha1:a72bdf979b18bba5585f9e60da1124d84b298d7e
+    pristine_git_object: dfd94283ce273f87c396e06bfe46249fa25203f2
   docs/sdks/clients/README.md:
     id: ba883fd0c1cf
     last_write_checksum: sha1:d7ca133c26afe04192524c69aacae529023cc643
@@ -4502,8 +4594,8 @@ trackedFiles:
     pristine_git_object: f9cfc1b4ded07c3b2cff7d81dff1ff873f7791e2
   docs/sdks/clientverification/README.md:
     id: e8d533f9d15b
-    last_write_checksum: sha1:104b8c50aaf526d94d4c3ecaf1df31bb69435326
-    pristine_git_object: d321b39471d66e7278d437382fc9b71acd9a6687
+    last_write_checksum: sha1:24e2c61dde096ed8e90cbe358c208bbffd2b7e64
+    pristine_git_object: 16f62e612539b7532f1745ec29f43e035224db64
   docs/sdks/collections/README.md:
     id: 7985e64efccf
     last_write_checksum: sha1:ab9ac7c5611ceeca78697e09480bbb463617996b
@@ -4594,8 +4686,12 @@ trackedFiles:
     pristine_git_object: e8694d9a9344e53c7ae2a622f4eeb5ba07815e7e
   docs/sdks/triggers/README.md:
     id: 6706220e8a9c
-    last_write_checksum: sha1:210a9f54abfcf774bd6c695356bb07fb393030ed
-    pristine_git_object: 247855caababfe9bd69dfdec41b48c0ef37ccde8
+    last_write_checksum: sha1:1ba133331053618294878dbbcba221ae3eb8fb4e
+    pristine_git_object: e641971a0e35f46a08f14e940c517c0149bc94fd
+  docs/sdks/usage/README.md:
+    id: 631af2d7ce26
+    last_write_checksum: sha1:413e560c0a58dcb9b8be7794d4f5e7a93342cd1e
+    pristine_git_object: 243efa4980a3f9276f8e5e0f9ee2c73dd59b13e3
   docs/sdks/users/README.md:
     id: 5d80027045fe
     last_write_checksum: sha1:e2576f093a86223fccad991895ca708f2397a8c0
@@ -4622,8 +4718,8 @@ trackedFiles:
     pristine_git_object: add0438ae40ad7bd54647c04e63d99f4e3afae49
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:bd8606b88038d2beacb27c866aa6c94b75ece5b6
-    pristine_git_object: b6434cb2df70dcd3a44687d6d66bca9d27cc5ad1
+    last_write_checksum: sha1:a79899e6b049408112f2da57f3267000f024c7f2
+    pristine_git_object: 707b3e3652a0b93a1266ae3eae61252cee27ac74
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:1ad9251ca23c3f195fed36dfc0d83254a65bd895
@@ -4650,12 +4746,12 @@ trackedFiles:
     pristine_git_object: d7f9b51b5278bc431e9787d13e98d7199e08bed4
   src/glean/api_client/_version.py:
     id: 0ce22b26136b
-    last_write_checksum: sha1:d806a0b18de5d0aa964bd80f103f876e60b7c279
-    pristine_git_object: 5a4c012ccd9e56354eeb07a0066e39201b9133e9
+    last_write_checksum: sha1:b6414d2d5332ca3b26d939b6976a3611584ebfc3
+    pristine_git_object: 32a1b5c5fab7535181ab65fb271053146362f8a5
   src/glean/api_client/admin.py:
     id: 583cfae82adf
-    last_write_checksum: sha1:e73ee99e804e8bb3859346c4f8117a608da53862
-    pristine_git_object: 0d3f32802452398650c159c8f24a8e565c93e342
+    last_write_checksum: sha1:610333300def251e4ad3f443318ca209913e0b60
+    pristine_git_object: 00c0b474f3937783f83ec8c7c160a35592669d12
   src/glean/api_client/admin_agents.py:
     id: d9becdfd4be8
     last_write_checksum: sha1:c0853de38d7cb4b2c541d6c8ca8048eea53c9d6c
@@ -4686,8 +4782,8 @@ trackedFiles:
     pristine_git_object: f71c7451bc6e33931314aff6134cce1f292e9dc5
   src/glean/api_client/chat_sdk.py:
     id: f2f30e13ca42
-    last_write_checksum: sha1:fe0b64bd5a83a995e101f6f2742eb66a7098288c
-    pristine_git_object: dc5bed0f1fec7c58a5264b1ce97809c84ddad6fe
+    last_write_checksum: sha1:e94ac4f30cebcb83abd7277421e5cb8a6ff53932
+    pristine_git_object: 6193ca56f94a4f80bf9261b80909c3201483806f
   src/glean/api_client/client.py:
     id: c0c188098f10
     last_write_checksum: sha1:13ce2f2827f9e958ecd363d675a614d2bdce6e30
@@ -4698,36 +4794,36 @@ trackedFiles:
     pristine_git_object: 6ff3a9fad923ee3a73e82ee77a9a9496dc14b1bd
   src/glean/api_client/client_agents.py:
     id: 61b53ccd2b3b
-    last_write_checksum: sha1:6869823919f36944d244a872ac8defb8a227a85f
-    pristine_git_object: 5354cf33572df62134df4f7ec241191f149c3d65
+    last_write_checksum: sha1:1599d831bd8e62c1a5bd98fcb63dada9850cf627
+    pristine_git_object: ca63b73bd438042e70165b123012e9544db371a0
   src/glean/api_client/client_authentication.py:
     id: 0b237b7c1b11
     last_write_checksum: sha1:1f8835335ba6fb821618ad9d0c55409a65da1aef
     pristine_git_object: af50159ba594c71cd97f5da6f41a6d748b716397
   src/glean/api_client/client_chat.py:
     id: 42cbb9b5acf3
-    last_write_checksum: sha1:a170d828c7e2e9cc46d36e395c92211b8d4fef49
-    pristine_git_object: 88feeb87270e1b45f80ae1d695e4062f95efb868
+    last_write_checksum: sha1:24f74f5d25c369cad224269043bc123325051a88
+    pristine_git_object: 3ea166aced82225a04c7d486f5302e2a4464141f
   src/glean/api_client/client_datasources.py:
     id: 75635d40099f
     last_write_checksum: sha1:36efbf15809c3ecc56cf539b3bce0d22cdefacc5
     pristine_git_object: f9b66ac93101492b72043864d0f1cc13b4e8508d
   src/glean/api_client/client_documents.py:
     id: dac599de515c
-    last_write_checksum: sha1:19c5db83700ca93f2df55715b1774a86d82090c0
-    pristine_git_object: 2299e86f9e03ef88a0ec13c77a54c993d55663a7
+    last_write_checksum: sha1:4f292c3584526ef784277d373c4944944cf6940d
+    pristine_git_object: 3f1f7aa256b3fa56f5eb61c4fb1d8de8b55c464c
   src/glean/api_client/client_search.py:
     id: 49ce2de81382
     last_write_checksum: sha1:d1b59ce5536f9813b21c451a5041f96032b916bb
     pristine_git_object: ec65a658ee97d9b05bb71c345ec3ec1d205eaa8a
   src/glean/api_client/client_shortcuts.py:
     id: 5ef5dacbcba9
-    last_write_checksum: sha1:1ab63c270886543add9a66518855348e8e699544
-    pristine_git_object: 4bf3de66b073b12c0f6994e349369f0d4517f4bb
+    last_write_checksum: sha1:b74db47094462b002a2a7f993bedc516574182a9
+    pristine_git_object: 48b115e6aeb0b5dab1601414ccc2a8dc19926e46
   src/glean/api_client/client_verification.py:
     id: 211199afa506
-    last_write_checksum: sha1:e313ed0437135d3a13bdf54a17356795ecafdfce
-    pristine_git_object: a32adc434780783e5f8af978da829e2ed367dfbc
+    last_write_checksum: sha1:3cd2b8925efed24b8400e775881ff7c08f439df0
+    pristine_git_object: bd4871c9f4eba44c4f59b7f6f2c551f4d772658a
   src/glean/api_client/clients.py:
     id: 42c841daa28c
     last_write_checksum: sha1:5dd2cac3fa35bc850871f427e3eb8eab9ffba7c0
@@ -4866,8 +4962,8 @@ trackedFiles:
     pristine_git_object: 1b1e73ed47f8015a05740e4f42e5f71883d0dc4c
   src/glean/api_client/models/__init__.py:
     id: d5f6ea5efcbe
-    last_write_checksum: sha1:e009f4302c2782ea36d1ab482e5979f23d004767
-    pristine_git_object: 63e0f3ac5a2e343e63e98b8fb12a1492a3b88832
+    last_write_checksum: sha1:82663372731c6011d6adbd57f217d3b18fdba647
+    pristine_git_object: 467f81dbc9027186ab8f1cea97b26bda05fd21af
   src/glean/api_client/models/accessrequestpermissiondeniedresponse_error.py:
     id: 22a2fa0d5899
     last_write_checksum: sha1:7931c6e1056d03612c02ce490326cd5d0cbea349
@@ -6702,12 +6798,12 @@ trackedFiles:
     pristine_git_object: 61e106659aa45c1162be8dae65bc674b694ba44b
   src/glean/api_client/models/platform_chat_create_streamop.py:
     id: 6950e1c0b047
-    last_write_checksum: sha1:d42cfdf370e55df0e82ff8e898d942972a66102f
-    pristine_git_object: b52dad2aa9f1297a5bbbb907c242ca27d524a768
+    last_write_checksum: sha1:0622a95419c1ba187f0ea042727a2c389009c8bb
+    pristine_git_object: 072566520f3d6f64093b7d315951057b8abc3061
   src/glean/api_client/models/platform_chat_createop.py:
     id: 6f911817c878
-    last_write_checksum: sha1:ef9603bafdbb475619ce97652b6d9b8beb6a72ce
-    pristine_git_object: 519f2799e594c80493efef4eee4279b99fcda5fe
+    last_write_checksum: sha1:a32168dbb23f4453697e3718bc3f7100b973ead5
+    pristine_git_object: 8d43f89ab54a5557370432e7b9127217febf7122
   src/glean/api_client/models/platform_chat_resumeop.py:
     id: d2e4598ab9b2
     last_write_checksum: sha1:a5980f3163352b4e70c076dd6fcf84873dc5fbf7
@@ -7092,14 +7188,18 @@ trackedFiles:
     id: e32871fda394
     last_write_checksum: sha1:24af03f184b256ca9e96dfd3ad8f482cc1b55ac7
     pristine_git_object: 5b801cc56b431a1b94ce686355d87d33453bc178
+  src/glean/api_client/models/platformchatjsonschemaformat.py:
+    id: 322d59bf877b
+    last_write_checksum: sha1:2264bca64ad0985f744516d6e504977d68b6738c
+    pristine_git_object: 07c45d4d741af1e016ecfddd2244cd272c8066d6
   src/glean/api_client/models/platformchatoutputmessage.py:
     id: 15c8512d3810
     last_write_checksum: sha1:0e30ad10341caaa04e9932c3b2e586192a48fab9
     pristine_git_object: 7457e49dcc7d592ab1e76500e01c96b4ab02da2d
   src/glean/api_client/models/platformchatoutputtextcontent.py:
     id: 91b9987e8b98
-    last_write_checksum: sha1:c26b9769df9bca5c9587a87dedc905f3a3fed430
-    pristine_git_object: f2264c8e341f16b63e9523eb0ef4d186983ae3b7
+    last_write_checksum: sha1:2c2f97747edc05b24fbbe024a7b38b3a4879c697
+    pristine_git_object: d9de6464ffb1a7dfb880407729ad455903298e58
   src/glean/api_client/models/platformchatpersonsource.py:
     id: 617b816c747b
     last_write_checksum: sha1:a2e3c62cd7927752036e1db1f88abdd7eb86480b
@@ -7160,6 +7260,10 @@ trackedFiles:
     id: aa2699dde615
     last_write_checksum: sha1:d4f830bcb05933e712888effe6e720fd5f64767e
     pristine_git_object: c5017364ee5a4341830b3a1101b04485c19cda7e
+  src/glean/api_client/models/platformchattextformat.py:
+    id: 4436e4437556
+    last_write_checksum: sha1:462656a004fd232f436a591938cdd0fc75a572ad
+    pristine_git_object: bc7ea6b6009862709389825c778505632e148fcf
   src/glean/api_client/models/platformchatupdaterequest.py:
     id: 72fe79f34479
     last_write_checksum: sha1:0a0782e9a093da28d3698f835fd0e5f3108e9e38
@@ -7330,8 +7434,8 @@ trackedFiles:
     pristine_git_object: b7203e66e3280dc1adcc784bafc6a4895cbd1632
   src/glean/api_client/models/platformmodelchatendpoint.py:
     id: e6cfe86cf813
-    last_write_checksum: sha1:a9370adf29d0afac9448c89acb97e8c7f8b0c20e
-    pristine_git_object: a20b0b10a1a63ca1e97d38540b091178cc58193b
+    last_write_checksum: sha1:f55d604f1410418c83ddca6c0bc684691c2a47a1
+    pristine_git_object: 8d87f08674cbc6220bb9579877c6a0d8908b11ed
   src/glean/api_client/models/platformmodelendpoints.py:
     id: 22d44128721c
     last_write_checksum: sha1:6e2c8109f5927d0b34b639304946a10852b8b310
@@ -7386,8 +7490,8 @@ trackedFiles:
     pristine_git_object: a45d8d25fd6a51a275d460331c1037cb54523db8
   src/glean/api_client/models/platformproblemdetailcode.py:
     id: 3aa0b8193255
-    last_write_checksum: sha1:02e1b32d25e847fafc71ab23410aa8dfb4f7ce40
-    pristine_git_object: 64df6ec75c2cd64925830dde71be8c8979eefed2
+    last_write_checksum: sha1:348de25dd0fa35361008bae85f866b7735b2fc48
+    pristine_git_object: c86b83dc33853c0a30b82f2c3a75292b43b180cf
   src/glean/api_client/models/platformproblemdetailerror.py:
     id: ea67cf68f170
     last_write_checksum: sha1:c34393c23b8a4fa18142871df04a879726d5e1ad
@@ -7684,6 +7788,50 @@ trackedFiles:
     id: e0f28c4af07a
     last_write_checksum: sha1:281af6d8d8bcfee6cf9cc215f4319f374bc1a2b5
     pristine_git_object: 840c15bf21b4aaaf3f386a7c6a3c9e40d5c6d195
+  src/glean/api_client/models/platformupdateusagepoolsrequest_union.py:
+    id: 098f42fb3ea2
+    last_write_checksum: sha1:66f773905d9dcf0925669110638ae55a94aa3d40
+    pristine_git_object: d1ca5955ded3806c065d65f5883b1880d69d9fd5
+  src/glean/api_client/models/platformusagedepartmentpool.py:
+    id: 8b427c8e5ba9
+    last_write_checksum: sha1:2521cfed26279b67b776babd5e2d257864144134
+    pristine_git_object: b98b06f9ce27e9c93d25c8572758bbff2d42fd12
+  src/glean/api_client/models/platformusageidpgrouppool.py:
+    id: 9c7524a58dce
+    last_write_checksum: sha1:d3b0fb15fe2acb771dea108288d2ae939b53d30e
+    pristine_git_object: bbfe8dcd4acadc74107f8b0e9573c27cdd47b866
+  src/glean/api_client/models/platformusageidpgrouppoolupdate.py:
+    id: f58cee04cb3d
+    last_write_checksum: sha1:3343f3f3d3a0a8c7e095690de522ac5a08b8b1fc
+    pristine_git_object: ba5c90e660866e59cc35a7a7b604a910f3f51cce
+  src/glean/api_client/models/platformusagepoolcapacity.py:
+    id: e68fa20667cb
+    last_write_checksum: sha1:2f608af39b573388afffcfbd5ec155739dc00693
+    pristine_git_object: cdea76444597a92d51c13aba3220caf9c73de1bb
+  src/glean/api_client/models/platformusagepoolgroupingmode.py:
+    id: 679bcc9a26fb
+    last_write_checksum: sha1:ac20efc1a1af97373b7bbe82d982219d8dd4c88f
+    pristine_git_object: 0a376f640684b54e35a617fbecec92c0a84253db
+  src/glean/api_client/models/platformusagepoolmode.py:
+    id: 7aeb97083e2d
+    last_write_checksum: sha1:eabf43ec12e77abc209ad6bedb9cd316e6d15701
+    pristine_git_object: fd1f6845fb447282e3df84f63c8fa41f9ba7a715
+  src/glean/api_client/models/platformusagepoolnotifyaction.py:
+    id: a13a1e44a384
+    last_write_checksum: sha1:9d877214f008f572122ed50d396ad6e79ee40704
+    pristine_git_object: db0d266cd09887bfad6337ef386b7054f85d44ea
+  src/glean/api_client/models/platformusagepoolnotifyactiontype.py:
+    id: ecfd42f43b49
+    last_write_checksum: sha1:70d1129bed4731f723900098e4d3918c8dcc9ed8
+    pristine_git_object: 8ddc20d0f7525cdff825f2585fb7fb036aa42185
+  src/glean/api_client/models/platformusagepoolsresource.py:
+    id: 084e50fc14bd
+    last_write_checksum: sha1:4416dca950c377c75e2255abc99516ac2bf67824
+    pristine_git_object: 32595e401f1e0439c367d758af936c7d54b3dd25
+  src/glean/api_client/models/platformusagepoolsresponse.py:
+    id: 259f0625642d
+    last_write_checksum: sha1:0b3d3f962ba7b8a975e3beabc7aaabd4e03286d7
+    pristine_git_object: ac5f3da49634dba1a38b2f7bb6e8e5fb24647fbb
   src/glean/api_client/models/platformuser.py:
     id: 184a8efd11c3
     last_write_checksum: sha1:b281e798aa3faf9dd1ac9ba5c09d77584db7e60a
@@ -7830,8 +7978,8 @@ trackedFiles:
     pristine_git_object: e2b11328dc2be51cf3df2012ecbfdd273340aa12
   src/glean/api_client/models/reminderrequest.py:
     id: b74a3f389e9a
-    last_write_checksum: sha1:9c3222ce9566e2aea6d0c3d990ba8de594135ee8
-    pristine_git_object: 1eb84d5e7400ef337b9096fa402f30c59c243512
+    last_write_checksum: sha1:fa4e62d91a195ee17dd44a6eb949b59df41466fc
+    pristine_git_object: 7bc3957d3b75a5089e3b34f753e0304e1a6fadcb
   src/glean/api_client/models/reportstatusresponse.py:
     id: 772284b8ed0e
     last_write_checksum: sha1:6e750c952c0fe80580d4d582c3c6bdf09871ec0a
@@ -8294,16 +8442,16 @@ trackedFiles:
     pristine_git_object: 2ed9929b6b956ace3b06fe28f245dc35547b6803
   src/glean/api_client/models/verifyrequest.py:
     id: 7a0d65d316c5
-    last_write_checksum: sha1:55e782cb3d603daad9efb7e48ef44bdfd101d42b
-    pristine_git_object: 57b1ea17c460da69317ac2d44a365f7e6ce6b5c6
+    last_write_checksum: sha1:9e17471e23d58ffcaaad97df4a735f55aec977b9
+    pristine_git_object: 2bf641b3ce4653cef23cce69d83d8e187585de28
   src/glean/api_client/models/viewerinfo.py:
     id: dc44fac102b9
     last_write_checksum: sha1:4946289b9edd273d0bc5672e6e95d00f7af16449
     pristine_git_object: 566a33823da5d3b2c4bcb36ea54ab7fcb66b81aa
   src/glean/api_client/models/workflow.py:
     id: e59e0fe5f663
-    last_write_checksum: sha1:068e81afcedac848cc8054e02731b33285bdbd40
-    pristine_git_object: ed90391bc1c5d0fd32e0623ad6c9b5b133443dae
+    last_write_checksum: sha1:c448b75ad667a7e296fc9a819551f3cc03728a80
+    pristine_git_object: 927e7a1d1759ba6d72ee5c23642a665dd96dfa96
   src/glean/api_client/models/workflowfeedbackinfo.py:
     id: 720e747620b1
     last_write_checksum: sha1:86109c7636a3ca35cee7adcbb55313a8bb521252
@@ -8334,8 +8482,8 @@ trackedFiles:
     pristine_git_object: a3908d2be574cf4c266fa0f09ca082250cba2108
   src/glean/api_client/pins.py:
     id: 4a37ead65f8a
-    last_write_checksum: sha1:c7450cc90686c4d28a69a650a802b80ad707ab16
-    pristine_git_object: 5c3db3cd2e303abbdee16d244bc1e3403adf63f5
+    last_write_checksum: sha1:11961c421ea9a20beb343a4c9121421ad39a2966
+    pristine_git_object: 222a6c77f1cfeadca856089f44210c5f43eb6147
   src/glean/api_client/policies.py:
     id: 680f941e0620
     last_write_checksum: sha1:455305c41bbf608e7c7e4905017aa49ebd5e6cbb
@@ -8384,6 +8532,10 @@ trackedFiles:
     id: 436a12e02484
     last_write_checksum: sha1:e870c606f0b3cfb19df6cce132a062bdb3ebb1c8
     pristine_git_object: 795420690ec7f336d8ee2648b6d6c718984a5cc8
+  src/glean/api_client/usage.py:
+    id: 0b70da024ea5
+    last_write_checksum: sha1:6346b12f13aa6c7dd8510090f12c4e13c9b121bf
+    pristine_git_object: 1ca9c214baa801a9ecfca343aa2fe9a0f780d62d
   src/glean/api_client/users.py:
     id: f7d2f9613f16
     last_write_checksum: sha1:1b0d836cdb2e5cb3298b345f44328d0a28f0b1eb
@@ -8530,8 +8682,8 @@ trackedFiles:
     pristine_git_object: 5d86a6fec60596301e276b69a67329becdb53d3b
   tests/mockserver/internal/handler/generated_handlers.go:
     id: 61ac4f7cce9e
-    last_write_checksum: sha1:e9caa10c7c20e44c2cf24b7462b8308587c088eb
-    pristine_git_object: cc22a35a81119b30576594a97e88895e67bd71f2
+    last_write_checksum: sha1:d3c41c57e6b8f5711628f48ef8f4b5ba592273d3
+    pristine_git_object: 578d342d3ff8931c14309ba155d983b4923efbaf
   tests/mockserver/internal/handler/pathdeleterestapiindexcustommetadataschemagroupname.go:
     id: 979e4583765b
     last_write_checksum: sha1:2615bb2fcb7c82c3967985727a99ccee31262b1f
@@ -8560,6 +8712,10 @@ trackedFiles:
     id: f4fe4cc2d9ca
     last_write_checksum: sha1:fb48a2130e74603e87bebab6420cca60c5e565cf
     pristine_git_object: 821705e27d3690070fb3f62597b6a9d935f81de0
+  tests/mockserver/internal/handler/pathgetapiadminusagepools.go:
+    id: c81cf89b92ea
+    last_write_checksum: sha1:1fb568ba3a1d85bf19ee5661b26aa5df3782c622
+    pristine_git_object: 45cdd3a93e53029dfc33a1ccb7366e7b280f5d0d
   tests/mockserver/internal/handler/pathgetapiagentsagentid.go:
     id: 118e0c46ba00
     last_write_checksum: sha1:6f390c554aa2ecad97dd334a79b9a840927d3dbd
@@ -8732,6 +8888,10 @@ trackedFiles:
     id: 1598fa297cf6
     last_write_checksum: sha1:27b09c102be1e3dbdd257f3b0902149c7421aa1c
     pristine_git_object: f09b7b8ab644b231717f1fefda656215ba525613
+  tests/mockserver/internal/handler/pathpatchapiadminusagepools.go:
+    id: 618e4686428f
+    last_write_checksum: sha1:c8d778d2bfd1a7484c8215bdf865b9192ae1ae38
+    pristine_git_object: 0ed7fe601acc86de293957b98faa691d4181aadf
   tests/mockserver/internal/handler/pathpatchapiagentsagentid.go:
     id: e2e85989a5da
     last_write_checksum: sha1:697fa2372b4203af4ee6235bbf05e842d7677a06
@@ -9006,8 +9166,8 @@ trackedFiles:
     pristine_git_object: 129935ef0d7668276c5fd8667b5914aee286a02c
   tests/mockserver/internal/handler/pathpostrestapiv1createcollection.go:
     id: 3fb93a419933
-    last_write_checksum: sha1:a962dbb2ae86b37a7ce1a9a75051e3a53774d825
-    pristine_git_object: d4567c86ec09af30e08b070e7fed06b590c879d5
+    last_write_checksum: sha1:e87f7c9635b993f7346f4eb34d8956c05099c193
+    pristine_git_object: 8e2b305375183945d883aa06d95b62208141eacf
   tests/mockserver/internal/handler/pathpostrestapiv1createshortcut.go:
     id: 8d9d3abb0c34
     last_write_checksum: sha1:7f66c14a0d204a59a3eac0aca69376e5582b749e
@@ -10956,14 +11116,18 @@ trackedFiles:
     id: 56818bc51e4c
     last_write_checksum: sha1:bbf935c2ad2c386724947860646c2fa87ef62912
     pristine_git_object: 748cce2187ce54583c2c9d79c57cfb1ceee1576b
+  tests/mockserver/internal/sdk/models/components/platformchatjsonschemaformat.go:
+    id: cc1306c208a9
+    last_write_checksum: sha1:689ced4512771dfc452efa44a63c891d353fb318
+    pristine_git_object: f033dabd636fe245c71e6b4dd8dc9a91fa0b6a6a
   tests/mockserver/internal/sdk/models/components/platformchatoutputmessage.go:
     id: 7ca1fc5cc683
     last_write_checksum: sha1:28f0a1410b46fe94acb6352ecd53ae697129f270
     pristine_git_object: 6fdf4761ee6143f7cd0efbcb94bc82ffa8a07825
   tests/mockserver/internal/sdk/models/components/platformchatoutputtextcontent.go:
     id: b5d5f31f9886
-    last_write_checksum: sha1:84fd937bf3e717c28e67b4d242654d09225657b8
-    pristine_git_object: 9d5e592ccb411b9d1e3733bbb183c3b304b57f0b
+    last_write_checksum: sha1:43d24ed90fda6857f4a05c0d655d7ee5c0f9a801
+    pristine_git_object: 6526a822cce5458220df2d8dbdd56ba8df33a2d0
   tests/mockserver/internal/sdk/models/components/platformchatpersonsource.go:
     id: b44852860bd9
     last_write_checksum: sha1:86aeb89d789bbee1696f53f51e61c9398df023df
@@ -11024,6 +11188,10 @@ trackedFiles:
     id: cb4b807c5c50
     last_write_checksum: sha1:c21f1999b3fefb8a0cfd44c8d5849a078ade7b95
     pristine_git_object: 907020bf0ddc20db70d62c2e848bc44fdd614e98
+  tests/mockserver/internal/sdk/models/components/platformchattextformat.go:
+    id: 14602a472dd8
+    last_write_checksum: sha1:c9aa8afcb7bbb4bc6c127766579157603ab89b04
+    pristine_git_object: 271700e1b5d4ee855317aaf071a59f00fc58aa58
   tests/mockserver/internal/sdk/models/components/platformchatupdaterequest.go:
     id: 9f1fca4acef9
     last_write_checksum: sha1:6a8ab9cd73146ce1f2ca1bf518324c2346294096
@@ -11194,8 +11362,8 @@ trackedFiles:
     pristine_git_object: 856e4339eeb2c82bdd551b74a2352446fe0dd722
   tests/mockserver/internal/sdk/models/components/platformmodelchatendpoint.go:
     id: baf8a9913d78
-    last_write_checksum: sha1:aa2c55769b7497cf1e6bc6f8700513d9e5c3cc0f
-    pristine_git_object: 46e7f15c9a58d1928d47ae35fa6d6dee53bd6fad
+    last_write_checksum: sha1:445b33641c48d6526702f2d0fec78d2e35ac3d1b
+    pristine_git_object: 000ec7a29ada973e4c515733370de7c6d3ae8fc3
   tests/mockserver/internal/sdk/models/components/platformmodelendpoints.go:
     id: 3178ef28f7f7
     last_write_checksum: sha1:357cae15f7b19532191f77e3d0cef062d5256657
@@ -11250,8 +11418,8 @@ trackedFiles:
     pristine_git_object: 2a5de3d4822c76c0989b33fed1058d77dfed555c
   tests/mockserver/internal/sdk/models/components/platformproblemdetailcode.go:
     id: bc7ce56d1a6c
-    last_write_checksum: sha1:cf8af9646766b43a0d07b36e70d1c5ff83b03b88
-    pristine_git_object: 0b88244f4cf9f15effadc48739b7c421aabe5cac
+    last_write_checksum: sha1:993eae7785861407fbed3742e7ec052e599b0021
+    pristine_git_object: 6cb98d7fc2e91faa7827940d258103aed6352ffa
   tests/mockserver/internal/sdk/models/components/platformproblemdetailerror.go:
     id: 045ae4dc7a98
     last_write_checksum: sha1:ef1a14a98d32f453603c71bcf9e30ba847c3380b
@@ -11548,6 +11716,50 @@ trackedFiles:
     id: 5b5f73675f76
     last_write_checksum: sha1:a03d589d633dc8d71de8fd518bf2f5c74cbd188a
     pristine_git_object: 37e3839a1c6f15e3a080cac39087270190183b11
+  tests/mockserver/internal/sdk/models/components/platformupdateusagepoolsrequestunion.go:
+    id: 1adf58d3937e
+    last_write_checksum: sha1:20a04ee798324048ba9ee066c4288daea683894f
+    pristine_git_object: b7b02b4e40c3ea8e97dc29ec95369ec3a74379d1
+  tests/mockserver/internal/sdk/models/components/platformusagedepartmentpool.go:
+    id: 5c925a8c6608
+    last_write_checksum: sha1:dc1c6d974c9fcf50201f4b5dd709d3fce1f1e18e
+    pristine_git_object: 1afcc18b1d63737269df2e11546e918878702585
+  tests/mockserver/internal/sdk/models/components/platformusageidpgrouppool.go:
+    id: 71ae06451ee2
+    last_write_checksum: sha1:b1697c9aff35b8bd2da02ece28520cca27ce63a1
+    pristine_git_object: e28554bf2de56b3a04833bb6aea5d80274cf15f7
+  tests/mockserver/internal/sdk/models/components/platformusageidpgrouppoolupdate.go:
+    id: d3e89508a9e0
+    last_write_checksum: sha1:d2f383327c9d842079bb8f55893f0c667a87d5b7
+    pristine_git_object: 841dee704d5b9ac4c931be0763ff156951bb99a4
+  tests/mockserver/internal/sdk/models/components/platformusagepoolcapacity.go:
+    id: ccb229febd67
+    last_write_checksum: sha1:9e43431c43f59162ca3093dcb6d3f56ec04cb3d3
+    pristine_git_object: 7d604e37f01541ced1e792c4be8005b23548490c
+  tests/mockserver/internal/sdk/models/components/platformusagepoolgroupingmode.go:
+    id: 5efa97f9f69a
+    last_write_checksum: sha1:040ad3dcebbdf2a1e502ac20ec2ac12998452010
+    pristine_git_object: ab3eb1ea9df1cc0d97cd27656fb9d1af5500b271
+  tests/mockserver/internal/sdk/models/components/platformusagepoolmode.go:
+    id: 2e5d15462372
+    last_write_checksum: sha1:92fdea91999fe934a0d4fc808b9399052b806349
+    pristine_git_object: 77a613a440499d260d1987bd401ff162abaec115
+  tests/mockserver/internal/sdk/models/components/platformusagepoolnotifyaction.go:
+    id: 0609e056cf0e
+    last_write_checksum: sha1:70f7c9ff818abe1a13a75299534bc0b76f45c739
+    pristine_git_object: cb035c649048c5bbb4c596f70bceb243bb3cf6a6
+  tests/mockserver/internal/sdk/models/components/platformusagepoolnotifyactiontype.go:
+    id: 491d84d87a62
+    last_write_checksum: sha1:ddb3674be9b5273d87834033fe9458cb1d9111df
+    pristine_git_object: 3823d888d62825956b998610c5bae7e759bde6a0
+  tests/mockserver/internal/sdk/models/components/platformusagepoolsresource.go:
+    id: 937ba0d85f1f
+    last_write_checksum: sha1:f10d7fd3b347fd99c19d86c0b53eb22a37549ea0
+    pristine_git_object: e3d2ae020bd0d12a0ada6ecc1cce61fb91a18330
+  tests/mockserver/internal/sdk/models/components/platformusagepoolsresponse.go:
+    id: d772a6ac9893
+    last_write_checksum: sha1:70e888e08804d0f58ab39199207adbde661ce338
+    pristine_git_object: a1d33071f8110285c0f9b165a76ebe6aefb326d9
   tests/mockserver/internal/sdk/models/components/platformuser.go:
     id: 961922c353ea
     last_write_checksum: sha1:0c2873a4a82913826a9509e6da2fc61d5b252f1c
@@ -11658,8 +11870,8 @@ trackedFiles:
     pristine_git_object: 709f6d07da8a02b7580ebd716a036d658fc1173f
   tests/mockserver/internal/sdk/models/components/reminderrequest.go:
     id: df52737c1765
-    last_write_checksum: sha1:e4506d01c8741bc7a2aa6b4b69c827fd69521019
-    pristine_git_object: 2acef466d975bdc9452245f727ecc04c4661c0b0
+    last_write_checksum: sha1:af783da5f13dcac5af0e90847be1b914ea2ccf70
+    pristine_git_object: 8f1fad897047bd1f5335ebd242a430aa262a7863
   tests/mockserver/internal/sdk/models/components/reportstatusresponse.go:
     id: d63aa5c44265
     last_write_checksum: sha1:60d220084611356646920497deef3cf84950f42c
@@ -12082,16 +12294,16 @@ trackedFiles:
     pristine_git_object: 21130650925fe14bbe2c8785cd2a86ef1c741a66
   tests/mockserver/internal/sdk/models/components/verifyrequest.go:
     id: 0db56cb0f0c8
-    last_write_checksum: sha1:6ed93a7c41724898fd705d7df54c28118bf91a16
-    pristine_git_object: 15203a114250b99f9e35adab62182f9a4bd53d39
+    last_write_checksum: sha1:73acdd7faa1b33fa19f2d19dad97ee546a3ee8d4
+    pristine_git_object: 1e99fb0df22a24d08956432c49d9f7cfda09c5c3
   tests/mockserver/internal/sdk/models/components/viewerinfo.go:
     id: 35ffe4bbefe0
     last_write_checksum: sha1:a7628bd77b55c8311f6bba640074981a51049f44
     pristine_git_object: f5c8dfc670999cfde6c11bc97c41954d1917a44e
   tests/mockserver/internal/sdk/models/components/workflow.go:
     id: 229cbc0e7f6f
-    last_write_checksum: sha1:7d70f02ad48b44fbb70964d55c7c526193bd3fe7
-    pristine_git_object: 3ecfc4d2a8f3e4fa0816772f3dbbda11dc607bbb
+    last_write_checksum: sha1:bf07b7cf36d58ff6ca8e34ca59c87e87b0454eb7
+    pristine_git_object: bace37c05be915fa50c1b06d7fa2e8c3ba03e3fc
   tests/mockserver/internal/sdk/models/components/workflowfeedbackinfo.go:
     id: 3350baa380bd
     last_write_checksum: sha1:e83201757ba4ca252540178da99566e8c3c93541
@@ -12138,8 +12350,8 @@ trackedFiles:
     pristine_git_object: 268debd0ad4d756d0912a7dd8029ed9da77ca8fc
   tests/mockserver/internal/sdk/models/operations/chat.go:
     id: 3b631354e272
-    last_write_checksum: sha1:912f88721e13182c8db57ff699bf90faa6865361
-    pristine_git_object: 49fd7fcbc8b92e73bd4a559d62bdda1bf1dc47ef
+    last_write_checksum: sha1:62f3c5fecdb6b2633369a52d509c9f2041d3e499
+    pristine_git_object: 930adb88bd0dee0d1f8bd898a25deb6133f9164b
   tests/mockserver/internal/sdk/models/operations/chatstream.go:
     id: 2d65fe2a6633
     last_write_checksum: sha1:ac01f35846b6c0e5b8fb7165a9d3ce40c4e680a6
@@ -12468,6 +12680,14 @@ trackedFiles:
     id: b5e6d7f00d94
     last_write_checksum: sha1:95f73d040ac4a44a5cadd8681ec08affd1f98efe
     pristine_git_object: 8fa6f67a405723285548c5033af9f1d704c73dcf
+  tests/mockserver/internal/sdk/models/operations/platformadminusagepoolsget.go:
+    id: 82a5eda2ed85
+    last_write_checksum: sha1:246d82feb3d90171eb52ef235b9886bc43498df2
+    pristine_git_object: 4160629c3eebfae900df1dbdc76094ab55046dc5
+  tests/mockserver/internal/sdk/models/operations/platformadminusagepoolsupdate.go:
+    id: 6cfb719ef335
+    last_write_checksum: sha1:e80c0bd646a29612fe7b86d221b7fa7f37b1b4ba
+    pristine_git_object: 334e3bfb48a13bf1626687bde07a3f16a779a2bd
   tests/mockserver/internal/sdk/models/operations/platformagentscancelrun.go:
     id: 0800b4f494e5
     last_write_checksum: sha1:f3a34b2edcd1f6ab42bfa6a8f55deb5176026f4f
@@ -12542,12 +12762,12 @@ trackedFiles:
     pristine_git_object: ce6b5e3f42c7e1868e5e6abf610a593e06c7bc7a
   tests/mockserver/internal/sdk/models/operations/platformchatcreate.go:
     id: 38da4ead08a1
-    last_write_checksum: sha1:8fa2a5d0453445ec740deafe1d60299a2d61bc16
-    pristine_git_object: 2b6e811740e2156d23638cea4482ca3f70bb816a
+    last_write_checksum: sha1:989da001b45ab66d1b04aadbfc8339aa3a96e804
+    pristine_git_object: d6d557fd65ff91d4b47ea86903291e70e3789167
   tests/mockserver/internal/sdk/models/operations/platformchatcreatestream.go:
     id: 32e8d932ca7e
-    last_write_checksum: sha1:31ca2168c0cc086b0bdfa8ff3c836695843f7d52
-    pristine_git_object: ddcd20077409420e9dae114eb8b743255d8f7860
+    last_write_checksum: sha1:eea8e64732627f316d28ea294fde78e16d33459f
+    pristine_git_object: f9d1fb4283b1107777356c714fad229d3665f7a6
   tests/mockserver/internal/sdk/models/operations/platformchatresume.go:
     id: 1b30196a6cf3
     last_write_checksum: sha1:3bbaf27bb4dd8d1a84336d97e63dce166efb1c6c
@@ -13170,8 +13390,8 @@ trackedFiles:
     pristine_git_object: 839a973d9a0c4243b453cba121087bb921380823
   tests/test_messages.py:
     id: be23089b1f8b
-    last_write_checksum: sha1:618eb93783bba5d9b9f2f228416ee688c978f51f
-    pristine_git_object: 45f679f39b538e33ab806133cd9a00741b2c742d
+    last_write_checksum: sha1:e2d6779abf3562c98de25c298ddb338f0efdd225
+    pristine_git_object: ca6a9f4bdb3465e8538470fc6dc97147ea387499
   tests/test_models.py:
     id: 044905dfea3f
     last_write_checksum: sha1:da2e3fda84945955a1876c7f7337b743857859fe
@@ -13202,24 +13422,24 @@ trackedFiles:
     pristine_git_object: 526919dd9f43054d8d75711a293a78e098117a59
   tests/test_summarize.py:
     id: a255d8a6f627
-    last_write_checksum: sha1:9f60f91ee4cf9823cea215f0c4f353150a8b5881
-    pristine_git_object: c4e7b70878129e496b533a1fb8bc1c45e8a69c45
+    last_write_checksum: sha1:947d3fb99dd0a1c08cda6ac176caeb76b0e3a28b
+    pristine_git_object: cbf11725280228011e7e4ede8615b429132da7a4
   tests/test_tools.py:
     id: 70889bdf7321
     last_write_checksum: sha1:474f60fca9f3dbfa783d7f3b822c0f44748ad915
     pristine_git_object: 06c1848106adc7591ba0f8504fa940f5e571c366
   tests/test_triggers.py:
     id: 99ebb55d09b2
-    last_write_checksum: sha1:136faefab3c6608414a2c7d41443176f193672ef
-    pristine_git_object: 76fa6ccf90653934663f24f14f224b659a40246d
+    last_write_checksum: sha1:11c8d5cb3ca6aac95839ef3f0d03a8d5c1bfa0db
+    pristine_git_object: e70ef91b6307a7039314168c37fafefdd0a767c1
   tests/test_troubleshooting.py:
     id: 784c409f631e
     last_write_checksum: sha1:35f2b1f107808eddc42b2ad5b897b835ca3a6778
     pristine_git_object: f954ddbffe4ce34f46281aff97962cec2a86fab3
   tests/test_usage.py:
     id: bd2595a1d8d5
-    last_write_checksum: sha1:a6bdac7254f5808e50572431e2c8aa4223245cff
-    pristine_git_object: 288dc35b26477180ee0c6f5b1b74d55b5df04a21
+    last_write_checksum: sha1:e9694a4e028c07532db6c441648d1f09ad31b832
+    pristine_git_object: f65f9c9edd1072f34c08d018ba96b68cb7c4a03d
   tests/test_users.py:
     id: 439ef3f92479
     last_write_checksum: sha1:55cd77a7903b65e43de4ec5f29829838d9136fa9
@@ -13302,7 +13522,7 @@ examples:
         application/json: {"messages": [{"author": "USER", "fragments": [{"text": "What are the company holidays this year?"}], "messageType": "CONTENT"}]}
       responses:
         "200":
-          application/json: {"messages": [{"agentConfig": {"agent": "DEFAULT", "mode": "DEFAULT"}, "author": "GLEAN_AI", "fragments": [{"text": "There are no holidays!"}], "messageType": "CONTENT", "hasMoreFragments": false}]}
+          application/json: {"messages": [{"agentConfig": {"agent": "DEFAULT", "mode": "DEFAULT"}, "author": "GLEAN_AI", "fragments": [{"text": "There are no holidays!"}], "messageType": "CONTENT", "hasMoreFragments": false}, {"agentConfig": {"agent": "DEFAULT", "mode": "DEFAULT"}, "author": "GLEAN_AI", "fragments": [{"text": "There are no holidays!"}], "messageType": "CONTENT", "hasMoreFragments": false}]}
     gptAgentExample:
       requestBody:
         application/json: {"messages": [{"author": "USER", "fragments": [{"text": "Who was the first person to land on the moon?"}], "messageType": "CONTENT"}], "agentConfig": {"agent": "GPT"}}
@@ -13422,6 +13642,8 @@ examples:
           application/json: {"agent_id": "mho4lwzylcozgoc2", "name": "HR Policy Agent", "input_schema": {}, "output_schema": {}}
         "404":
           application/json: {}
+        "422":
+          application/json: {}
   searchAgents:
     speakeasy-default-search-agents:
       requestBody:
@@ -13442,6 +13664,8 @@ examples:
           application/json: {}
         "422":
           application/json: {"message": "<value>", "authenticationSuggestions": [{"requestType": "EXECUTION", "requestId": "<id>"}]}
+        "409":
+          application/json: {}
   createAndWaitRun:
     speakeasy-default-create-and-wait-run:
       requestBody:
@@ -14493,7 +14717,7 @@ examples:
   platform-triggers-create:
     speakeasy-default-platform-triggers-create:
       requestBody:
-        application/json: {"preset_id": "GITHUB_1", "inputs": {"repository": "{repository}"}, "delivery": {"webhook_url": "https://example.com/webhook"}}
+        application/json: {"preset_id": "github.pull_request.review_requested", "inputs": {"repository": "{repository}"}, "delivery": {"webhook_url": "https://example.com/webhook"}}
       responses:
         "201":
           application/json: {"trigger": {"trigger_id": "trigger_test_123", "preset_id": "GITHUB_1", "description": "Reviews I am tagged on, sent to my team's review channel", "status": "ENABLED", "inputs": {"repository": "acme/payments-api"}, "delivery": {"webhook_url": "https://customer.app/webhook"}, "created_at": "2025-08-17T18:19:46.877Z", "updated_at": "2024-09-14T03:27:40.201Z", "signing_secret": "whsec_xxx"}, "request_id": "<id>"}
@@ -15060,6 +15284,26 @@ examples:
       responses:
         "200":
           application/x-ndjson: "<value>"
+  platform-admin-usage-pools-get:
+    speakeasy-default-platform-admin-usage-pools-get:
+      responses:
+        "200":
+          application/json: {"usage_pools": {"grouping_mode": "DEPARTMENT", "capacity": {"used_count": 373742, "max_count": 980327}, "idp_groups": [], "departments": []}, "request_id": "<id>"}
+        "400":
+          application/problem+json: {"type": "https://developers.glean.com/errors/invalid-cursor", "title": "Invalid Pagination Cursor", "status": 400, "detail": "The provided cursor has expired. Start a new search to get a fresh cursor.\n", "code": "invalid_cursor", "documentation_url": "https://developers.glean.com/errors/invalid-cursor", "request_id": "req_7f8a9b0c1d2e", "errors": [{"pointer": "/messages/0/role", "detail": "Must be one of: USER, GLEAN_AI.", "code": "invalid_cursor"}]}
+        "500":
+          application/problem+json: {"type": "https://developers.glean.com/errors/invalid-cursor", "title": "Invalid Pagination Cursor", "status": 400, "detail": "The provided cursor has expired. Start a new search to get a fresh cursor.\n", "code": "invalid_cursor", "documentation_url": "https://developers.glean.com/errors/invalid-cursor", "request_id": "req_7f8a9b0c1d2e", "errors": [{"pointer": "/messages/0/role", "detail": "Must be one of: USER, GLEAN_AI.", "code": "invalid_cursor"}]}
+  platform-admin-usage-pools-update:
+    speakeasy-default-platform-admin-usage-pools-update:
+      requestBody:
+        application/json: {"idp_group_updates": [{"idp_group_id": "<id>", "mode": "DEDICATED"}]}
+      responses:
+        "200":
+          application/json: {"usage_pools": {"grouping_mode": "IDP_GROUP", "capacity": {"used_count": 708508, "max_count": 564029}, "idp_groups": [], "departments": []}, "request_id": "<id>"}
+        "400":
+          application/problem+json: {"type": "https://developers.glean.com/errors/invalid-cursor", "title": "Invalid Pagination Cursor", "status": 400, "detail": "The provided cursor has expired. Start a new search to get a fresh cursor.\n", "code": "invalid_cursor", "documentation_url": "https://developers.glean.com/errors/invalid-cursor", "request_id": "req_7f8a9b0c1d2e", "errors": [{"pointer": "/messages/0/role", "detail": "Must be one of: USER, GLEAN_AI.", "code": "invalid_cursor"}]}
+        "500":
+          application/problem+json: {"type": "https://developers.glean.com/errors/invalid-cursor", "title": "Invalid Pagination Cursor", "status": 400, "detail": "The provided cursor has expired. Start a new search to get a fresh cursor.\n", "code": "invalid_cursor", "documentation_url": "https://developers.glean.com/errors/invalid-cursor", "request_id": "req_7f8a9b0c1d2e", "errors": [{"pointer": "/messages/0/role", "detail": "Must be one of: USER, GLEAN_AI.", "code": "invalid_cursor"}]}
 examplesVersion: 1.0.2
 generatedTests:
   activity: "2025-04-28T22:05:12+01:00"
@@ -15292,7 +15536,9 @@ generatedTests:
   listguardrailsviolationsexports: "2026-12-10T21:56:55Z"
   getguardrailsviolationsexport: "2026-12-10T21:56:55Z"
   downloadguardrailsviolationsexport: "2026-12-10T21:56:55Z"
-releaseNotes: "## Python SDK Changes:\n* `glean.client.search.query_as_admin()`: \n  *  `request.source_document.metadata.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n  *  `response.results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.search.retrieve_feed()`: \n  *  `request.categories[].enum(lookback)` **Added**\n  *  `response.results[]` **Changed** (Breaking ⚠️)\n* `glean.indexing.people.bulk_index_teams()`: \n  *  `request.teams[].emails[]` **Changed** (Breaking ⚠️)\n* `glean.indexing.people.index_team()`: \n  *  `request.team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.verification.verify()`:  `response.metadata.last_verifier.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.verification.list()`:  `response.documents[].metadata.last_verifier.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.verification.add_reminder()`:  `response.metadata.last_verifier.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.shortcuts.update()`: \n  *  `request.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n  *  `response.shortcut.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.shortcuts.list()`:  `response.shortcuts[].added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.shortcuts.retrieve()`:  `response.shortcut.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.shortcuts.create()`: \n  *  `request.data.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n  *  `response.shortcut.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.entities.read_people()`:  `response.results[].related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.entities.list()`:  `response.results[].related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.search.query()`: \n  *  `request.source_document.metadata.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n  *  `response.results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.search.recommendations()`: \n  *  `request.source_document.metadata.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n  *  `response.results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.collections.add_items()`:  `response.collection.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.search.autocomplete()`:  `response.results[].document.metadata.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.pins.create()`:  `response.attribution.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.announcements.create()`: \n  *  `request.body.structured_list[].document.metadata.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n  *  `response.body.structured_list[].document.metadata.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.announcements.update()`: \n  *  `request.body.structured_list[].document.metadata.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n  *  `response.body.structured_list[].document.metadata.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.answers.create()`: \n  *  `request.data.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n  *  `response.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.answers.update()`: \n  *  `request.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n  *  `response.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.answers.retrieve()`:  `response.answer_result.answer.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.answers.list()`:  `response.answer_results[].answer.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.chat.create()`: \n  *  `request.messages[].citations[].source_document.metadata.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n  *  `response.messages[].citations[].source_document.metadata.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.chat.retrieve()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n  *  `error.created_by.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.chat.list()`:  `response.chat_results[].chat.created_by.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.chat.create_stream()`: \n  *  `request.messages[].citations[].source_document.metadata.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.agents.create()`:  `response.workflow.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.collections.delete_item()`:  `response.collection.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.pins.list()`:  `response.pins[].attribution.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.collections.retrieve()`:  `response.collection.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.agents.import()`:  `response.workflow_result.workflow.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.collections.update()`: \n  *  `request.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n  *  `response.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.collections.update_item()`:  `response.collection.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.collections.create()`: \n  *  `request.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n  *  `response.union(class (0)).collection.added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.collections.list()`:  `response.collections[].added_roles[].person.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.documents.retrieve()`:  `response.documents.Map<DocumentOrError>.union(Document).metadata.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.documents.retrieve_by_facets()`:  `response.documents[].metadata.author.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.insights.retrieve()`:  `response.glean_assist.activity_insights[].user.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.messages.retrieve()`:  `response.search_response.results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.pins.update()`:  `response.attribution.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.client.pins.retrieve()`:  `response.pin.attribution.related_documents[].results[].structured_results[].team.emails[]` **Changed** (Breaking ⚠️)\n* `glean.agents.search()`: \n  *  `request` **Changed**\n  *  `response` **Changed**\n* `glean.agents.create()`: \n  *  `request.draft` **Added**\n  *  `response.agent.is_draft` **Added**\n* `glean.agents.get()`: \n  *  `request.state` **Added**\n  *  `response.agent.is_draft` **Added**\n* `glean.triggers.search_preset_events()`:  `response.results[].reason` **Changed**\n* `glean.triggers.search_events()`:  `response.results[].reason` **Changed**\n* `glean.admin.agents.list()`:  `response.results[].is_draft` **Added**\n* `glean.agents.create_run()`:  `response.run.status.enum(requires_input)` **Added**\n* `glean.agents.list_versions()`: **Added**\n* `glean.client.activity.feedback()`:  `request.feedback1` **Changed**\n* `glean.agents.update()`: \n  *  `request.draft` **Added**\n  *  `response.agent.is_draft` **Added**\n* `glean.agents.list_runs()`: **Added**\n* `glean.client.agents.guardrails.violations.download()`: **Added**\n* `glean.client.agents.guardrails.violations.retrieve()`: **Added**\n* `glean.client.agents.guardrails.violations.list()`: **Added**\n* `glean.client.agents.guardrails.violations.create()`: **Added**\n* `glean.agents.delete_version()`: **Added**\n* `glean.agents.get_version()`: **Added**\n* `glean.agents.create_version()`: **Added**\n"
+  platform-admin-usage-pools-get: "2026-12-18T18:08:21Z"
+  platform-admin-usage-pools-update: "2026-12-18T18:08:21Z"
+releaseNotes: "## Python SDK Changes:\n* `glean.client.agents.create()`:  `response.workflow.webhook_url` **Removed** (Breaking ⚠️)\n* `glean.client.agents.retrieve()`:  `error` **Changed** (Breaking ⚠️)\n* `glean.client.agents.retrieve_schemas()`:  `error` **Changed** (Breaking ⚠️)\n* `glean.client.agents.import()`:  `response.workflow_result.workflow.webhook_url` **Removed** (Breaking ⚠️)\n* `glean.client.agents.run_stream()`:  `error` **Changed** (Breaking ⚠️)\n* `glean.client.search.retrieve_feed()`:  `response.results[].primary_entry.workflow.workflow.webhook_url` **Removed** (Breaking ⚠️)\n* `glean.skills.sync()`:  `error.code` **Changed**\n* `glean.skills.preview_source_stream()`: \n  *  `response.[].union(ERROR).data.error.code` **Changed**\n  *  `error.code` **Changed**\n* `glean.agents.search()`:  `error.code` **Changed**\n* `glean.agents.get()`:  `error.code` **Changed**\n* `glean.agents.update()`:  `error.code` **Changed**\n* `glean.agents.delete()`:  `error.code` **Changed**\n* `glean.agents.get_schemas()`:  `error.code` **Changed**\n* `glean.agents.list_runs()`:  `error.code` **Changed**\n* `glean.agents.create_run()`:  `error.code` **Changed**\n* `glean.search.query()`:  `error.code` **Changed**\n* `glean.agents.cancel_run()`:  `error.code` **Changed**\n* `glean.agents.respond_to_run()`:  `error.code` **Changed**\n* `glean.agents.list_versions()`:  `error.code` **Changed**\n* `glean.agents.create_version()`:  `error.code` **Changed**\n* `glean.agents.get_version()`:  `error.code` **Changed**\n* `glean.agents.delete_version()`:  `error.code` **Changed**\n* `glean.agents.create_run_stream()`: \n  *  `response.[].union(run.failed).data.error.code` **Changed**\n  *  `error.code` **Changed**\n* `glean.chat.create()`: \n  *  `request.text` **Added**\n  *  `response.output[].content[].structured_output` **Added**\n  *  `error.code` **Changed**\n* `glean.chat.update()`:  `error.code` **Changed**\n* `glean.chat.resume()`: \n  *  `response.[].union(RESPONSE_COMPLETED).data.response.output[].content[].structured_output` **Added**\n  *  `error.code` **Changed**\n* `glean.chat.cancel()`:  `error.code` **Changed**\n* `glean.chat.create_stream()`: \n  *  `request.text` **Added**\n  *  `response.[].union(RESPONSE_COMPLETED).data.response.output[].content[].structured_output` **Added**\n  *  `error.code` **Changed**\n* `glean.models.list()`: \n  *  `response.results[].endpoints.chat.structured_output` **Added**\n  *  `error.code` **Changed**\n* `glean.skills.create()`:  `error.code` **Changed**\n* `glean.skills.list()`:  `error.code` **Changed**\n* `glean.skills.import()`:  `error.code` **Changed**\n* `glean.skills.validate()`:  `error.code` **Changed**\n* `glean.skills.preview_source()`:  `error.code` **Changed**\n* `glean.skills.update()`:  `error.code` **Changed**\n* `glean.skills.delete()`:  `error.code` **Changed**\n* `glean.skills.retrieve()`:  `error.code` **Changed**\n* `glean.skills.retrieve_content()`:  `error.code` **Changed**\n* `glean.admin.usage.update_pools()`: **Added**\n* `glean.skills.create_version()`:  `error.code` **Changed**\n* `glean.skills.list_versions()`:  `error.code` **Changed**\n* `glean.skills.retrieve_version()`:  `error.code` **Changed**\n* `glean.agents.create()`:  `error.code` **Changed**\n* `glean.skills.retrieve_version_content()`:  `error.code` **Changed**\n* `glean.agents.get_run()`:  `error.code` **Changed**\n* `glean.search.list_filters()`:  `error.code` **Changed**\n* `glean.admin.oauth.clients.list()`:  `error.code` **Changed**\n* `glean.admin.oauth.clients.get()`:  `error.code` **Changed**\n* `glean.admin.idpgroups.list()`:  `error.code` **Changed**\n* `glean.admin.idpgroups.get()`:  `error.code` **Changed**\n* `glean.admin.agents.list()`:  `error.code` **Changed**\n* `glean.departments.list()`:  `error.code` **Changed**\n* `glean.departments.get()`:  `error.code` **Changed**\n* `glean.anonymousauthtokens.create()`:  `error.code` **Changed**\n* `glean.users.list()`:  `error.code` **Changed**\n* `glean.users.get()`:  `error.code` **Changed**\n* `glean.documents.get_by_url()`:  `error.code` **Changed**\n* `glean.documents.get_by_id()`:  `error.code` **Changed**\n* `glean.documents.batch()`:  `error.code` **Changed**\n* `glean.triggers.create()`:  `error.code` **Changed**\n* `glean.triggers.list()`:  `error.code` **Changed**\n* `glean.triggers.get()`:  `error.code` **Changed**\n* `glean.triggers.update()`:  `error.code` **Changed**\n* `glean.triggers.delete()`:  `error.code` **Changed**\n* `glean.triggers.search_events()`:  `error.code` **Changed**\n* `glean.triggers.list_presets()`:  `error.code` **Changed**\n* `glean.triggers.get_preset()`:  `error.code` **Changed**\n* `glean.triggers.list_preset_input_values()`:  `error.code` **Changed**\n* `glean.triggers.search_preset_events()`:  `error.code` **Changed**\n* `glean.client.chat.retrieve_application()`:  `error.status[404]` **Added**\n* `glean.client.agents.list()`:  `error.status[401]` **Added**\n* `glean.client.agents.run()`:  `error.status[401]` **Added**\n* `glean.client.documents.retrieve_permissions()`:  `error.status[404]` **Added**\n* `glean.client.documents.summarize()`:  `error.status[404]` **Added**\n* `glean.client.pins.update()`:  `error.status[403]` **Added**\n* `glean.client.pins.retrieve()`:  `error` **Changed**\n* `glean.admin.usage.get_pools()`: **Added**\n* `glean.client.shortcuts.delete()`:  `error.status[403]` **Added**\n* `glean.client.shortcuts.update()`:  `error.status[403]` **Added**\n"
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json

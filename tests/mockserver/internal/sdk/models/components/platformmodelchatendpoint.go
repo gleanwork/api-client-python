@@ -5,9 +5,19 @@ package components
 
 // PlatformModelChatEndpoint - The model is usable with Platform chat, and `POST /api/chat` accepts it as `model`. When `chat` is present, `POST /api/chat` does not reject the model at `/model`, except across a deployment change. Other request checks still apply, and the access check runs before the model check. Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a different model, and agent routing and expert handoffs can delegate parts of a turn. With a `JSON_SCHEMA` text format, the turn runs on the selected model or is rejected at `/text/format`, and experts are not used.
 type PlatformModelChatEndpoint struct {
+	// Present and true when `POST /api/chat` accepts a `JSON_SCHEMA` text format with this model for the caller; omitted otherwise. It carries no schema limits. A deployment change, or an experiment that changes the model, provider, or route for a turn, can still reject a schema at `/text/format`.
+	//
+	StructuredOutput *bool `json:"structured_output,omitempty"`
 	// Reasoning efforts that `POST /api/chat` accepts for this model as `reasoning_effort`, ordered from least to most. The list comes from the chat decision for the caller. `POST /api/chat` does not reject a listed effort at `/reasoning_effort`, except across a deployment change. Other request checks still apply. An empty array means that the model accepts no `reasoning_effort`. Clients must tolerate unknown values.
 	//
 	ReasoningEfforts []PlatformReasoningEffort `json:"reasoning_efforts"`
+}
+
+func (o *PlatformModelChatEndpoint) GetStructuredOutput() *bool {
+	if o == nil {
+		return nil
+	}
+	return o.StructuredOutput
 }
 
 func (o *PlatformModelChatEndpoint) GetReasoningEfforts() []PlatformReasoningEffort {

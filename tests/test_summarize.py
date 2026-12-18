@@ -19,11 +19,12 @@ def test_summarize_summarize():
         res = glean.client.documents.summarize(
             document_specs=[
                 {
-                    "url": "https://terrible-disadvantage.info",
+                    "ugc_type": models.DocumentSpecUgcType1.SHORTCUTS,
+                    "content_id": 602763,
                 },
                 {
-                    "ugc_type": models.DocumentSpecUgcType1.COLLECTIONS,
-                    "content_id": 537126,
+                    "ugc_type": models.DocumentSpecUgcType1.SHORTCUTS,
+                    "content_id": 602763,
                 },
             ]
         )
