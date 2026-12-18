@@ -2,8 +2,8 @@ speakeasyVersion: 1.814.6
 sources:
     Glean API:
         sourceNamespace: glean-api-specs
-        sourceRevisionDigest: sha256:3e4eed87290d70d7f58e7b0414341d3feed10783776cc79546b53964f8a0d98e
-        sourceBlobDigest: sha256:217935a80d6a1db647918d33a7aa31234aa57071c7f8db2817b792b450953502
+        sourceRevisionDigest: sha256:186c2d5043b4a0097b06e968d0849d7fe955499de353043019e36d3726cfc50f
+        sourceBlobDigest: sha256:236dcdb4665884da82a5260860a0d0b36f477b35e7bdb686a01bdfc054bff095
         tags:
             - latest
     Glean Client API:
@@ -16,10 +16,10 @@ targets:
     glean:
         source: Glean API
         sourceNamespace: glean-api-specs
-        sourceRevisionDigest: sha256:3e4eed87290d70d7f58e7b0414341d3feed10783776cc79546b53964f8a0d98e
-        sourceBlobDigest: sha256:217935a80d6a1db647918d33a7aa31234aa57071c7f8db2817b792b450953502
+        sourceRevisionDigest: sha256:186c2d5043b4a0097b06e968d0849d7fe955499de353043019e36d3726cfc50f
+        sourceBlobDigest: sha256:236dcdb4665884da82a5260860a0d0b36f477b35e7bdb686a01bdfc054bff095
         codeSamplesNamespace: glean-api-specs-python-code-samples
-        codeSamplesRevisionDigest: sha256:32144ed30cd5eeb91fe27030fc1302a9023d73f7f75a0306b0b9384e128837e9
+        codeSamplesRevisionDigest: sha256:fc173176d9946341e975a0695c8dc693261425df43c949022289ed2ee1f5fbe5
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

@@ -18,7 +18,7 @@ from glean.api_client.types import (
 )
 from glean.api_client.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
@@ -26,18 +26,10 @@ class PlatformChatOutputTextContentType(str, Enum):
     OUTPUT_TEXT = "OUTPUT_TEXT"
 
 
-class StructuredOutputTypedDict(TypedDict):
-    r"""Parsed and validated JSON object when structured output was requested. Present only when the request included `text.format.type: JSON_SCHEMA`. `text` holds the same answer with the model's whitespace, and annotation offsets index into `text`."""
-
-
-class StructuredOutput(BaseModel):
-    r"""Parsed and validated JSON object when structured output was requested. Present only when the request included `text.format.type: JSON_SCHEMA`. `text` holds the same answer with the model's whitespace, and annotation offsets index into `text`."""
-
-
 class PlatformChatOutputTextContentTypedDict(TypedDict):
     type: PlatformChatOutputTextContentType
     text: str
-    structured_output: NotRequired[Nullable[StructuredOutputTypedDict]]
+    structured_output: NotRequired[Nullable[Dict[str, Any]]]
     r"""Parsed and validated JSON object when structured output was requested. Present only when the request included `text.format.type: JSON_SCHEMA`. `text` holds the same answer with the model's whitespace, and annotation offsets index into `text`.
 
     """
@@ -49,7 +41,7 @@ class PlatformChatOutputTextContent(BaseModel):
 
     text: str
 
-    structured_output: OptionalNullable[StructuredOutput] = UNSET
+    structured_output: OptionalNullable[Dict[str, Any]] = UNSET
     r"""Parsed and validated JSON object when structured output was requested. Present only when the request included `text.format.type: JSON_SCHEMA`. `text` holds the same answer with the model's whitespace, and annotation offsets index into `text`.
 
     """

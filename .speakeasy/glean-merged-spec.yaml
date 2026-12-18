@@ -2,8 +2,8 @@ openapi: 3.1.0
 info:
   version: "0.9.0"
   title: Glean API
-  x-source-commit-sha: 932271c6ae97ec7a37cf0b68a5a2d5095d055c30
-  x-open-api-commit-sha: c4488a97da9113583ea0915427a5e15a076d2952
+  x-source-commit-sha: c5f0836ed18db1c88ae2e6e17b7bdd1c56e073ca
+  x-open-api-commit-sha: 930ecb8978d6e729667ffedfe60395198b1eec30
   description: |
     # Introduction
     In addition to the data sources that Glean has built-in support for, Glean also provides a REST API that enables customers to put arbitrary content in the search index. This is useful, for example, for doing permissions-aware search over content in internal tools that reside on-prem as well as for searching over applications that Glean does not currently support first class. In addition these APIs allow the customer to push organization data (people info, organization structure etc) into Glean.
@@ -12403,6 +12403,7 @@ components:
           type:
             - object
             - "null"
+          additionalProperties: true
           description: |
             Parsed and validated JSON object when structured output was requested. Present only when the request included `text.format.type: JSON_SCHEMA`. `text` holds the same answer with the model's whitespace, and annotation offsets index into `text`.
           x-go-type: json.RawMessage
