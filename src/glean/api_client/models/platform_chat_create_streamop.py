@@ -6,6 +6,14 @@ from .platformchatinputmessage import (
     PlatformChatInputMessage,
     PlatformChatInputMessageTypedDict,
 )
+from .platformchatjsonschemaformat import (
+    PlatformChatJSONSchemaFormat,
+    PlatformChatJSONSchemaFormatTypedDict,
+)
+from .platformchattextformat import (
+    PlatformChatTextFormat,
+    PlatformChatTextFormatTypedDict,
+)
 from .platformreasoningeffort import PlatformReasoningEffort
 from glean.api_client import models
 from glean.api_client.types import (
@@ -15,9 +23,9 @@ from glean.api_client.types import (
     serialize_with_info,
 )
 from glean.api_client.types.basemodel import current_filtered_dump
-from glean.api_client.utils import validate_const
+from glean.api_client.utils import get_discriminator, validate_const
 import pydantic
-from pydantic import field_serializer, model_serializer
+from pydantic import Discriminator, Tag, field_serializer, model_serializer
 from pydantic.functional_validators import AfterValidator
 from typing import List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
@@ -40,6 +48,70 @@ r"""Either a plain string (single user turn) or a chronological array of `USER`/
 """
 
 
+PlatformChatCreateStreamFormatTypedDict = TypeAliasType(
+    "PlatformChatCreateStreamFormatTypedDict",
+    Union[PlatformChatTextFormatTypedDict, PlatformChatJSONSchemaFormatTypedDict],
+)
+r"""Output format for the assistant text. TEXT is unconstrained. JSON_SCHEMA constrains the response to the supplied schema.
+
+"""
+
+
+PlatformChatCreateStreamFormat = Annotated[
+    Union[
+        Annotated[PlatformChatTextFormat, Tag("TEXT")],
+        Annotated[PlatformChatJSONSchemaFormat, Tag("JSON_SCHEMA")],
+    ],
+    Discriminator(lambda m: get_discriminator(m, "type", "type")),
+]
+r"""Output format for the assistant text. TEXT is unconstrained. JSON_SCHEMA constrains the response to the supplied schema.
+
+"""
+
+
+class PlatformChatCreateStreamTextTypedDict(TypedDict):
+    r"""Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the response is constrained to the supplied JSON schema and returned in `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected at `/text/format`. Structured output is not supported when `stream` is true."""
+
+    format_: NotRequired[PlatformChatCreateStreamFormatTypedDict]
+    r"""Output format for the assistant text. TEXT is unconstrained. JSON_SCHEMA constrains the response to the supplied schema.
+
+    """
+
+
+class PlatformChatCreateStreamText(BaseModel):
+    r"""Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the response is constrained to the supplied JSON schema and returned in `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected at `/text/format`. Structured output is not supported when `stream` is true."""
+
+    format_: Annotated[
+        Optional[PlatformChatCreateStreamFormat], pydantic.Field(alias="format")
+    ] = None
+    r"""Output format for the assistant text. TEXT is unconstrained. JSON_SCHEMA constrains the response to the supplied schema.
+
+    """
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["format"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
 class PlatformChatCreateStreamRequestTypedDict(TypedDict):
     input: PlatformChatCreateStreamInputTypedDict
     r"""Either a plain string (single user turn) or a chronological array of `USER`/`ASSISTANT` messages. The final array message must be `USER`.
@@ -60,6 +132,10 @@ class PlatformChatCreateStreamRequestTypedDict(TypedDict):
     """
     reasoning_effort: NotRequired[PlatformReasoningEffort]
     r"""Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies. When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other request checks still apply.
+
+    """
+    text: NotRequired[PlatformChatCreateStreamTextTypedDict]
+    r"""Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the response is constrained to the supplied JSON schema and returned in `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected at `/text/format`. Structured output is not supported when `stream` is true.
 
     """
 
@@ -95,6 +171,11 @@ class PlatformChatCreateStreamRequest(BaseModel):
 
     """
 
+    text: Optional[PlatformChatCreateStreamText] = None
+    r"""Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the response is constrained to the supplied JSON schema and returned in `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected at `/text/format`. Structured output is not supported when `stream` is true.
+
+    """
+
     @field_serializer("reasoning_effort")
     def serialize_reasoning_effort(self, value):
         if isinstance(value, str):
@@ -110,7 +191,7 @@ class PlatformChatCreateStreamRequest(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["stream", "store", "conversation_id", "model", "reasoning_effort"]
+            ["stream", "store", "conversation_id", "model", "reasoning_effort", "text"]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
@@ -130,6 +211,10 @@ class PlatformChatCreateStreamRequest(BaseModel):
         return m
 
 
+try:
+    PlatformChatCreateStreamText.model_rebuild()
+except NameError:
+    pass
 try:
     PlatformChatCreateStreamRequest.model_rebuild()
 except NameError:

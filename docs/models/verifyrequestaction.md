@@ -1,6 +1,6 @@
 # VerifyRequestAction
 
-The verification action requested.
+The verification action is case-insensitive and defaults to VERIFY when omitted.
 
 ## Example Usage
 

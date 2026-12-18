@@ -32,7 +32,7 @@ class ClientVerification(BaseSDK):
         :param document_id: The document which the verification is for new reminders and/or update.
         :param locale: The client's preferred locale in rfc5646 format (e.g. `en`, `ja`, `pt-BR`). If omitted, the `Accept-Language` will be used. If not present or not supported, defaults to the closest match or `en`.
         :param assignee: The obfuscated id of the person this verification is assigned to.
-        :param remind_in_days: Reminder for the next verifications in terms of days. For deletion, this will be omitted.
+        :param remind_in_days: Number of days from now until the reminder is due. When omitted or 0, the reminder is due immediately. Each request adds a new reminder and leaves existing reminders in place.
         :param reason: An optional free-text reason for the reminder. This is particularly useful when a reminder is used to ask for verification from another user (for example, \"Duplicate\", \"Incomplete\", \"Incorrect\").
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -139,7 +139,7 @@ class ClientVerification(BaseSDK):
         :param document_id: The document which the verification is for new reminders and/or update.
         :param locale: The client's preferred locale in rfc5646 format (e.g. `en`, `ja`, `pt-BR`). If omitted, the `Accept-Language` will be used. If not present or not supported, defaults to the closest match or `en`.
         :param assignee: The obfuscated id of the person this verification is assigned to.
-        :param remind_in_days: Reminder for the next verifications in terms of days. For deletion, this will be omitted.
+        :param remind_in_days: Number of days from now until the reminder is due. When omitted or 0, the reminder is due immediately. Each request adds a new reminder and leaves existing reminders in place.
         :param reason: An optional free-text reason for the reminder. This is particularly useful when a reminder is used to ask for verification from another user (for example, \"Duplicate\", \"Incomplete\", \"Incorrect\").
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -429,7 +429,7 @@ class ClientVerification(BaseSDK):
 
         :param document_id: The document which is verified.
         :param locale: The client's preferred locale in rfc5646 format (e.g. `en`, `ja`, `pt-BR`). If omitted, the `Accept-Language` will be used. If not present or not supported, defaults to the closest match or `en`.
-        :param action: The verification action requested.
+        :param action: The verification action is case-insensitive and defaults to VERIFY when omitted.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -530,7 +530,7 @@ class ClientVerification(BaseSDK):
 
         :param document_id: The document which is verified.
         :param locale: The client's preferred locale in rfc5646 format (e.g. `en`, `ja`, `pt-BR`). If omitted, the `Accept-Language` will be used. If not present or not supported, defaults to the closest match or `en`.
-        :param action: The verification action requested.
+        :param action: The verification action is case-insensitive and defaults to VERIFY when omitted.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds

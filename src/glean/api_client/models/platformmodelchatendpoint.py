@@ -3,9 +3,16 @@
 
 from __future__ import annotations
 from .platformreasoningeffort import PlatformReasoningEffort
-from glean.api_client.types import BaseModel
-from typing import List
-from typing_extensions import TypedDict
+from glean.api_client.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from glean.api_client.types.basemodel import current_filtered_dump
+from pydantic import model_serializer
+from typing import List, Optional
+from typing_extensions import NotRequired, TypedDict
 
 
 class PlatformModelChatEndpointTypedDict(TypedDict):
@@ -13,6 +20,10 @@ class PlatformModelChatEndpointTypedDict(TypedDict):
 
     reasoning_efforts: List[PlatformReasoningEffort]
     r"""Reasoning efforts that `POST /api/chat` accepts for this model as `reasoning_effort`, ordered from least to most. The list comes from the chat decision for the caller. `POST /api/chat` does not reject a listed effort at `/reasoning_effort`, except across a deployment change. Other request checks still apply. An empty array means that the model accepts no `reasoning_effort`. Clients must tolerate unknown values.
+
+    """
+    structured_output: NotRequired[bool]
+    r"""Present and true when `POST /api/chat` accepts a `JSON_SCHEMA` text format with this model for the caller; omitted otherwise. It carries no schema limits. A deployment change, or an experiment that changes the model, provider, or route for a turn, can still reject a schema at `/text/format`.
 
     """
 
@@ -24,3 +35,31 @@ class PlatformModelChatEndpoint(BaseModel):
     r"""Reasoning efforts that `POST /api/chat` accepts for this model as `reasoning_effort`, ordered from least to most. The list comes from the chat decision for the caller. `POST /api/chat` does not reject a listed effort at `/reasoning_effort`, except across a deployment change. Other request checks still apply. An empty array means that the model accepts no `reasoning_effort`. Clients must tolerate unknown values.
 
     """
+
+    structured_output: Optional[bool] = None
+    r"""Present and true when `POST /api/chat` accepts a `JSON_SCHEMA` text format with this model for the caller; omitted otherwise. It carries no schema limits. A deployment change, or an experiment that changes the model, provider, or route for a turn, can still reject a schema at `/text/format`.
+
+    """
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["structured_output"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m

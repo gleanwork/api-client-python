@@ -36,8 +36,10 @@ value = PlatformProblemDetailCode.INVALID_REQUEST
 | `TOKEN_LIMIT_EXCEEDED`      | token_limit_exceeded        |
 | `CONFLICT`                  | conflict                    |
 | `GONE`                      | gone                        |
+| `PRECONDITION_FAILED`       | precondition_failed         |
 | `UNPROCESSABLE_QUERY`       | unprocessable_query         |
 | `TOOLS_UNAUTHORIZED`        | tools_unauthorized          |
+| `PRECONDITION_REQUIRED`     | precondition_required       |
 | `RATE_LIMIT_EXCEEDED`       | rate_limit_exceeded         |
 | `INTERNAL_ERROR`            | internal_error              |
 | `SERVICE_UNAVAILABLE`       | service_unavailable         |

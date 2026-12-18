@@ -1410,16 +1410,24 @@ if TYPE_CHECKING:
         PlatformChatCancelRequestTypedDict,
     )
     from .platform_chat_create_streamop import (
+        PlatformChatCreateStreamFormat,
+        PlatformChatCreateStreamFormatTypedDict,
         PlatformChatCreateStreamInput,
         PlatformChatCreateStreamInputTypedDict,
         PlatformChatCreateStreamRequest,
         PlatformChatCreateStreamRequestTypedDict,
+        PlatformChatCreateStreamText,
+        PlatformChatCreateStreamTextTypedDict,
     )
     from .platform_chat_createop import (
+        PlatformChatCreateFormat,
+        PlatformChatCreateFormatTypedDict,
         PlatformChatCreateInput,
         PlatformChatCreateInputTypedDict,
         PlatformChatCreateRequest,
         PlatformChatCreateRequestTypedDict,
+        PlatformChatCreateText,
+        PlatformChatCreateTextTypedDict,
     )
     from .platform_chat_resumeop import (
         PlatformChatResumeRequest,
@@ -1811,6 +1819,11 @@ if TYPE_CHECKING:
         PlatformChatInputMessageRole,
         PlatformChatInputMessageTypedDict,
     )
+    from .platformchatjsonschemaformat import (
+        PlatformChatJSONSchemaFormat,
+        PlatformChatJSONSchemaFormatType,
+        PlatformChatJSONSchemaFormatTypedDict,
+    )
     from .platformchatoutputmessage import (
         PlatformChatOutputMessage,
         PlatformChatOutputMessageRole,
@@ -1821,6 +1834,8 @@ if TYPE_CHECKING:
         PlatformChatOutputTextContent,
         PlatformChatOutputTextContentType,
         PlatformChatOutputTextContentTypedDict,
+        StructuredOutput,
+        StructuredOutputTypedDict,
     )
     from .platformchatpersonsource import (
         PlatformChatPersonSource,
@@ -1888,6 +1903,11 @@ if TYPE_CHECKING:
     from .platformchatstreamresponsefailedserversentevent import (
         PlatformChatStreamResponseFailedServerSentEvent,
         PlatformChatStreamResponseFailedServerSentEventTypedDict,
+    )
+    from .platformchattextformat import (
+        PlatformChatTextFormat,
+        PlatformChatTextFormatType,
+        PlatformChatTextFormatTypedDict,
     )
     from .platformchatupdaterequest import (
         PlatformChatUpdateRequest,
@@ -2339,6 +2359,47 @@ if TYPE_CHECKING:
     from .platformtriggerwithsecret import (
         PlatformTriggerWithSecret,
         PlatformTriggerWithSecretTypedDict,
+    )
+    from .platformupdateusagepoolsrequest_union import (
+        PlatformUpdateUsagePoolsRequest1,
+        PlatformUpdateUsagePoolsRequest1TypedDict,
+        PlatformUpdateUsagePoolsRequest2,
+        PlatformUpdateUsagePoolsRequest2TypedDict,
+        PlatformUpdateUsagePoolsRequest3,
+        PlatformUpdateUsagePoolsRequest3TypedDict,
+        PlatformUpdateUsagePoolsRequestUnion,
+        PlatformUpdateUsagePoolsRequestUnionTypedDict,
+    )
+    from .platformusagedepartmentpool import (
+        PlatformUsageDepartmentPool,
+        PlatformUsageDepartmentPoolTypedDict,
+    )
+    from .platformusageidpgrouppool import (
+        PlatformUsageIdpGroupPool,
+        PlatformUsageIdpGroupPoolTypedDict,
+    )
+    from .platformusageidpgrouppoolupdate import (
+        PlatformUsageIdpGroupPoolUpdate,
+        PlatformUsageIdpGroupPoolUpdateTypedDict,
+    )
+    from .platformusagepoolcapacity import (
+        PlatformUsagePoolCapacity,
+        PlatformUsagePoolCapacityTypedDict,
+    )
+    from .platformusagepoolgroupingmode import PlatformUsagePoolGroupingMode
+    from .platformusagepoolmode import PlatformUsagePoolMode
+    from .platformusagepoolnotifyaction import (
+        PlatformUsagePoolNotifyAction,
+        PlatformUsagePoolNotifyActionTypedDict,
+    )
+    from .platformusagepoolnotifyactiontype import PlatformUsagePoolNotifyActionType
+    from .platformusagepoolsresource import (
+        PlatformUsagePoolsResource,
+        PlatformUsagePoolsResourceTypedDict,
+    )
+    from .platformusagepoolsresponse import (
+        PlatformUsagePoolsResponse,
+        PlatformUsagePoolsResponseTypedDict,
     )
     from .platformuser import PlatformUser, PlatformUserTypedDict
     from .platformuserdatasourceprofile import (
@@ -3938,14 +3999,22 @@ __all__ = [
     "PlatformChatCompletedResponseObject",
     "PlatformChatCompletedResponseStatus",
     "PlatformChatCompletedResponseTypedDict",
+    "PlatformChatCreateFormat",
+    "PlatformChatCreateFormatTypedDict",
     "PlatformChatCreateInput",
     "PlatformChatCreateInputTypedDict",
     "PlatformChatCreateRequest",
     "PlatformChatCreateRequestTypedDict",
+    "PlatformChatCreateStreamFormat",
+    "PlatformChatCreateStreamFormatTypedDict",
     "PlatformChatCreateStreamInput",
     "PlatformChatCreateStreamInputTypedDict",
     "PlatformChatCreateStreamRequest",
     "PlatformChatCreateStreamRequestTypedDict",
+    "PlatformChatCreateStreamText",
+    "PlatformChatCreateStreamTextTypedDict",
+    "PlatformChatCreateText",
+    "PlatformChatCreateTextTypedDict",
     "PlatformChatCustomEntitySource",
     "PlatformChatCustomEntitySourceType",
     "PlatformChatCustomEntitySourceTypedDict",
@@ -3967,6 +4036,9 @@ __all__ = [
     "PlatformChatInputMessage",
     "PlatformChatInputMessageRole",
     "PlatformChatInputMessageTypedDict",
+    "PlatformChatJSONSchemaFormat",
+    "PlatformChatJSONSchemaFormatType",
+    "PlatformChatJSONSchemaFormatTypedDict",
     "PlatformChatOutputMessage",
     "PlatformChatOutputMessageRole",
     "PlatformChatOutputMessageType",
@@ -4013,6 +4085,9 @@ __all__ = [
     "PlatformChatStreamResponseFailedServerSentEventTypedDict",
     "PlatformChatStreamResponseFailedType",
     "PlatformChatStreamResponseFailedTypedDict",
+    "PlatformChatTextFormat",
+    "PlatformChatTextFormatType",
+    "PlatformChatTextFormatTypedDict",
     "PlatformChatTypedDict",
     "PlatformChatUpdateRequest",
     "PlatformChatUpdateRequestRequest",
@@ -4338,6 +4413,31 @@ __all__ = [
     "PlatformTriggersListRequestTypedDict",
     "PlatformTriggersUpdateRequest",
     "PlatformTriggersUpdateRequestTypedDict",
+    "PlatformUpdateUsagePoolsRequest1",
+    "PlatformUpdateUsagePoolsRequest1TypedDict",
+    "PlatformUpdateUsagePoolsRequest2",
+    "PlatformUpdateUsagePoolsRequest2TypedDict",
+    "PlatformUpdateUsagePoolsRequest3",
+    "PlatformUpdateUsagePoolsRequest3TypedDict",
+    "PlatformUpdateUsagePoolsRequestUnion",
+    "PlatformUpdateUsagePoolsRequestUnionTypedDict",
+    "PlatformUsageDepartmentPool",
+    "PlatformUsageDepartmentPoolTypedDict",
+    "PlatformUsageIdpGroupPool",
+    "PlatformUsageIdpGroupPoolTypedDict",
+    "PlatformUsageIdpGroupPoolUpdate",
+    "PlatformUsageIdpGroupPoolUpdateTypedDict",
+    "PlatformUsagePoolCapacity",
+    "PlatformUsagePoolCapacityTypedDict",
+    "PlatformUsagePoolGroupingMode",
+    "PlatformUsagePoolMode",
+    "PlatformUsagePoolNotifyAction",
+    "PlatformUsagePoolNotifyActionType",
+    "PlatformUsagePoolNotifyActionTypedDict",
+    "PlatformUsagePoolsResource",
+    "PlatformUsagePoolsResourceTypedDict",
+    "PlatformUsagePoolsResponse",
+    "PlatformUsagePoolsResponseTypedDict",
     "PlatformUser",
     "PlatformUserDatasourceProfile",
     "PlatformUserDatasourceProfileTypedDict",
@@ -4526,6 +4626,8 @@ __all__ = [
     "StructuredLinkTypedDict",
     "StructuredLocation",
     "StructuredLocationTypedDict",
+    "StructuredOutput",
+    "StructuredOutputTypedDict",
     "StructuredResult",
     "StructuredResultSource",
     "StructuredResultTypedDict",
@@ -5698,14 +5800,22 @@ _dynamic_imports: dict[str, str] = {
     "PlatformAgentsUpdateRequestTypedDict": ".platform_agents_updateop",
     "PlatformChatCancelRequest": ".platform_chat_cancelop",
     "PlatformChatCancelRequestTypedDict": ".platform_chat_cancelop",
+    "PlatformChatCreateStreamFormat": ".platform_chat_create_streamop",
+    "PlatformChatCreateStreamFormatTypedDict": ".platform_chat_create_streamop",
     "PlatformChatCreateStreamInput": ".platform_chat_create_streamop",
     "PlatformChatCreateStreamInputTypedDict": ".platform_chat_create_streamop",
     "PlatformChatCreateStreamRequest": ".platform_chat_create_streamop",
     "PlatformChatCreateStreamRequestTypedDict": ".platform_chat_create_streamop",
+    "PlatformChatCreateStreamText": ".platform_chat_create_streamop",
+    "PlatformChatCreateStreamTextTypedDict": ".platform_chat_create_streamop",
+    "PlatformChatCreateFormat": ".platform_chat_createop",
+    "PlatformChatCreateFormatTypedDict": ".platform_chat_createop",
     "PlatformChatCreateInput": ".platform_chat_createop",
     "PlatformChatCreateInputTypedDict": ".platform_chat_createop",
     "PlatformChatCreateRequest": ".platform_chat_createop",
     "PlatformChatCreateRequestTypedDict": ".platform_chat_createop",
+    "PlatformChatCreateText": ".platform_chat_createop",
+    "PlatformChatCreateTextTypedDict": ".platform_chat_createop",
     "PlatformChatResumeRequest": ".platform_chat_resumeop",
     "PlatformChatResumeRequestTypedDict": ".platform_chat_resumeop",
     "PlatformChatUpdateRequestRequest": ".platform_chat_updateop",
@@ -5925,6 +6035,9 @@ _dynamic_imports: dict[str, str] = {
     "PlatformChatInputMessage": ".platformchatinputmessage",
     "PlatformChatInputMessageRole": ".platformchatinputmessage",
     "PlatformChatInputMessageTypedDict": ".platformchatinputmessage",
+    "PlatformChatJSONSchemaFormat": ".platformchatjsonschemaformat",
+    "PlatformChatJSONSchemaFormatType": ".platformchatjsonschemaformat",
+    "PlatformChatJSONSchemaFormatTypedDict": ".platformchatjsonschemaformat",
     "PlatformChatOutputMessage": ".platformchatoutputmessage",
     "PlatformChatOutputMessageRole": ".platformchatoutputmessage",
     "PlatformChatOutputMessageType": ".platformchatoutputmessage",
@@ -5932,6 +6045,8 @@ _dynamic_imports: dict[str, str] = {
     "PlatformChatOutputTextContent": ".platformchatoutputtextcontent",
     "PlatformChatOutputTextContentType": ".platformchatoutputtextcontent",
     "PlatformChatOutputTextContentTypedDict": ".platformchatoutputtextcontent",
+    "StructuredOutput": ".platformchatoutputtextcontent",
+    "StructuredOutputTypedDict": ".platformchatoutputtextcontent",
     "PlatformChatPersonSource": ".platformchatpersonsource",
     "PlatformChatPersonSourceType": ".platformchatpersonsource",
     "PlatformChatPersonSourceTypedDict": ".platformchatpersonsource",
@@ -5969,6 +6084,9 @@ _dynamic_imports: dict[str, str] = {
     "PlatformChatStreamResponseFailedTypedDict": ".platformchatstreamresponsefailed",
     "PlatformChatStreamResponseFailedServerSentEvent": ".platformchatstreamresponsefailedserversentevent",
     "PlatformChatStreamResponseFailedServerSentEventTypedDict": ".platformchatstreamresponsefailedserversentevent",
+    "PlatformChatTextFormat": ".platformchattextformat",
+    "PlatformChatTextFormatType": ".platformchattextformat",
+    "PlatformChatTextFormatTypedDict": ".platformchattextformat",
     "PlatformChatUpdateRequest": ".platformchatupdaterequest",
     "PlatformChatUpdateRequestTypedDict": ".platformchatupdaterequest",
     "PlatformChatUpdateResponse": ".platformchatupdateresponse",
@@ -6229,6 +6347,31 @@ _dynamic_imports: dict[str, str] = {
     "PlatformTriggerWebhookEventTypedDict": ".platformtriggerwebhookevent",
     "PlatformTriggerWithSecret": ".platformtriggerwithsecret",
     "PlatformTriggerWithSecretTypedDict": ".platformtriggerwithsecret",
+    "PlatformUpdateUsagePoolsRequest1": ".platformupdateusagepoolsrequest_union",
+    "PlatformUpdateUsagePoolsRequest1TypedDict": ".platformupdateusagepoolsrequest_union",
+    "PlatformUpdateUsagePoolsRequest2": ".platformupdateusagepoolsrequest_union",
+    "PlatformUpdateUsagePoolsRequest2TypedDict": ".platformupdateusagepoolsrequest_union",
+    "PlatformUpdateUsagePoolsRequest3": ".platformupdateusagepoolsrequest_union",
+    "PlatformUpdateUsagePoolsRequest3TypedDict": ".platformupdateusagepoolsrequest_union",
+    "PlatformUpdateUsagePoolsRequestUnion": ".platformupdateusagepoolsrequest_union",
+    "PlatformUpdateUsagePoolsRequestUnionTypedDict": ".platformupdateusagepoolsrequest_union",
+    "PlatformUsageDepartmentPool": ".platformusagedepartmentpool",
+    "PlatformUsageDepartmentPoolTypedDict": ".platformusagedepartmentpool",
+    "PlatformUsageIdpGroupPool": ".platformusageidpgrouppool",
+    "PlatformUsageIdpGroupPoolTypedDict": ".platformusageidpgrouppool",
+    "PlatformUsageIdpGroupPoolUpdate": ".platformusageidpgrouppoolupdate",
+    "PlatformUsageIdpGroupPoolUpdateTypedDict": ".platformusageidpgrouppoolupdate",
+    "PlatformUsagePoolCapacity": ".platformusagepoolcapacity",
+    "PlatformUsagePoolCapacityTypedDict": ".platformusagepoolcapacity",
+    "PlatformUsagePoolGroupingMode": ".platformusagepoolgroupingmode",
+    "PlatformUsagePoolMode": ".platformusagepoolmode",
+    "PlatformUsagePoolNotifyAction": ".platformusagepoolnotifyaction",
+    "PlatformUsagePoolNotifyActionTypedDict": ".platformusagepoolnotifyaction",
+    "PlatformUsagePoolNotifyActionType": ".platformusagepoolnotifyactiontype",
+    "PlatformUsagePoolsResource": ".platformusagepoolsresource",
+    "PlatformUsagePoolsResourceTypedDict": ".platformusagepoolsresource",
+    "PlatformUsagePoolsResponse": ".platformusagepoolsresponse",
+    "PlatformUsagePoolsResponseTypedDict": ".platformusagepoolsresponse",
     "PlatformUser": ".platformuser",
     "PlatformUserTypedDict": ".platformuser",
     "PlatformUserDatasourceProfile": ".platformuserdatasourceprofile",
